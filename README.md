@@ -134,3 +134,17 @@ On the report page, **Client approval** creates a private link for the open file
 
 Each file's details (name, TIN, NID, mobile) can be edited under **Manage → Edit details**; duplicate TINs are
 refused.
+
+## Reading certificates (OCR, point-and-pick)
+
+On the Documents page, salary certificates, bank statements, investment proofs, TDS certificates and NBR
+acknowledgements have **Read values**. Everything runs in the browser:
+
+- A PDF with real text is read exactly with pdf.js. Scans, photos and image-only PDFs go through OCR with
+  Tesseract (English + Bangla). The engine and language data are copied from `node_modules` into
+  `public/ocr` at build time (`scripts/copy-ocr.mjs`, run by `prebuild`), so no third-party CDN is involved.
+- `lib/ocr-suggest.ts` suggests values by keyword (English and Bangla labels, Bangla digits, Indian grouping,
+  years and dates skipped). Every suggestion is shown with the line it came from; nothing is applied until the
+  user ticks and applies.
+- Point-and-pick: press the pick button next to a field, then click a word or number on the page image, or
+  (keyboard and screen readers) choose a line from a list. If nothing can be read, the user types the values.

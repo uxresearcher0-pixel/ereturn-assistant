@@ -8,12 +8,14 @@ import { Icon } from "@/components/ui/icon";
 import { useActiveFile } from "@/lib/active-file";
 import { prepare, PrepError, setPendingImport } from "@/lib/doc-prep";
 import { DOC_CATS, DS, fmtSize } from "@/lib/docs-i18n";
+import { OS } from "@/lib/ocr-i18n";
 import { FS, fmtTin } from "@/lib/files-i18n";
 import { cn, digits } from "@/lib/format";
 import { useDraft } from "@/lib/store";
 import type { Lang } from "@/lib/types";
 import { errorCode, useVault, type DocCategory, type DocItem } from "@/lib/vault";
 import { useSync } from "./cloud-sync";
+import { canRead, OcrPanel } from "./ocr-panel";
 import { TopBar } from "./top-bar";
 
 const field = "h-10 w-full rounded-[var(--radius-md)] border border-line-input bg-card px-3 text-sm text-ink shadow-xs focus-visible:border-brand focus-visible:shadow-ring focus-visible:outline-none";
@@ -37,6 +39,7 @@ export function DocumentsView({ lang }: { lang: Lang }) {
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [preview, setPreview] = useState<{ doc: DocItem; url: string } | null>(null);
+  const [reading, setReading] = useState<DocItem | null>(null);
   const previewRef = useRef<HTMLHeadingElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const readOnly = file?.stage === "archived" || Boolean(sync.readOnly);
@@ -152,6 +155,11 @@ export function DocumentsView({ lang }: { lang: Lang }) {
           </Alert>
         )}
 
+        {reading && (
+          <OcrPanel key={reading.id} lang={lang} name={reading.meta.name} category={reading.meta.category} type={reading.meta.type}
+            getBlob={() => bytesOf(reading)} onClose={() => setReading(null)} />
+        )}
+
         {preview && (
           <section aria-labelledby="pv-h" className={card}>
             <div className="flex items-center gap-3">
@@ -176,6 +184,7 @@ export function DocumentsView({ lang }: { lang: Lang }) {
             <ul className="flex flex-col gap-3">
               {g.list.map((d) => (
                 <DocRow key={d.id} lang={lang} d={d} readOnly={readOnly} onView={() => view(d)} onDownload={() => download(d)}
+                  onRead={canRead(d.meta.category) && !readOnly ? () => { setReading(d); window.scrollTo({ top: 0, behavior: "smooth" }); } : undefined}
                   onImport={d.meta.category === "lastReturn" && d.meta.type === "application/pdf" && !readOnly ? () => importFrom(d) : undefined}
                   onDelete={async (pw) => {
                     await vault.deleteDoc(file.id, d.id, pw);
@@ -194,7 +203,7 @@ export function DocumentsView({ lang }: { lang: Lang }) {
   return (
     <>
       <TopBar lang={lang} savedAt={draft.savedAt} hrefFor={(l) => `/${l}/documents`} />
-      <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 sm:p-8">
+      <main className={cn("mx-auto flex w-full flex-col gap-6 p-4 sm:p-8", reading ? "max-w-6xl" : "max-w-3xl")}>
         <Link href={`/${lang}/files`} className="inline-flex items-center gap-1.5 self-start text-[13px] font-medium text-brand hover:underline">
           <Icon name="arrow_back" size={16} />{T.allFiles}
         </Link>
@@ -210,8 +219,8 @@ export function DocumentsView({ lang }: { lang: Lang }) {
   );
 }
 
-function DocRow({ lang, d, readOnly, onView, onDownload, onImport, onDelete }: {
-  lang: Lang; d: DocItem; readOnly: boolean; onView: () => void; onDownload: () => void; onImport?: () => void; onDelete: (pw: string) => Promise<void>;
+function DocRow({ lang, d, readOnly, onView, onDownload, onImport, onRead, onDelete }: {
+  lang: Lang; d: DocItem; readOnly: boolean; onView: () => void; onDownload: () => void; onImport?: () => void; onRead?: () => void; onDelete: (pw: string) => Promise<void>;
 }) {
   const T = DS[lang];
   const [confirming, setConfirming] = useState(false);
@@ -234,6 +243,7 @@ function DocRow({ lang, d, readOnly, onView, onDownload, onImport, onDelete }: {
       <div className="flex flex-wrap gap-2 sm:pl-[52px]">
         <Button variant="outline" icon="visibility" onClick={onView}>{T.view}{sr}</Button>
         <Button variant="ghost" icon="download" onClick={onDownload}>{T.download}{sr}</Button>
+        {onRead && <Button variant="ghost" icon="document_scanner" onClick={onRead}>{OS[lang].read}{sr}</Button>}
         {onImport && <Button variant="ghost" icon="upload_file" onClick={onImport}>{T.importValues}{sr}</Button>}
         {!readOnly && !confirming && <Button variant="ghost" icon="delete" onClick={() => setConfirming(true)}>{T.del}{sr}</Button>}
       </div>

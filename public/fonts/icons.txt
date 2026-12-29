@@ -67,3 +67,5 @@ send
 receipt_long
 print
 error
+ads_click
+document_scanner

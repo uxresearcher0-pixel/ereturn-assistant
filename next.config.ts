@@ -13,7 +13,10 @@ const nextConfig: NextConfig = {
     return [{ source: "/", destination: "/en/S01", permanent: false }];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/ocr/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, immutable" }] },
+    ];
   },
 };
 
