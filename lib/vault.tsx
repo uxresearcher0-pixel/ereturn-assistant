@@ -24,6 +24,9 @@ export type TaxFile = {
   updatedAt: string;
   returns: { year: string; status: "draft" | "submitted"; version: number; updatedAt: string }[];
 };
+export type DocCategory = "salary" | "bank" | "investment" | "tds" | "lastReturn" | "acknowledgement" | "id" | "other";
+export type DocMeta = { name: string; type: string; size: number; category: DocCategory };
+export type DocItem = { id: string; meta: DocMeta; size: number; createdAt: string };
 export type FileReturn = { answers: Answers; version: number; status: "draft" | "submitted" };
 
 export class ApiError extends Error {
@@ -68,6 +71,10 @@ type Ctx = {
   /** Saves; throws ApiError("conflict") if another tab or device saved first, unless force. Returns the new version. */
   saveFileReturn: (id: string, answers: Answers, base: number, opts?: { force?: boolean; submitted?: boolean }) => Promise<number>;
   markBackedUp: (error?: string | null) => void;
+  listDocs: (fileId: string) => Promise<DocItem[]>;
+  uploadDoc: (fileId: string, bytes: Uint8Array, meta: DocMeta) => Promise<string>;
+  downloadDoc: (fileId: string, docId: string) => Promise<Uint8Array>;
+  deleteDoc: (fileId: string, docId: string, password: string) => Promise<void>;
   deleteAccount: (password: string) => Promise<void>;
 };
 
@@ -270,6 +277,36 @@ export function VaultProvider({ children }: { children: React.ReactNode }) {
           body: { ...(await C.encryptJson(key, payload)), baseVersion: base, force: opts?.force === true, status: opts?.submitted ? "submitted" : "draft" },
         });
         return r.version;
+      },
+      async listDocs(fileId) {
+        const key = need();
+        const r = await api<{ documents: { id: string; metaCt: string; metaIv: string; size: number; createdAt: string }[] }>(`/api/files/${fileId}/documents`);
+        return Promise.all(r.documents.map(async (d) => ({ id: d.id, size: d.size, createdAt: d.createdAt, meta: await C.decryptJson<DocMeta>(key, d.metaCt, d.metaIv) })));
+      },
+      async uploadDoc(fileId, bytes, meta) {
+        const key = need();
+        const m = await C.encryptJson(key, meta);
+        const body = await C.encryptBytes(key, bytes);
+        const res = await fetch(`/api/files/${fileId}/documents`, {
+          method: "POST",
+          headers: { "Content-Type": "application/octet-stream", "X-Doc-Meta": `${m.iv}.${m.ciphertext}` },
+          body: body as BodyInit,
+          credentials: "same-origin",
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new ApiError((data as { error?: string }).error ?? (res.status === 413 ? "too_large" : "network"), res.status);
+        return (data as { id: string }).id;
+      },
+      async downloadDoc(fileId, docId) {
+        const key = need();
+        const res = await fetch(`/api/files/${fileId}/documents/${docId}`, { credentials: "same-origin", cache: "no-store" });
+        if (!res.ok) throw new ApiError("network", res.status);
+        return C.decryptBytes(key, new Uint8Array(await res.arrayBuffer()));
+      },
+      async deleteDoc(fileId, docId, password) {
+        if (!user) throw new ApiError("signed_out", 401);
+        const { authKey } = await C.fromPassword(password, user.kdfSalt, user.kdfIterations);
+        await api(`/api/files/${fileId}/documents/${docId}`, { method: "DELETE", body: { authKey } });
       },
       markBackedUp(error) {
         if (error) return setBackupError(error);

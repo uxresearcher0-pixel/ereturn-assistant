@@ -155,6 +155,7 @@ export function FilesView({ lang }: { lang: Lang }) {
                       isOpen={active?.id === f.id}
                       onOpen={() => open(f)}
                       onImport={() => open(f, "report#import")}
+                      onDocs={() => open(f, "documents")}
                       onChanged={async (msg) => {
                         await reload();
                         if (active?.id === f.id) {
@@ -239,7 +240,7 @@ function NewFile({ lang, onCancel, onCreate }: { lang: Lang; onCancel: () => voi
   );
 }
 
-function FileCard({ lang, f, isOpen, onOpen, onImport, onChanged, undoDays }: { lang: Lang; f: TaxFile; isOpen: boolean; onOpen: () => void; onImport: () => void; onChanged: (msg: string) => Promise<void>; undoDays: number }) {
+function FileCard({ lang, f, isOpen, onOpen, onImport, onDocs, onChanged, undoDays }: { lang: Lang; f: TaxFile; isOpen: boolean; onOpen: () => void; onImport: () => void; onDocs: () => void; onChanged: (msg: string) => Promise<void>; undoDays: number }) {
   const F = FS[lang];
   const vault = useVault();
   const uid = useId();
@@ -304,6 +305,7 @@ function FileCard({ lang, f, isOpen, onOpen, onImport, onChanged, undoDays }: { 
             <a href={`/${lang}/${SCREENS[0].id}?file=${f.id}`} target="_blank" rel="opener" className="inline-flex h-10 items-center gap-2 rounded-[var(--radius-md)] border border-line bg-card px-4 text-sm font-medium text-ink shadow-xs hover:bg-subtle">
               <Icon name="open_in_new" size={18} />{F.openNewTab}<span className="sr-only"> · {f.profile.name}{F.newTabNote}</span>
             </a>
+            <Button variant="ghost" icon="folder_copy" onClick={onDocs}>{F.documents}<span className="sr-only"> · {f.profile.name}</span></Button>
             {f.stage !== "archived" && (
               <Button variant="ghost" icon="upload_file" onClick={onImport}>{F.importLast}<span className="sr-only"> · {f.profile.name}</span></Button>
             )}

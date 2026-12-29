@@ -56,3 +56,6 @@ login
 upload_file
 picture_as_pdf
 done_all
+move_to_inbox
+image
+folder_copy

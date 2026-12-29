@@ -99,3 +99,19 @@ file input is cleared afterwards.
   a return that isn't last year's, several TINs in one PDF, no text layer (a scan), not an NBR return.
 - Tests use a synthetic PDF generated at test time (`tests/fixtures/synthetic-return.ts`); no real return is
   kept in the repository.
+
+## Document folder (per tax file)
+
+Each file has a Documents page (`/[lang]/documents`, or **Documents** on the file's card) for salary
+certificates, bank statements, investment proofs, TDS certificates, last year's return, the NBR
+acknowledgement and ID papers.
+
+- Only real PDF, JPG or PNG files are accepted (checked by their first bytes, not the name). Photos are
+  re-drawn on a canvas before upload, which drops hidden metadata such as GPS location, and scaled down to
+  2,400 px if larger. Limit: 4 MB per file, 60 per tax file, 100 MB per account.
+- Encrypted in the browser (AES-GCM with the account's data key) before upload; the file name, type and
+  category are encrypted too. The server stores ciphertext (`documents.body`, bytea) plus size and date.
+- View (in-page preview) and download decrypt in the browser. Deleting a document needs the password again.
+  Archived files are read-only.
+- A stored "Last year's return" PDF has **Import values from this return**, which hands it to the importer
+  in memory.

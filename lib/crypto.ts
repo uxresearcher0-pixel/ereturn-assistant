@@ -110,3 +110,16 @@ export async function tinTag(dataKey: Uint8Array, tin: string) {
   );
   return b64.to(await subtle().sign("HMAC", k, enc.encode(tin)));
 }
+
+/** Encrypts raw bytes: output is iv (12 bytes) followed by AES-GCM ciphertext. */
+export async function encryptBytes(dataKey: Uint8Array, bytes: Uint8Array) {
+  const iv = random(12);
+  const ct = new Uint8Array(await subtle().encrypt({ name: "AES-GCM", iv: iv as BufferSource }, await aesKey(dataKey), bytes as BufferSource));
+  const out = new Uint8Array(12 + ct.length);
+  out.set(iv);
+  out.set(ct, 12);
+  return out;
+}
+export async function decryptBytes(dataKey: Uint8Array, blob: Uint8Array) {
+  return new Uint8Array(await subtle().decrypt({ name: "AES-GCM", iv: blob.slice(0, 12) as BufferSource }, await aesKey(dataKey), blob.slice(12) as BufferSource));
+}

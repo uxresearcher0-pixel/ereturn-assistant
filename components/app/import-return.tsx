@@ -35,6 +35,19 @@ export function ImportReturn({ lang }: { lang: Lang }) {
     if (parsed) resultRef.current?.focus();
   }, [parsed]);
 
+  // A return chosen on the documents page ("Import values from this return") arrives here in memory.
+  useEffect(() => {
+    if (!draft.loaded) return;
+    import("@/lib/doc-prep").then(({ takePendingImport }) => {
+      const f = takePendingImport();
+      if (f) {
+        document.getElementById("import")?.scrollIntoView();
+        onFile(f);
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draft.loaded]);
+
   const label = (s: Suggestion) =>
     s.target.screen === DETAILS_ID ? DETAILS[s.target.field][lang] : s.key === "employer" ? I.employer : I.designation;
   const currentOf = (s: Suggestion) => {

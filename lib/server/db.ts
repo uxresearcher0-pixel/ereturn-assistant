@@ -124,6 +124,17 @@ export function ensureSchema() {
         saved_at timestamptz not null default now()
       )`;
       await db`create index if not exists file_return_versions_idx on file_return_versions (file_id, assessment_year, saved_at desc)`;
+      // Documents: name, type and category are encrypted (meta); the body is AES-GCM ciphertext. The server sees size and date only.
+      await db`create table if not exists documents (
+        id uuid primary key default gen_random_uuid(),
+        file_id uuid not null references files(id) on delete cascade,
+        meta_ct text not null,
+        meta_iv text not null,
+        body bytea not null,
+        size int not null,
+        created_at timestamptz not null default now()
+      )`;
+      await db`create index if not exists documents_file_idx on documents (file_id, created_at desc)`;
       await db`create table if not exists audit_log (
         id bigserial primary key,
         user_id uuid not null,
