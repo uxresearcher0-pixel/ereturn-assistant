@@ -88,3 +88,25 @@ export async function decryptJson<T>(dataKey: Uint8Array, ciphertext: string, iv
   const pt = await subtle().decrypt({ name: "AES-GCM", iv: b64.from(iv) as BufferSource }, await aesKey(dataKey), b64.from(ciphertext) as BufferSource);
   return JSON.parse(dec.decode(pt));
 }
+
+/** Bangladesh e-TIN: 12 digits. Accepts Bangla digits, spaces and dashes. Returns null if not valid. */
+export function normalizeTin(v: string) {
+  const d = v.replace(/[০-৯]/g, (c) => String("০১২৩৪৫৬৭৮৯".indexOf(c))).replace(/[\s-]/g, "");
+  return /^\d{12}$/.test(d) ? d : null;
+}
+
+/**
+ * Keyed fingerprint of a TIN (HMAC with a key derived from the account's data key). The server uses it
+ * only to refuse a second file with the same TIN; without the data key it can't be turned back into a TIN.
+ */
+export async function tinTag(dataKey: Uint8Array, tin: string) {
+  const base = await subtle().importKey("raw", dataKey as BufferSource, "HKDF", false, ["deriveKey"]);
+  const k = await subtle().deriveKey(
+    { name: "HKDF", hash: "SHA-256", salt: enc.encode("ereturn/tin"), info: enc.encode("ereturn/tin-tag") },
+    base,
+    { name: "HMAC", hash: "SHA-256", length: 256 },
+    false,
+    ["sign"]
+  );
+  return b64.to(await subtle().sign("HMAC", k, enc.encode(tin)));
+}

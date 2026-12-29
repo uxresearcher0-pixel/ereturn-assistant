@@ -14,7 +14,7 @@ import { t } from "@/lib/i18n";
 import { personalize } from "@/lib/personalize";
 import { useDraft, type Answers } from "@/lib/store";
 import type { Lang } from "@/lib/types";
-import { errorCode, useVault, type ReturnMeta } from "@/lib/vault";
+import { ApiError, errorCode, useVault } from "@/lib/vault";
 import { PreviewRow } from "./preview-row";
 import { TopBar } from "./top-bar";
 
@@ -53,16 +53,13 @@ export function AccountView({ lang }: { lang: Lang }) {
   const [newCode, setNewCode] = useState<string | null>(null);
   const [ack, setAck] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [returns, setReturns] = useState<ReturnMeta[] | null>(null);
-  const [viewing, setViewing] = useState<{ year: string; answers: Answers } | null>(null);
+  const [delPw, setDelPw] = useState("");
+  const [delAck, setDelAck] = useState(false);
+  const [delErr, setDelErr] = useState<string | null>(null);
+  const [delUntil, setDelUntil] = useState<string | null>(null);
   const errRef = useRef<HTMLDivElement>(null);
-  const viewRef = useRef<HTMLHeadingElement>(null);
 
-  useEffect(() => {
-    if (vault.status === "unlocked" && !newCode) vault.list().then(setReturns).catch(() => setReturns([]));
-  }, [vault, vault.status, vault.lastBackup, newCode]);
   useEffect(() => { if (err) errRef.current?.focus(); }, [err]);
-  useEffect(() => { if (viewing) viewRef.current?.focus(); }, [viewing]);
 
   const run = async (fn: () => Promise<void>) => {
     setErr(null);
@@ -150,62 +147,36 @@ export function AccountView({ lang }: { lang: Lang }) {
   } else {
     body = (
       <>
-        <section className={card} aria-labelledby="ret-h">
-          <div className="flex flex-wrap items-center gap-3">
-            <h2 id="ret-h" className="flex-1 text-xl font-semibold lh-28">{A.returnsT}</h2>
-            <Button variant="outline" icon="cloud_upload" onClick={() => vault.backup(draft.answers)}>{A.backupNow}</Button>
-          </div>
-          {vault.lastBackup && <p className="text-[13px] text-ok" role="status">{digits(A.backedUp(vault.lastBackup), lang)}</p>}
-          {returns === null ? <p className="text-sm text-ink-2">{A.loading}</p> : returns.length === 0 ? <p className="text-sm text-ink-2">{A.none}</p> : (
-            <ul className="flex flex-col gap-3">
-              {returns.map((r) => (
-                <li key={r.year} className="flex flex-col gap-3 rounded-[var(--radius-lg)] border border-line p-4 sm:flex-row sm:items-center">
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-[15px] font-semibold">{digits(A.ay(r.year.replace("-", "–")), lang)}</h3>
-                      <Badge tone={r.status === "submitted" ? "success" : "warning"} icon={r.status === "submitted" ? "task_alt" : "edit"}>{r.status === "submitted" ? A.submitted : A.draft}</Badge>
-                    </div>
-                    <p className="text-[13px] text-ink-2">
-                      {r.submittedAt ? `${A.submittedOn(fmtDate(r.submittedAt, lang))} · ` : ""}{A.updated(fmtDate(r.updatedAt, lang))} · {digits(A.versions(r.versions), lang)}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <Button variant="outline" icon="visibility" onClick={async () => setViewing({ year: r.year, answers: (await vault.load(r.year)).answers })}>{A.view}<span className="sr-only"> {r.year}</span></Button>
-                    <Button variant="ghost" icon="edit" onClick={async () => { if (confirm(A.restoreConfirm)) { draft.replaceAll((await vault.load(r.year)).answers); location.href = `/${lang}/S01`; } }}>{A.restore}</Button>
-                    <Button variant="ghost" icon="download" onClick={async () => { const b = await vault.load(r.year); download(`ereturn-${r.year}.json`, JSON.stringify(b, null, 2), "application/json"); }}>{A.download}</Button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
+        <section className={card} aria-labelledby="files-h">
+          <h2 id="files-h" className="text-xl font-semibold lh-28">{A.filesT}</h2>
+          <p className="text-[15px] lh-24 text-ink-2">{A.filesD}</p>
+          <ButtonLink href={`/${lang}/files`} icon="folder_open" className="self-start">{A.filesBtn}</ButtonLink>
           <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
             <p className="flex-1 text-[13px] text-ink-2">{A.signedInAs(vault.email ?? "")}</p>
             <Button variant="ghost" icon="logout" onClick={() => vault.signOut()}>{A.signout}</Button>
           </div>
         </section>
-        {viewing && (
-          <section className={card} aria-labelledby="view-h">
-            <div className="flex items-center gap-3">
-              <h2 id="view-h" ref={viewRef} tabIndex={-1} className="flex-1 text-xl font-semibold lh-28 outline-none">{digits(A.viewT(viewing.year.replace("-", "–")), lang)}</h2>
-              <Button variant="ghost" icon="close" onClick={() => setViewing(null)}>{A.close}</Button>
-            </div>
-            {SCREENS.map((s) => {
-              const { groups, total } = computePreview(personalize(s, viewing.answers), lang, viewing.answers);
-              if (!groups.length || s.en.step === 0) return null;
-              return (
-                <div key={s.id} className="flex flex-col gap-2">
-                  <h3 className="text-sm font-semibold">{digits(s[lang].n, lang)}</h3>
-                  {groups.map((g, gi) => (
-                    <ul key={gi} className="flex flex-col gap-1">
-                      {g.rows.map((row, ri) => <PreviewRow key={ri} state={row.state} field={row.field} value={row.value} statusLabel={S.sl[row.state]} />)}
-                    </ul>
-                  ))}
-                  {total && <p className="flex justify-between rounded-[var(--radius-md)] bg-subtle px-3 py-2 text-sm"><span>{digits(total[0], lang)}</span><strong lang="en">{total[1]}</strong></p>}
-                </div>
-              );
-            })}
-          </section>
-        )}
+        <section className={card} aria-labelledby="del-h">
+          <h2 id="del-h" className="text-xl font-semibold lh-28">{A.delT}</h2>
+          <p className="text-[15px] lh-24 text-ink-2">{A.delD}</p>
+          {delErr && <Alert tone="error" role="alert">{delErr === "retention" ? A.delLocked(delUntil ?? "") : A.err[delErr] ?? A.err.network}</Alert>}
+          <form className="flex flex-col gap-4" onSubmit={async (e) => {
+            e.preventDefault();
+            setDelErr(null);
+            setBusy(true);
+            try { await vault.deleteAccount(delPw); setDelPw(""); } catch (x) {
+              setDelErr(errorCode(x));
+              setDelUntil(x instanceof ApiError ? fmtDate((x.data.retainUntil as string) ?? null, lang) : null);
+            } finally { setBusy(false); }
+          }}>
+            <PasswordField id="del-pw" label={A.password} value={delPw} onChange={setDelPw} autoComplete="current-password" />
+            <label className="flex items-start gap-2 text-sm lh-20">
+              <input type="checkbox" checked={delAck} onChange={(e) => setDelAck(e.target.checked)} className="mt-0.5 size-4 accent-[var(--color-brand)]" />
+              {A.delAck}
+            </label>
+            <Button type="submit" variant="outline" icon="delete_forever" className="self-start border-err-border text-err-ink" disabled={busy || !delPw || !delAck}>{A.delBtn}</Button>
+          </form>
+        </section>
       </>
     );
   }
@@ -223,7 +194,6 @@ export function AccountView({ lang }: { lang: Lang }) {
         </div>
         <Alert tone="info">{A.e2e}</Alert>
         {body}
-        {vault.status === "unlocked" && <ButtonLink href={`/${lang}/S01`} variant="primary" trailingIcon="arrow_forward" className="self-start">{A.openApp}</ButtonLink>}
       </main>
     </>
   );

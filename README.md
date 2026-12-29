@@ -63,3 +63,23 @@ lib/calc.ts           field → preview mapping and tax arithmetic
 lib/flow.ts           next/back/branch rules
 lib/store.tsx         on-device draft storage
 ```
+
+## Tax files (one per taxpayer)
+
+Signed in, each taxpayer gets their own file: name and 12-digit TIN (plus optional NID and mobile), a return
+per assessment year, and a stage (Draft → Draft ready for client → Client approved → Filed on NBR → Closed →
+Archived). Filing on NBR stays manual; the app only prepares the draft, checklist and full return.
+
+- **Per tab:** the open file is remembered per browser tab, so an agent can work on different clients in
+  different tabs. The top bar always shows the open taxpayer's name and TIN.
+- **Encrypted:** profiles and returns are encrypted in the browser. The server sees only stage and dates, plus
+  a keyed hash of the TIN (HMAC with a key derived from the account's data key) used to block duplicate TINs.
+- **No silent overwrites:** every save names the version it was based on. If another tab or device saved
+  first, the save is refused (409) and the user picks "Use the saved copy" or "Keep this tab's version".
+- **Archive lock:** a closed file can be archived for 2–20 fiscal years (until 30 June). Archived files are
+  read-only and can't be deleted until then; neither can the account.
+- **Protected deletion:** needs the password again (re-derived auth key, checked server-side) and the file's
+  TIN typed again. The file is only marked; it can be restored for 30 days, then it is purged.
+- **Sign-out** removes cached client drafts from the browser. Actions are written to an `audit_log` table
+  (who, which file, what, when — no tax data).
+- An existing draft (or an older single backup) becomes the first file automatically when you sign in.

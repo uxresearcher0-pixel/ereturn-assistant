@@ -87,6 +87,50 @@ export function ensureSchema() {
         saved_at timestamptz not null default now()
       )`;
       await db`create index if not exists return_versions_idx on return_versions (user_id, assessment_year, saved_at desc)`;
+      // Tax files: one per taxpayer. The profile (name, TIN, …) is encrypted in the browser; the server
+      // sees only the stage and dates it needs to enforce the archive lock and deletion rules.
+      await db`create table if not exists files (
+        id uuid primary key default gen_random_uuid(),
+        user_id uuid not null references users(id) on delete cascade,
+        ciphertext text not null,
+        iv text not null,
+        tin_tag text,
+        stage text not null default 'draft',
+        archived_at timestamptz,
+        retain_until date,
+        delete_requested_at timestamptz,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      )`;
+      await db`create unique index if not exists files_tin_idx on files (user_id, tin_tag) where tin_tag is not null`;
+      await db`create index if not exists files_user_idx on files (user_id, updated_at desc)`;
+      await db`create table if not exists file_returns (
+        file_id uuid not null references files(id) on delete cascade,
+        assessment_year text not null,
+        status text not null default 'draft',
+        ciphertext text not null,
+        iv text not null,
+        version int not null default 1,
+        submitted_at date,
+        updated_at timestamptz not null default now(),
+        primary key (file_id, assessment_year)
+      )`;
+      await db`create table if not exists file_return_versions (
+        id bigserial primary key,
+        file_id uuid not null references files(id) on delete cascade,
+        assessment_year text not null,
+        ciphertext text not null,
+        iv text not null,
+        saved_at timestamptz not null default now()
+      )`;
+      await db`create index if not exists file_return_versions_idx on file_return_versions (file_id, assessment_year, saved_at desc)`;
+      await db`create table if not exists audit_log (
+        id bigserial primary key,
+        user_id uuid not null,
+        file_id uuid,
+        action text not null,
+        at timestamptz not null default now()
+      )`;
     })().catch((e) => {
       globalThis.__ereturnSchema = undefined;
       throw e;

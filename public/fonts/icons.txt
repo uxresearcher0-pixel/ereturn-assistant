@@ -42,3 +42,14 @@ work
 checklist
 description
 folder_zip
+create_new_folder
+folder
+folder_open
+search
+expand_less
+inventory_2
+restore_from_trash
+tab
+delete_forever
+cloud_download
+login
