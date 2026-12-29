@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import "./globals.css";
 import { GeistSans } from "geist/font/sans";
 import { DraftProvider } from "@/lib/store";
+import { VaultProvider } from "@/lib/vault";
+import { CloudSync } from "@/components/app/cloud-sync";
 import { LANGS } from "@/lib/content";
 import type { Lang } from "@/lib/types";
 
@@ -23,7 +25,12 @@ export default async function LangLayout({ children, params }: { children: React
   return (
     <html lang={lang} className={GeistSans.variable}>
       <body className="min-h-screen bg-page">
-        <DraftProvider>{children}</DraftProvider>
+        <DraftProvider>
+          <VaultProvider>
+            <CloudSync />
+            {children}
+          </VaultProvider>
+        </DraftProvider>
       </body>
     </html>
   );

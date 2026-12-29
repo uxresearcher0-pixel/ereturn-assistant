@@ -13,6 +13,7 @@ import { digits, parseAmount } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { checklist, personalize } from "@/lib/personalize";
 import { useDraft } from "@/lib/store";
+import { useVault } from "@/lib/vault";
 import type { FieldsBlock, Lang, OptionBlock } from "@/lib/types";
 import { DataTable, FieldGrid, Note, OptionList, SelectView, Summary } from "./blocks";
 import { LivePreview } from "./live-preview";
@@ -25,6 +26,7 @@ export function ScreenView({ id, lang }: { id: string; lang: Lang }) {
   const S = t(lang);
   const router = useRouter();
   const draft = useDraft();
+  const vault = useVault();
   const { answers } = draft;
   // Replace the demo employer, bank and figures with the user's own answers.
   const screen = useMemo(() => personalize(getScreen(id)!, answers), [id, answers]);
@@ -63,6 +65,7 @@ export function ScreenView({ id, lang }: { id: string; lang: Lang }) {
     setSubmitted(false);
     if (id === "V02") {
       draft.save();
+      vault.backup(answers, { submitted: true });
       draft.announce(S.receiptSaved);
       return;
     }

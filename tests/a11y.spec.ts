@@ -17,6 +17,15 @@ for (const lang of ["en", "bn"]) {
   }
 }
 
+for (const lang of ["en", "bn"]) {
+  test(`axe · ${lang}/account (signed out)`, async ({ page }) => {
+    await page.goto(`/${lang}/account`);
+    await expect(page.locator("h1")).toBeVisible();
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+  });
+}
+
 test("W01 error state is accessible", async ({ page }) => {
   await page.goto("/en/W01");
   await page.getByRole("button", { name: "Continue" }).click();

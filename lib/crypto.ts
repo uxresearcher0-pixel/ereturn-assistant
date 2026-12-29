@@ -1,0 +1,90 @@
+/**
+ * End-to-end encryption for backups (Web Crypto only).
+ *
+ * password ──PBKDF2-SHA256 (600k)──▶ master ──HKDF──▶ authKey  (sent to server, which stores only a scrypt hash)
+ *                                              └─HKDF──▶ wrapKey  (never leaves the browser)
+ * dataKey (random 256-bit) encrypts every return with AES-GCM; it is stored on the server only
+ * wrapped by wrapKey, and a second time wrapped by a key derived from the one-time recovery code.
+ */
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+
+export const b64 = {
+  to(buf: ArrayBuffer | Uint8Array) {
+    const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    let s = "";
+    bytes.forEach((b) => (s += String.fromCharCode(b)));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  },
+  from(s: string) {
+    const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4));
+    return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  },
+};
+
+const subtle = () => globalThis.crypto.subtle;
+const random = (n: number) => globalThis.crypto.getRandomValues(new Uint8Array(n));
+
+async function hkdfPair(ikm: Uint8Array, salt: Uint8Array) {
+  const base = await subtle().importKey("raw", ikm as BufferSource, "HKDF", false, ["deriveBits", "deriveKey"]);
+  const authBits = await subtle().deriveBits({ name: "HKDF", hash: "SHA-256", salt: salt as BufferSource, info: enc.encode("ereturn/auth") }, base, 256);
+  const wrapKey = await subtle().deriveKey(
+    { name: "HKDF", hash: "SHA-256", salt: salt as BufferSource, info: enc.encode("ereturn/wrap") },
+    base,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt", "decrypt"]
+  );
+  return { authKey: b64.to(authBits), wrapKey };
+}
+
+export async function fromPassword(password: string, kdfSalt: string, iterations: number) {
+  const pw = await subtle().importKey("raw", enc.encode(password.normalize("NFKC")), "PBKDF2", false, ["deriveBits"]);
+  const master = await subtle().deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: b64.from(kdfSalt) as BufferSource, iterations }, pw, 256);
+  return hkdfPair(new Uint8Array(master), enc.encode("ereturn/password"));
+}
+
+const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I
+export function newRecoveryCode() {
+  const bytes = random(20);
+  let out = "";
+  bytes.forEach((b) => (out += ALPHABET[b % 32]));
+  return out.match(/.{4}/g)!.join("-"); // e.g. 7KQM-…, 100 bits
+}
+export function normalizeCode(code: string) {
+  return code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+export async function fromRecoveryCode(code: string, email: string) {
+  return hkdfPair(enc.encode(normalizeCode(code)), enc.encode(`ereturn/recovery/${email}`));
+}
+
+export function newSalt() {
+  return b64.to(random(16));
+}
+export function newDataKey() {
+  return random(32);
+}
+
+async function aesKey(raw: Uint8Array) {
+  return subtle().importKey("raw", raw as BufferSource, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+
+export async function wrap(dataKey: Uint8Array, wrapKey: CryptoKey): Promise<string> {
+  const iv = random(12);
+  const ct = await subtle().encrypt({ name: "AES-GCM", iv: iv as BufferSource }, wrapKey, dataKey as BufferSource);
+  return b64.to(iv) + b64.to(ct); // iv is always 12 bytes = 16 chars
+}
+export async function unwrap(wrapped: string, wrapKey: CryptoKey) {
+  const iv = wrapped.slice(0, 16), ct = wrapped.slice(16);
+  return new Uint8Array(await subtle().decrypt({ name: "AES-GCM", iv: b64.from(iv) as BufferSource }, wrapKey, b64.from(ct) as BufferSource));
+}
+
+export async function encryptJson(dataKey: Uint8Array, value: unknown) {
+  const iv = random(12);
+  const ct = await subtle().encrypt({ name: "AES-GCM", iv: iv as BufferSource }, await aesKey(dataKey), enc.encode(JSON.stringify(value)));
+  return { iv: b64.to(iv), ciphertext: b64.to(ct) };
+}
+export async function decryptJson<T>(dataKey: Uint8Array, ciphertext: string, iv: string): Promise<T> {
+  const pt = await subtle().decrypt({ name: "AES-GCM", iv: b64.from(iv) as BufferSource }, await aesKey(dataKey), b64.from(ciphertext) as BufferSource);
+  return JSON.parse(dec.decode(pt));
+}

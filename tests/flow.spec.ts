@@ -11,7 +11,7 @@ test("one question at a time, with branching and language switch", async ({ page
   await page.getByRole("radio").nth(1).check({ force: true });
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page).toHaveURL(/\/en\/S03G$/);
-  await page.getByRole("link", { name: "Back" }).click();
+  await page.getByRole("link", { name: "Back", exact: true }).click();
   await expect(page).toHaveURL(/\/en\/S03$/);
   // Language toggle keeps the same question and the draft.
   await page.getByRole("link", { name: "বাংলা" }).click();

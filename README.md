@@ -9,7 +9,8 @@ A guided, one-question-at-a-time helper for preparing a Bangladesh income tax e-
 - **31 screens × 2 languages** (62 static pages), built from the same content as the Figma file *e-TIN › UI-V1*.
 - **Live preview**: typed amounts update the portal fields and totals right away. For example, the taxable salary after the ⅓ / ৳4,50,000 exemption, the rebate estimate and gross wealth. Changes are announced politely to screen readers.
 - **Branching and validation**: a revised return goes to a support route. Bank balance is required on the wealth step, with an error summary that takes focus and links to the field.
-- **Private by design**: the draft is saved only in this browser (`localStorage`). There is no server, database or analytics.
+- **Private by design**: the draft is saved in this browser (`localStorage`) as you type.
+- **Encrypted yearly backups (optional account)**: sign in to keep each assessment year's return in Postgres, so you can view it next year or on another device. Your figures are **encrypted in the browser** (PBKDF2-SHA256 600k → HKDF → AES-256-GCM). The server stores only ciphertext and a scrypt hash of a derived auth key, so it can't read returns or reset passwords. A one-time **recovery code** resets a forgotten password. Every save is also kept as a version (last 50 per year).
 - **Design system**: shadcn-style components (Tailwind v4 + CVA), Geist + Noto Sans Bengali, and a self-hosted subset of Material Symbols Rounded. Tokens mirror the Figma variables.
 
 ## Accessibility
@@ -21,13 +22,20 @@ A guided, one-question-at-a-time helper for preparing a Bangladesh income tax e-
 
 Manual check still recommended: NVDA + Firefox/Chrome on Windows (and TalkBack on Android) through one full EN and one full BN flow.
 
+## Database
+
+Set `DATABASE_URL` (Neon via the Vercel Marketplace adds it automatically). Tables are created on first request. Without it, the app works fully offline and hides the account features.
+
+Tables: `users` (salt, auth hash, wrapped data key, wrapped recovery key), `sessions` (hashed tokens, HttpOnly SameSite=Strict cookie), `returns` (one encrypted blob per user per assessment year, draft/submitted) and `return_versions`.
+
 ## Scripts
 
 ```bash
 npm install
 npm run dev               # http://localhost:3000 → /en/S01
 npm run build && npm start
-npm test                  # Playwright + axe over all 62 pages (needs a build)
+npm test                  # Playwright + axe over all pages (needs a build)
+                          # with DATABASE_URL set, also runs the encrypted-backup tests
 npm run storybook         # component explorer with the a11y panel
 npm run build-storybook && npm run test:stories
 ```

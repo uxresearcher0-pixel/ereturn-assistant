@@ -14,6 +14,6 @@ export default defineConfig({
   webServer: { command: "npm run start", url: "http://localhost:3000/en/S01", reuseExistingServer: true, timeout: 60_000 },
   projects: [
     { name: "desktop", use: { viewport: { width: 1440, height: 960 } } },
-    { name: "mobile", use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, testMatch: /a11y/ },
+    { name: "mobile", use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, testMatch: /a11y\.spec/ },
   ],
 });

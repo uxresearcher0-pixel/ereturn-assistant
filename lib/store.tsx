@@ -14,6 +14,7 @@ type Ctx = {
   setField: (screen: string, field: number, value: string) => void;
   save: () => void;
   clear: () => void;
+  replaceAll: (answers: Answers) => void;
   announce: (msg: string) => void;
   announcement: string;
 };
@@ -72,6 +73,11 @@ export function DraftProvider({ children }: { children: React.ReactNode }) {
         update((a) => ({ ...a, [screen]: { ...a[screen], fields: { ...a[screen]?.fields, [field]: v } } })),
       save: () => {
         const next = { answers: draft.answers, savedAt: stamp() };
+        persist(next);
+        setDraft(next);
+      },
+      replaceAll: (answers) => {
+        const next = { answers, savedAt: stamp() };
         persist(next);
         setDraft(next);
       },
