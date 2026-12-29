@@ -19,7 +19,6 @@ export const FIELD_MAP: Record<string, { g: number; rows: (number | null)[]; sho
   V02: { g: 0, rows: [1, null, null] },
 };
 
-export const ASSISTANT_ESTIMATE = 3120;
 
 export function fieldsOf(c: ScreenContent): FieldsBlock["f"] {
   return (c.b ?? []).filter((b): b is FieldsBlock => b.k === "fields").flatMap((b) => b.f);
@@ -152,7 +151,7 @@ export function computePreview(
     case "V02": {
       const s = getScreen("V02")!;
       const nbr = num(s, 0, answers);
-      if (groups[0]) groups[0].rows[2].value = nbr === null ? "—" : formatAmount(nbr - ASSISTANT_ESTIMATE);
+      if (groups[0]) groups[0].rows[2].value = nbr === null ? "—" : formatAmount(nbr - model(answers).balance);
       break;
     }
   }
@@ -178,19 +177,47 @@ export function computePreview(
   return { groups, total };
 }
 
-/** Plain-text checklist for "Export checklist" on the review screen. */
-export function checklist(screens: Screen[], answers: Answers): string {
-  const lines = ["e-Return Assistant · NBR e-Return field checklist · AY 2026–2027", "Demo data only. Check every value against your own documents.", ""];
-  for (const s of screens) {
-    const { groups, total } = computePreview(s, "en", answers);
-    if (!groups.length) continue;
-    lines.push(`## ${s.id} · ${s.en.n}`);
-    for (const g of groups) {
-      if (g.g) lines.push(`  ${g.g}`);
-      for (const r of g.rows) lines.push(`    [${({ C: "x", U: "x", P: "!", E: " " } as const)[r.state]}] ${r.field}: ${r.value}`);
-    }
-    if (total) lines.push(`  ${total[0]}: ${total[1]}`);
-    lines.push("");
+/** Salary TDS comes from the employer ledger (T02), which has no editable fields yet. */
+export const SALARY_TDS = 18000;
+
+/** AY 2026–2027 individual slabs (rules package v0.1, same as the design). */
+const SLABS: [number, number][] = [
+  [375000, 0],
+  [300000, 0.1],
+  [400000, 0.15],
+  [500000, 0.2],
+  [2000000, 0.25],
+  [Infinity, 0.3],
+];
+export const MIN_TAX = 5000;
+
+const amt = (id: string, i: number, a: Answers) => parseAmount(fieldValue(getScreen(id)!, "en", i, a)) ?? 0;
+
+export function taxBreakdown(totalIncome: number) {
+  let left = totalIncome;
+  const rows: { cap: number; rate: number; amount: number; tax: number }[] = [];
+  for (const [cap, rate] of SLABS) {
+    if (left <= 0) break;
+    const amount = Math.min(left, cap);
+    rows.push({ cap, rate, amount, tax: Math.round(amount * rate) });
+    left -= amount;
   }
-  return lines.join("\n");
+  return { rows, gross: rows.reduce((s, r) => s + r.tax, 0) };
 }
+
+/** Every figure the later screens show, computed from the user's answers (or the demo defaults). */
+export function model(a: Answers) {
+  const s = salary(a);
+  const int = interest(a);
+  const totalIncome = Math.round(s.taxable) + int;
+  const investment = amt("R02", 0, a) + amt("R02", 1, a) + amt("R02", 2, a);
+  const rebate = Math.round(Math.min(0.03 * totalIncome, 0.15 * investment, 1000000));
+  const tax = taxBreakdown(totalIncome);
+  const net = tax.gross > 0 ? Math.max(tax.gross - rebate, MIN_TAX) : 0;
+  const bankTds = amt("I05", 5, a);
+  const credits = SALARY_TDS + bankTds;
+  const expenditure = living(a) + [0, 1, 2, 3].reduce((x, i) => x + amt("X02", i, a), 0);
+  const wealth = [0, 1, 2, 3, 4, 5].reduce((x, i) => x + amt("W01", i, a), 0);
+  return { ...s, int, totalIncome, investment, rebate, tax, net, bankTds, credits, balance: net - credits, expenditure, wealth };
+}
+

@@ -6,11 +6,12 @@ import { Alert } from "@/components/ui/alert";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Progress } from "@/components/ui/progress";
-import { checklist, computePreview, defaultOptions, fieldValue } from "@/lib/calc";
+import { computePreview, defaultOptions, fieldValue } from "@/lib/calc";
 import { SCREENS, getScreen } from "@/lib/content";
 import { NBR_GUIDANCE, NBR_PORTAL, REVIEW_EDIT_TARGETS, REVIEW_ISSUE_TARGETS, STEP_START, indexOf, nextId, prevId } from "@/lib/flow";
 import { digits, parseAmount } from "@/lib/format";
 import { t } from "@/lib/i18n";
+import { checklist, personalize } from "@/lib/personalize";
 import { useDraft } from "@/lib/store";
 import type { FieldsBlock, Lang, OptionBlock } from "@/lib/types";
 import { DataTable, FieldGrid, Note, OptionList, SelectView, Summary } from "./blocks";
@@ -21,12 +22,13 @@ import { TopBar } from "./top-bar";
 let initialLoad = true;
 
 export function ScreenView({ id, lang }: { id: string; lang: Lang }) {
-  const screen = getScreen(id)!;
-  const c = screen[lang];
   const S = t(lang);
   const router = useRouter();
   const draft = useDraft();
   const { answers } = draft;
+  // Replace the demo employer, bank and figures with the user's own answers.
+  const screen = useMemo(() => personalize(getScreen(id)!, answers), [id, answers]);
+  const c = screen[lang];
   const [submitted, setSubmitted] = useState(false);
   const errorRef = useRef<HTMLDivElement>(null);
   const inputs = useRef<Record<number, HTMLInputElement | null>>({});
