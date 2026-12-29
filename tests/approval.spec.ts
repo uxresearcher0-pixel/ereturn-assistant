@@ -76,6 +76,7 @@ test("agent sends a link; the taxpayer asks for changes; the agent sees the note
   await page.goto("/en/files");
   await expect(page.getByText("Changes requested")).toBeVisible({ timeout: 15_000 });
 
+  if (process.env.BASE_URL) return; // live run: the database isn't reachable from here
   const db = postgres(process.env.DATABASE_URL!);
   const rows = await db`select s.ciphertext, s.note_ct from shares s join files f on f.id = s.file_id join users u on u.id = f.user_id where u.email = ${email}`;
   await db.end();
