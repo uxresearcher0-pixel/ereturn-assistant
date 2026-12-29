@@ -21,6 +21,7 @@
     "geist": "^1.10.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
+    "jszip": "^3.10.2",
     "next": "^15.5.31",
     "postgres": "^4.4.0",
     "react": "^19.3.1",

@@ -41,6 +41,13 @@ test("checklist and full return download as Word and PDF", async ({ page }) => {
   expect(listWord.name).toBe("ereturn-checklist-AY2026-2027.docx");
   const listPdf = await grab(page, /^PDF · Field checklist/);
   expect(listPdf.bytes.subarray(0, 4).toString()).toBe("%PDF");
+  const zip = await grab(page, /^Download all \(\.zip\)/);
+  expect(zip.name).toBe("ereturn-AY2026-2027.zip");
+  expect(zip.bytes.subarray(0, 2).toString()).toBe("PK");
+  const { default: JSZip } = await import("jszip");
+  expect(Object.keys((await JSZip.loadAsync(zip.bytes)).files).sort()).toEqual([
+    "ereturn-checklist-AY2026-2027.docx", "ereturn-checklist-AY2026-2027.pdf", "return-of-income-AY2026-2027.docx", "return-of-income-AY2026-2027.pdf",
+  ]);
   // The preview shows the same figures that go into the files.
   await expect(page.getByRole("region", { name: "Particulars of income" })).toContainText("Income from employment");
   await expect(page.getByText("Example Works Limited").first()).toBeVisible();

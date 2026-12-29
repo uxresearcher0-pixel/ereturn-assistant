@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { digits } from "@/lib/format";
 import { RS } from "@/lib/report-i18n";
-import { buildChecklist, buildReturn, type Doc } from "@/lib/report";
+import { AY, buildChecklist, buildReturn, type Doc } from "@/lib/report";
 import { useDraft } from "@/lib/store";
 import type { Lang } from "@/lib/types";
 
@@ -22,10 +22,25 @@ function save(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+async function render(doc: Doc, fmt: Fmt) {
+  return fmt === "docx" ? (await import("@/lib/export-docx")).toDocx(doc) : (await import("@/lib/export-pdf")).toPdf(doc);
+}
+
 export async function download(doc: Doc, fmt: Fmt) {
-  const blob = fmt === "docx" ? await (await import("@/lib/export-docx")).toDocx(doc) : (await import("@/lib/export-pdf")).toPdf(doc);
   const name = `${doc.file}.${fmt}`;
-  save(blob, name);
+  save(await render(doc, fmt), name);
+  return name;
+}
+
+/** All four files in one archive. */
+async function downloadZip(answers: Parameters<typeof buildReturn>[0], lang: Lang) {
+  const { default: JSZip } = await import("jszip");
+  const zip = new JSZip();
+  const full = buildReturn(answers);
+  const files: [Doc, Fmt][] = [[full, "docx"], [full, "pdf"], [buildChecklist(answers, lang), "docx"], [buildChecklist(answers, "en"), "pdf"]];
+  for (const [doc, fmt] of files) zip.file(`${doc.file}.${fmt}`, await render(doc, fmt));
+  const name = `ereturn-AY${AY}.zip`;
+  save(await zip.generateAsync({ type: "blob", compression: "DEFLATE" }), name);
   return name;
 }
 
@@ -34,6 +49,16 @@ export function DownloadButtons({ lang, kinds = ["checklist", "full"] }: { lang:
   const R = RS[lang];
   const { answers, announce } = useDraft();
   const [busy, setBusy] = useState<string | null>(null);
+  const zipAll = async () => {
+    setBusy("zip");
+    try {
+      announce(R.done(await downloadZip(answers, lang)));
+    } catch {
+      announce(R.failed);
+    } finally {
+      setBusy(null);
+    }
+  };
   const go = async (kind: Kind, fmt: Fmt) => {
     setBusy(`${kind}-${fmt}`);
     try {
@@ -69,6 +94,15 @@ export function DownloadButtons({ lang, kinds = ["checklist", "full"] }: { lang:
           </div>
         </div>
       ))}
+      <div className="flex flex-col gap-3 rounded-[var(--radius-lg)] border border-brand-border bg-brand-tint p-4 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <h3 className="text-sm font-semibold lh-20">{R.zip}</h3>
+          <p className="text-[13px] lh-20 text-ink-2">{R.zipD}</p>
+        </div>
+        <Button icon={busy === "zip" ? "sync" : "folder_zip"} disabled={busy !== null} onClick={zipAll}>
+          {busy === "zip" ? R.working : R.zipBtn}
+        </Button>
+      </div>
       {lang === "bn" && <p className="text-[13px] lh-20 text-ink-2">{R.pdfEn}</p>}
     </div>
   );
