@@ -15,6 +15,8 @@ export async function GET() {
     from files where user_id = ${o.user.id} order by updated_at desc`;
   const years = await db`select r.file_id, r.assessment_year, r.status, r.version, r.updated_at from file_returns r
     join files f on f.id = r.file_id where f.user_id = ${o.user.id}`;
+  const shares = await db`select distinct on (s.file_id) s.file_id, s.decision, s.decided_at, s.expires_at, s.revoked_at from shares s
+    join files f on f.id = s.file_id where f.user_id = ${o.user.id} order by s.file_id, s.created_at desc`;
   return json({
     undoDays: UNDO_DAYS,
     files: files.map((f) => ({
@@ -27,6 +29,12 @@ export async function GET() {
       deleteRequestedAt: f.delete_requested_at,
       createdAt: f.created_at,
       updatedAt: f.updated_at,
+      approval: (() => {
+        const s = shares.find((x) => x.file_id === f.id);
+        if (!s) return null;
+        const state = s.decision ?? (s.revoked_at ? "revoked" : new Date(s.expires_at) < new Date() ? "expired" : "waiting");
+        return { state, decidedAt: s.decided_at };
+      })(),
       returns: years.filter((y) => y.file_id === f.id).map((y) => ({ year: y.assessment_year, status: y.status, version: y.version, updatedAt: y.updated_at })),
     })),
   });

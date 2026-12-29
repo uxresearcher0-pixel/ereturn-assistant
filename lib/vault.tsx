@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import * as C from "./crypto";
+import type { Decision, DecisionNote, ShareInfo, Snapshot } from "./review";
 import { purgeFileCaches } from "./active-file";
 import type { Answers } from "./store";
 
@@ -23,6 +24,7 @@ export type TaxFile = {
   deleteRequestedAt: string | null;
   updatedAt: string;
   returns: { year: string; status: "draft" | "submitted"; version: number; updatedAt: string }[];
+  approval: { state: "waiting" | "approved" | "changes" | "revoked" | "expired"; decidedAt: string | null } | null;
 };
 export type DocCategory = "salary" | "bank" | "investment" | "tds" | "lastReturn" | "acknowledgement" | "id" | "other";
 export type DocMeta = { name: string; type: string; size: number; category: DocCategory };
@@ -75,6 +77,9 @@ type Ctx = {
   uploadDoc: (fileId: string, bytes: Uint8Array, meta: DocMeta) => Promise<string>;
   downloadDoc: (fileId: string, docId: string) => Promise<Uint8Array>;
   deleteDoc: (fileId: string, docId: string, password: string) => Promise<void>;
+  createShare: (fileId: string, snapshot: Snapshot, fp: string, lang: string) => Promise<string>;
+  listShares: (fileId: string) => Promise<ShareInfo[]>;
+  revokeShare: (fileId: string, shareId: string) => Promise<void>;
   deleteAccount: (password: string) => Promise<void>;
 };
 
@@ -307,6 +312,32 @@ export function VaultProvider({ children }: { children: React.ReactNode }) {
         if (!user) throw new ApiError("signed_out", 401);
         const { authKey } = await C.fromPassword(password, user.kdfSalt, user.kdfIterations);
         await api(`/api/files/${fileId}/documents/${docId}`, { method: "DELETE", body: { authKey } });
+      },
+      async createShare(fileId, snapshot, fp, lang) {
+        const key = need();
+        const shareKey = C.newDataKey();
+        const token = C.randomToken();
+        const link = `${location.origin}/${lang}/review#t=${token}&k=${C.b64.to(shareKey)}`;
+        const body = await C.encryptJson(shareKey, snapshot);
+        const env = await C.encryptJson(key, { k: C.b64.to(shareKey), link, fp });
+        await api(`/api/files/${fileId}/shares`, {
+          method: "POST",
+          body: { ...body, keyCt: env.ciphertext, keyIv: env.iv, tokenHash: await C.sha256b64(token) },
+        });
+        return link;
+      },
+      async listShares(fileId) {
+        const key = need();
+        type Row = { id: string; keyCt: string; keyIv: string; createdAt: string; expiresAt: string; revokedAt: string | null; decision: Decision | null; noteCt: string | null; noteIv: string | null; decidedAt: string | null };
+        const r = await api<{ shares: Row[] }>(`/api/files/${fileId}/shares`);
+        return Promise.all(r.shares.map(async (s) => {
+          const env = await C.decryptJson<{ k: string; link: string; fp: string }>(key, s.keyCt, s.keyIv);
+          const note = s.noteCt && s.noteIv ? await C.decryptJson<DecisionNote>(C.b64.from(env.k), s.noteCt, s.noteIv).catch(() => null) : null;
+          return { id: s.id, createdAt: s.createdAt, expiresAt: s.expiresAt, revokedAt: s.revokedAt, decision: s.decision, decidedAt: s.decidedAt, note, link: env.link, fp: env.fp };
+        }));
+      },
+      async revokeShare(fileId, shareId) {
+        await api(`/api/files/${fileId}/shares/${shareId}`, { method: "DELETE" });
       },
       markBackedUp(error) {
         if (error) return setBackupError(error);

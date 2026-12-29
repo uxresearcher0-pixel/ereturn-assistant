@@ -115,3 +115,22 @@ acknowledgement and ID papers.
   Archived files are read-only.
 - A stored "Last year's return" PDF has **Import values from this return**, which hands it to the importer
   in memory.
+
+## Client approval link
+
+On the report page, **Client approval** creates a private link for the open file's draft
+(`/[lang]/review#t=<token>&k=<key>`), valid for 14 days.
+
+- The draft snapshot is encrypted in the browser with a random share key. The key and the token live only in
+  the link's `#fragment`, which browsers never send to the server; the server stores the ciphertext and a
+  SHA-256 hash of the token. The owner keeps a copy of the key (and the link) wrapped with their data key, so
+  they can re-copy the link and read the taxpayer's note.
+- The taxpayer sees the draft read-only (with PDF download and print), enters their name and either approves
+  (with a confirmation tick) or asks for changes (note required). One answer per link; the note is encrypted
+  with the share key. Approval moves the file to **Client approved**; changes move it back to **Draft**.
+- Creating a new link turns off a waiting one; links can be revoked at any time and stop working for archived
+  or deleted files. If the draft changes after the link was made, the agent is told to send a new one.
+- Filing on the NBR portal stays manual.
+
+Each file's details (name, TIN, NID, mobile) can be edited under **Manage → Edit details**; duplicate TINs are
+refused.

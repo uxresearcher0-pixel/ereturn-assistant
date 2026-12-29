@@ -37,6 +37,9 @@ const en = {
   stage: "Stage",
   saveStage: "Save stage",
   stageSaved: "Stage saved.",
+  editDetails: "Edit details",
+  saveDetails: "Save details",
+  detailsSaved: "Details saved.",
   stages: {
     draft: "Draft",
     ready: "Draft ready for client",
@@ -124,6 +127,9 @@ const bn: typeof en = {
   stage: "ধাপ",
   saveStage: "ধাপ সংরক্ষণ",
   stageSaved: "ধাপ সংরক্ষিত হয়েছে।",
+  editDetails: "তথ্য সম্পাদনা",
+  saveDetails: "তথ্য সংরক্ষণ",
+  detailsSaved: "তথ্য সংরক্ষিত হয়েছে।",
   stages: {
     draft: "খসড়া",
     ready: "ক্লায়েন্টের জন্য খসড়া প্রস্তুত",

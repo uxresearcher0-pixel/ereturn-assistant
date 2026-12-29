@@ -123,3 +123,8 @@ export async function encryptBytes(dataKey: Uint8Array, bytes: Uint8Array) {
 export async function decryptBytes(dataKey: Uint8Array, blob: Uint8Array) {
   return new Uint8Array(await subtle().decrypt({ name: "AES-GCM", iv: blob.slice(0, 12) as BufferSource }, await aesKey(dataKey), blob.slice(12) as BufferSource));
 }
+
+export const randomToken = (n = 32) => b64.to(random(n));
+export async function sha256b64(s: string) {
+  return b64.to(await subtle().digest("SHA-256", enc.encode(s) as BufferSource));
+}

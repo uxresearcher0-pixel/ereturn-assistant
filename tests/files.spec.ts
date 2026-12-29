@@ -144,6 +144,25 @@ test("the same file edited in two tabs: nothing is overwritten, the user chooses
   await expect(alert).toHaveCount(0);
 });
 
+test("edit a file's details: duplicate TIN refused, the open file's chip updates", async ({ page }) => {
+  await signIn(page);
+  await newFile(page, { name: "Edit Me", tin: "777788889999" });
+  await page.goto("/en/files");
+  await page.getByRole("button", { name: "Manage · Edit Me" }).click({ timeout: 15_000 });
+  await page.getByRole("button", { name: "Edit details · Edit Me" }).click();
+  const name = page.getByRole("main").getByLabel("Taxpayer's full name");
+  await expect(name).toHaveValue("Edit Me");
+  await page.getByRole("main").getByLabel("TIN", { exact: true }).fill(A.tin);
+  await page.getByRole("button", { name: "Save details" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "already exists" })).toBeVisible({ timeout: 15_000 });
+  await page.getByRole("main").getByLabel("TIN", { exact: true }).fill("7777 8888 0000");
+  await name.fill("Edited Name");
+  await page.getByRole("button", { name: "Save details" }).click();
+  await expect(page.getByRole("heading", { name: "Edited Name" })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("TIN 7777 8888 0000").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Edited Name · TIN 7777 8888 0000/ })).toBeVisible();
+});
+
 test("stages, close and archive with a retention lock; deletion needs the password and TIN; restore", async ({ page }) => {
   await signIn(page);
   await page.goto("/en/files");

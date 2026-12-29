@@ -13,6 +13,7 @@ import type { Lang } from "@/lib/types";
 import { DocView } from "./doc-view";
 import { DownloadButtons } from "./downloads";
 import { ImportReturn } from "./import-return";
+import { ApprovalCard } from "./approval";
 import { TopBar } from "./top-bar";
 
 export function ReportView({ lang }: { lang: Lang }) {
@@ -67,6 +68,8 @@ export function ReportView({ lang }: { lang: Lang }) {
           <h2 id="rdl-h" className="text-lg font-semibold lh-28">{R.dlTitle}</h2>
           <DownloadButtons lang={lang} kinds={["full", "checklist"]} />
         </section>
+
+        <ApprovalCard lang={lang} />
 
         <section aria-labelledby="pv-h" className="flex flex-col gap-3">
           <h2 id="pv-h" className="text-lg font-semibold lh-28">{R.previewT}</h2>

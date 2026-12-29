@@ -8,6 +8,7 @@ import { Icon } from "@/components/ui/icon";
 import { useActiveFile } from "@/lib/active-file";
 import { SCREENS } from "@/lib/content";
 import { normalizeTin } from "@/lib/crypto";
+import { RV } from "@/lib/review-i18n";
 import { FS, fmtTin } from "@/lib/files-i18n";
 import { digits } from "@/lib/format";
 import { useDraft } from "@/lib/store";
@@ -156,6 +157,7 @@ export function FilesView({ lang }: { lang: Lang }) {
                       onOpen={() => open(f)}
                       onImport={() => open(f, "report#import")}
                       onDocs={() => open(f, "documents")}
+                      onEdited={(p) => { if (active?.id === f.id) setFile({ id: f.id, name: p.name, tin: p.tin, stage: f.stage }); }}
                       onChanged={async (msg) => {
                         await reload();
                         if (active?.id === f.id) {
@@ -190,9 +192,10 @@ export function FilesView({ lang }: { lang: Lang }) {
   );
 }
 
-function NewFile({ lang, onCancel, onCreate }: { lang: Lang; onCancel: () => void; onCreate: (p: Profile) => Promise<void> }) {
+function NewFile({ lang, onCancel, onCreate, initial, idPrefix = "nf" }: { lang: Lang; onCancel: () => void; onCreate: (p: Profile) => Promise<void>; initial?: Profile; idPrefix?: string }) {
   const F = FS[lang];
-  const [p, setP] = useState({ name: "", tin: "", nid: "", mobile: "" });
+  const editing = Boolean(initial);
+  const [p, setP] = useState({ name: initial?.name ?? "", tin: initial?.tin ?? "", nid: initial?.nid ?? "", mobile: initial?.mobile ?? "" });
   const [errs, setErrs] = useState<{ name?: string; tin?: string }>({});
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -212,7 +215,7 @@ function NewFile({ lang, onCancel, onCreate }: { lang: Lang; onCancel: () => voi
     setBusy(true);
     setErr(null);
     try {
-      await onCreate({ name: p.name.trim(), tin: tin!, nid: p.nid.trim() || undefined, mobile: p.mobile.trim() || undefined });
+      await onCreate({ ...initial, name: p.name.trim(), tin: tin!, nid: p.nid.trim() || undefined, mobile: p.mobile.trim() || undefined });
     } catch (e2) {
       setErr(errorCode(e2));
       setBusy(false);
@@ -221,30 +224,31 @@ function NewFile({ lang, onCancel, onCreate }: { lang: Lang; onCancel: () => voi
   };
 
   return (
-    <form onSubmit={submit} noValidate className={card} aria-labelledby="new-h">
-      <h2 id="new-h" className="text-lg font-semibold lh-28">{F.newFile}</h2>
+    <form onSubmit={submit} noValidate className={editing ? "flex flex-col gap-4" : card} aria-labelledby={`${idPrefix}-h`}>
+      {editing ? <h4 id={`${idPrefix}-h`} className="text-sm font-semibold">{F.editDetails}</h4> : <h2 id={`${idPrefix}-h`} className="text-lg font-semibold lh-28">{F.newFile}</h2>}
       {err && <Alert ref={errRef} tabIndex={-1} tone="error" role="alert" className="outline-none">{F.err[err] ?? F.err.network}</Alert>}
-      <Field ref={nameRef} id="nf-name" label={F.name} value={p.name} error={errs.name} autoComplete="off" required
+      <Field ref={nameRef} id={`${idPrefix}-name`} label={F.name} value={p.name} error={errs.name} autoComplete="off" required
         onChange={(e) => setP({ ...p, name: e.target.value })} />
       <div className="flex flex-col gap-4 sm:flex-row">
-        <Field id="nf-tin" label={F.tin} help={F.tinHelp} value={p.tin} error={errs.tin} inputMode="numeric" autoComplete="off" required
+        <Field id={`${idPrefix}-tin`} label={F.tin} help={F.tinHelp} value={p.tin} error={errs.tin} inputMode="numeric" autoComplete="off" required
           ref={tinRef} onChange={(e) => setP({ ...p, tin: e.target.value })} />
-        <Field id="nf-nid" label={F.nid} value={p.nid} inputMode="numeric" autoComplete="off" onChange={(e) => setP({ ...p, nid: e.target.value })} />
+        <Field id={`${idPrefix}-nid`} label={F.nid} value={p.nid} inputMode="numeric" autoComplete="off" onChange={(e) => setP({ ...p, nid: e.target.value })} />
       </div>
-      <Field id="nf-mobile" label={F.mobile} value={p.mobile} type="tel" autoComplete="off" onChange={(e) => setP({ ...p, mobile: e.target.value })} />
+      <Field id={`${idPrefix}-mobile`} label={F.mobile} value={p.mobile} type="tel" autoComplete="off" onChange={(e) => setP({ ...p, mobile: e.target.value })} />
       <div className="flex flex-wrap gap-2">
-        <Button type="submit" icon="folder_open" disabled={busy}>{busy ? F.working : F.create}</Button>
+        <Button type="submit" icon={editing ? "save" : "folder_open"} disabled={busy}>{busy ? F.working : editing ? F.saveDetails : F.create}</Button>
         <Button variant="ghost" onClick={onCancel}>{F.cancel}</Button>
       </div>
     </form>
   );
 }
 
-function FileCard({ lang, f, isOpen, onOpen, onImport, onDocs, onChanged, undoDays }: { lang: Lang; f: TaxFile; isOpen: boolean; onOpen: () => void; onImport: () => void; onDocs: () => void; onChanged: (msg: string) => Promise<void>; undoDays: number }) {
+function FileCard({ lang, f, isOpen, onOpen, onImport, onDocs, onChanged, onEdited, undoDays }: { lang: Lang; f: TaxFile; isOpen: boolean; onOpen: () => void; onImport: () => void; onDocs: () => void; onChanged: (msg: string) => Promise<void>; onEdited: (p: Profile) => void; undoDays: number }) {
   const F = FS[lang];
   const vault = useVault();
   const uid = useId();
   const [manage, setManage] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [stage, setStage] = useState<Stage>(f.stage);
   const [years, setYears] = useState(5);
   const [pw, setPw] = useState("");
@@ -288,6 +292,11 @@ function FileCard({ lang, f, isOpen, onOpen, onImport, onDocs, onChanged, undoDa
           <div className="mt-1 flex flex-wrap gap-2">
             <Badge tone={tone}>{F.stages[f.stage]}</Badge>
             {isOpen && <Badge tone="brand" icon="tab">{F.openHere}</Badge>}
+            {f.approval && f.approval.state !== "approved" && f.stage !== "archived" && (
+              <Badge tone={f.approval.state === "changes" ? "warning" : f.approval.state === "waiting" ? "brand" : "neutral"} icon="how_to_reg">
+                {RV[lang].badge[f.approval.state]}
+              </Badge>
+            )}
             {purgeOn && <Badge tone="warning" icon="schedule">{F.willDelete(fmtDate(purgeOn, lang))}</Badge>}
             {f.stage === "archived" && f.retainUntil && <Badge tone="neutral" icon="lock">{fmtDate(f.retainUntil, lang)}</Badge>}
           </div>
@@ -320,6 +329,17 @@ function FileCard({ lang, f, isOpen, onOpen, onImport, onDocs, onChanged, undoDa
 
       {manage && !f.deleteRequestedAt && (
         <div id={`${uid}-m`} className="flex flex-col gap-5 border-t border-line pt-4 sm:pl-[52px]">
+          {f.stage !== "archived" && (editing ? (
+            <NewFile lang={lang} initial={f.profile} idPrefix={`${uid}-e`} onCancel={() => setEditing(false)}
+              onCreate={async (p) => {
+                await vault.updateFile(f.id, { profile: p });
+                setEditing(false);
+                onEdited(p);
+                await onChanged(F.detailsSaved);
+              }} />
+          ) : (
+            <Button variant="outline" icon="edit" className="self-start" onClick={() => setEditing(true)}>{F.editDetails}<span className="sr-only"> · {f.profile.name}</span></Button>
+          ))}
           {f.stage !== "archived" && (
             <form className="flex flex-col gap-2 sm:flex-row sm:items-end" onSubmit={(e) => { e.preventDefault(); run(async () => (await vault.updateFile(f.id, { stage }), F.stageSaved)); }}>
               <div className="flex flex-1 flex-col gap-2">

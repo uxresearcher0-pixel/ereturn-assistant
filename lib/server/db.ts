@@ -135,6 +135,25 @@ export function ensureSchema() {
         created_at timestamptz not null default now()
       )`;
       await db`create index if not exists documents_file_idx on documents (file_id, created_at desc)`;
+      // Client approval links. The draft snapshot is encrypted with a random share key that only lives in the link's
+      // #fragment (never sent to the server); the owner keeps a copy of that key wrapped with their data key.
+      await db`create table if not exists shares (
+        id uuid primary key default gen_random_uuid(),
+        file_id uuid not null references files(id) on delete cascade,
+        token_hash text not null unique,
+        ciphertext text not null,
+        iv text not null,
+        key_ct text not null,
+        key_iv text not null,
+        created_at timestamptz not null default now(),
+        expires_at timestamptz not null,
+        revoked_at timestamptz,
+        decision text,
+        note_ct text,
+        note_iv text,
+        decided_at timestamptz
+      )`;
+      await db`create index if not exists shares_file_idx on shares (file_id, created_at desc)`;
       await db`create table if not exists audit_log (
         id bigserial primary key,
         user_id uuid not null,

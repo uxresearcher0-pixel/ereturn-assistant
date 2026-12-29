@@ -59,3 +59,11 @@ done_all
 move_to_inbox
 image
 folder_copy
+save
+how_to_reg
+content_copy
+link_off
+send
+receipt_long
+print
+error
