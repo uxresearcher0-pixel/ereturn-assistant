@@ -22,6 +22,15 @@ A guided, one-question-at-a-time helper for preparing a Bangladesh income tax e-
 
 Manual check still recommended: NVDA + Firefox/Chrome on Windows (and TalkBack on Android) through one full EN and one full BN flow.
 
+## Downloads
+
+On the review screen, and on `/[lang]/report`:
+
+- **Field checklist**: every NBR e-Return field with your value and status, as Word (.docx, in your language) or PDF (English).
+- **Full return**: your figures in the layout of NBR's IT-11GA (2023) return, with Schedule 1, Schedule 5, IT-10BB, IT-10B and attachments, as editable Word or PDF. Optional taxpayer details (name, TIN, circle and so on) are typed on the report page and stay in the browser.
+
+Files are generated in the browser (`docx`, `jspdf`), so no figures leave the device.
+
 ## Database
 
 Set `DATABASE_URL` (Neon via the Vercel Marketplace adds it automatically). Tables are created on first request. Without it, the app works fully offline and hides the account features.

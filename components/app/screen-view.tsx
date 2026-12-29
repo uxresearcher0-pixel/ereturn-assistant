@@ -8,10 +8,11 @@ import { Icon } from "@/components/ui/icon";
 import { Progress } from "@/components/ui/progress";
 import { computePreview, defaultOptions, fieldValue } from "@/lib/calc";
 import { SCREENS, getScreen } from "@/lib/content";
-import { NBR_GUIDANCE, NBR_PORTAL, REVIEW_EDIT_TARGETS, REVIEW_ISSUE_TARGETS, STEP_START, indexOf, nextId, prevId } from "@/lib/flow";
+import { NBR_GUIDANCE, NBR_PORTAL, REVIEW_EDIT_TARGETS, STEP_START, indexOf, nextId, prevId } from "@/lib/flow";
 import { digits, parseAmount } from "@/lib/format";
 import { t } from "@/lib/i18n";
-import { checklist, personalize } from "@/lib/personalize";
+import { issues, personalize } from "@/lib/personalize";
+import { Downloads } from "./downloads";
 import { useDraft } from "@/lib/store";
 import { useVault } from "@/lib/vault";
 import type { FieldsBlock, Lang, OptionBlock } from "@/lib/types";
@@ -78,13 +79,6 @@ export function ScreenView({ id, lang }: { id: string; lang: Lang }) {
         draft.clear();
         draft.announce(S.deleted);
       }
-    } else if (id === "V01") {
-      const blob = new Blob([checklist(SCREENS, answers)], { type: "text/plain;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "ereturn-checklist-AY2026-27.txt";
-      a.click();
-      URL.revokeObjectURL(a.href);
     }
   };
 
@@ -155,7 +149,7 @@ export function ScreenView({ id, lang }: { id: string; lang: Lang }) {
                   case "table":
                     return <DataTable key={bi} lang={lang} screenId={id} block={b} label={digits(c.n, lang)} />;
                   case "note":
-                    return <Note key={bi} lang={lang} screenId={id} block={b} linkHref={id === "V01" ? (i) => href(REVIEW_ISSUE_TARGETS[i]) : undefined} />;
+                    return <Note key={bi} lang={lang} screenId={id} block={b} linkHref={id === "V01" ? (i) => { const t = issues(answers)[i]?.target; return t ? href(t) : undefined; } : undefined} />;
                   case "text":
                     return <p key={bi} className="text-sm lh-20 text-ink-2">{digits(b.t, lang)}</p>;
                 }
@@ -172,6 +166,8 @@ export function ScreenView({ id, lang }: { id: string; lang: Lang }) {
                 </details>
               )}
             </section>
+
+            {id === "V01" && <Downloads lang={lang} />}
 
             <div className="flex flex-wrap items-center gap-3">
               {c.back !== false && prev && (

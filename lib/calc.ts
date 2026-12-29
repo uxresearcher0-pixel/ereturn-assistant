@@ -215,9 +215,10 @@ export function model(a: Answers) {
   const tax = taxBreakdown(totalIncome);
   const net = tax.gross > 0 ? Math.max(tax.gross - rebate, MIN_TAX) : 0;
   const bankTds = amt("I05", 5, a);
-  const credits = SALARY_TDS + bankTds;
+  const salaryTds = getScreen("T02") ? amt("T02", 0, a) : SALARY_TDS;
+  const credits = salaryTds + bankTds;
   const expenditure = living(a) + [0, 1, 2, 3].reduce((x, i) => x + amt("X02", i, a), 0);
   const wealth = [0, 1, 2, 3, 4, 5].reduce((x, i) => x + amt("W01", i, a), 0);
-  return { ...s, int, totalIncome, investment, rebate, tax, net, bankTds, credits, balance: net - credits, expenditure, wealth };
+  return { ...s, int, totalIncome, investment, rebate, tax, net, salaryTds, bankTds, credits, balance: net - credits, expenditure, wealth };
 }
 

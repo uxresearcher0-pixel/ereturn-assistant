@@ -43,8 +43,9 @@ function rules(a: Answers): Rule[] {
   n("46,525", m.tax.gross, "I03", "I05");
   n("22,970", m.net, "I03", "I05", "R02");
   n("1,850", m.bankTds, "I05");
-  n("19,850", m.credits, "I05");
-  n("3,120", m.balance, "I03", "I05", "R02");
+  n("18,000", m.salaryTds, "T02");
+  n("19,850", m.credits, "I05", "T02");
+  n("3,120", m.balance, "I03", "I05", "R02", "T02");
   n("6,24,000", m.expenditure - [0, 1, 2, 3].reduce((x, i) => x + num("X02", i, a), 0), "X01");
   n("6,52,500", m.expenditure, "X01", "X02");
   n("7,25,000", m.wealth, "W01");
@@ -97,30 +98,98 @@ function taxCard(c: ScreenContent, a: Answers, lang: "en" | "bn"): ScreenContent
   return { ...c, b: [{ ...b, c: c2 }, ...(c.b ?? []).slice(1)] };
 }
 
-/** The screen with demo names and figures replaced by what the user entered. */
-export function personalize(screen: Screen, a: Answers): Screen {
-  const rs = rules(a);
-  if (!rs.length) return screen;
+export type Issue = { target: string; en: string; bn: string };
+
+const blank = (id: string, i: number, a: Answers) => !fieldValue(getScreen(id)!, "en", i, a).trim();
+
+/** What still needs the user's attention before the draft is ready. Empty when nothing is left. */
+export function issues(a: Answers): Issue[] {
+  const out: Issue[] = [];
+  if (blank("X01", 5, a))
+    out.push({ target: "X01", en: "Travel and festivals: no amount yet · enter 0 if you spent nothing", bn: "ভ্রমণ ও উৎসব: অঙ্ক দেওয়া হয়নি · খরচ না হলে 0 লিখুন" });
+  if (!touched(a, "T02"))
+    out.push({ target: "T02", en: "Salary TDS: still the sample ledger (it lists challan Ch-0042 twice) · enter your own total", bn: "বেতনের উৎসে কর: এখনো নমুনা লেজার (চালান Ch-0042 দুবার আছে) · নিজের মোট অঙ্ক দিন" });
+  if (blank("W01", 0, a))
+    out.push({ target: "W01", en: "Bank balances: required · enter 0 if you have none", bn: "ব্যাংক স্থিতি: আবশ্যক · না থাকলে 0 লিখুন" });
+  return out;
+}
+
+/** T02: once the user enters their own TDS total, the sample ledger and its duplicate warning go away. */
+function salaryLedger(c: ScreenContent, a: Answers): ScreenContent {
+  if (c.id !== "T02" || !touched(a, "T02")) return c;
+  const v = (i: number) => fieldValue(getScreen("T02")!, "en", i, a).trim();
+  const tds = parseAmount(v(0));
+  const employer = a.I01?.fields?.[0]?.trim() || DEMO.employer;
   return {
-    id: screen.id,
-    en: taxCard(walk(screen.en, rs), a, "en"),
-    bn: taxCard(walk(screen.bn, rs), a, "bn"),
+    ...c,
+    b: c.b?.slice(0, 1),
+    p: c.p?.map((g) => ({
+      ...g,
+      r: [`U|Employer|${employer}`, `U|Certificate or Challan No.|${v(1) || "—"}`, `U|Claimed Amount|${tds === null ? v(0) : formatAmount(tds)}`, "C|Duplicate check|Done"],
+    })),
   };
 }
 
-/** Plain-text checklist for "Export checklist" on the review screen. */
-export function checklist(screens: Screen[], answers: Answers): string {
-  const lines = ["e-Return Assistant · NBR e-Return field checklist · AY 2026–2027", "Demo data only. Check every value against your own documents.", ""];
-  for (const s of screens) {
-    const { groups, total } = computePreview(personalize(s, answers), "en", answers);
-    if (!groups.length) continue;
-    lines.push(`## ${s.id} · ${s.en.n}`);
-    for (const g of groups) {
-      if (g.g) lines.push(`  ${g.g}`);
-      for (const r of g.rows) lines.push(`    [${({ C: "x", U: "x", P: "!", E: " " } as const)[r.state]}] ${r.field}: ${r.value}`);
-    }
-    if (total) lines.push(`  ${total[0]}: ${total[1]}`);
-    lines.push("");
-  }
-  return lines.join("\n");
+/** V01: the "needs attention" box, readiness rows and pending marks follow the user's answers. */
+function review(c: ScreenContent, a: Answers, lang: "en" | "bn"): ScreenContent {
+  if (c.id !== "V01") return c;
+  const list = issues(a);
+  const n = list.length;
+  const en = lang === "en";
+  const note =
+    n > 0
+      ? {
+          k: "note" as const,
+          tone: "warn" as const,
+          t: en ? `${n} ${n === 1 ? "item needs" : "items need"} attention before the draft is ready` : `খসড়া প্রস্তুত হওয়ার আগে ${n}টি বিষয় দেখতে হবে`,
+          d: en
+            ? "The form starts with sample figures. These still show sample data or are empty. Open each one, enter your own figure (0 is fine), and it clears."
+            : "ফর্মটি নমুনা অঙ্ক দিয়ে শুরু হয়। এগুলোতে এখনো নমুনা তথ্য আছে বা ঘর ফাঁকা। প্রতিটি খুলে নিজের অঙ্ক দিন (0 দেওয়া যায়), তাহলেই এটি সরে যাবে।",
+          links: list.map((x) => x[lang]),
+        }
+      : {
+          k: "note" as const,
+          tone: "success" as const,
+          t: en ? "Nothing left to fix" : "ঠিক করার মতো কিছু বাকি নেই",
+          d: en ? "Every key field has your own figure. Download your checklist and full return below." : "সব জরুরি ঘরে আপনার নিজের অঙ্ক আছে। নিচ থেকে চেকলিস্ট ও পূর্ণ রিটার্ন ডাউনলোড করুন।",
+        };
+  const xDone = !blank("X01", 5, a);
+  const tDone = touched(a, "T02");
+  const b = (c.b ?? []).map((blk) => {
+    if (blk.k === "note") return note;
+    if (blk.k === "summary")
+      return {
+        ...blk,
+        c: blk.c.map((card) => ({
+          ...card,
+          r: card.r.map((r): [string, string, string?] => {
+            if (r[2] === "w" && xDone) return [r[0].replace(/\s*\(.*\)/, ""), r[1]];
+            // A negative balance means more tax was paid than is due.
+            if (r[2] === "b" && r[1].startsWith("-")) return [en ? "Estimated excess payment (refund due)" : "আনুমানিক অতিরিক্ত পরিশোধ (ফেরতযোগ্য)", r[1].slice(1), "b"];
+            return r;
+          }),
+        })),
+      };
+    return blk;
+  });
+  const p = c.p?.map((g) => ({
+    ...g,
+    r: g.r.map((row) => {
+      const [, field] = row.split("|");
+      if (/Items to review|যাচাই বাকি/.test(field)) return n ? `P|${field}|${n}` : `C|${field}|${en ? "None" : "নেই"}`;
+      if (/Draft status|খসড়ার অবস্থা/.test(field))
+        return n ? row : `C|${field}|${en ? "Ready to file" : "দাখিলের জন্য প্রস্তুত"}`;
+      if (field === "Expenditure" && xDone) return `C|Expenditure|Complete`;
+      if (field.includes("Salary (Others)") && tDone) return `C|${field}|Confirmed`;
+      return row;
+    }),
+  }));
+  return { ...c, b, p, alt: undefined };
+}
+
+/** The screen with demo names and figures replaced by what the user entered. */
+export function personalize(screen: Screen, a: Answers): Screen {
+  const rs = rules(a);
+  const fix = (c: ScreenContent, lang: "en" | "bn") => review(salaryLedger(taxCard(walk(c, rs), a, lang), a), a, lang);
+  return { id: screen.id, en: fix(screen.en, "en"), bn: fix(screen.bn, "bn") };
 }

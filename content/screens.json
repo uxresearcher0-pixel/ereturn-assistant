@@ -2653,6 +2653,26 @@
    "d": "Your employer's certificate is the simplest proof. Challans are needed only when the certificate doesn't cover a month.",
    "b": [
     {
+     "k": "fields",
+     "f": [
+      {
+       "l": "Salary tax deducted (TDS) for the year",
+       "v": "18,000",
+       "h": "Total on your employer's TDS certificate, or the sum of your monthly salary challans"
+      },
+      {
+       "l": "Certificate or challan numbers",
+       "v": "Nodi/TDS/2026/118, Ch-0042",
+       "pre": false,
+       "h": "Optional · goes into the source tax attachment of your full return"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Sample ledger below. Once you enter your own total above, it's replaced by your figure."
+    },
+    {
      "k": "table",
      "h": [
       "Month",
@@ -2741,6 +2761,26 @@
    "t": "বেতনের উৎসে কর সনদ ও চালানের সঙ্গে মিলিয়ে নিন",
    "d": "প্রতিষ্ঠানের সনদই সবচেয়ে সহজ প্রমাণ। সনদে কোনো মাস বাদ পড়লেই কেবল চালান লাগবে।",
    "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "বছরের বেতন থেকে কর্তিত কর (TDS)",
+       "v": "18,000",
+       "h": "প্রতিষ্ঠানের TDS সনদের মোট অঙ্ক, অথবা মাসিক বেতনের চালানগুলোর যোগফল"
+      },
+      {
+       "l": "সনদ বা চালান নম্বর",
+       "v": "Nodi/TDS/2026/118, Ch-0042",
+       "pre": false,
+       "h": "ঐচ্ছিক · পূর্ণ রিটার্নের উৎসে কর সংযুক্তিতে যাবে"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "নিচে নমুনা লেজার। ওপরে নিজের মোট অঙ্ক দিলে সেটির জায়গায় আপনার অঙ্ক বসবে।"
+    },
     {
      "k": "table",
      "h": [

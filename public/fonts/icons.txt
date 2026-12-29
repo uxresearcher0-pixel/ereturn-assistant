@@ -39,3 +39,5 @@ view_agenda
 visibility
 warning
 work
+checklist
+description

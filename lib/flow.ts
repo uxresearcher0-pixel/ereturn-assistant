@@ -28,5 +28,3 @@ export function prevId(id: string): string | null {
 
 /** Review screen: each summary card's Edit goes to the start of that section. */
 export const REVIEW_EDIT_TARGETS = ["A01", "I01", "R01", "X01", "W01", "T01"];
-/** Review screen: the two "needs attention" links. */
-export const REVIEW_ISSUE_TARGETS = ["X01", "T02"];
