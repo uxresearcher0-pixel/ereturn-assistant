@@ -12,8 +12,19 @@ declare global {
   var __ereturnSchema: Promise<void> | undefined;
 }
 
+/** The Postgres URL, whatever prefix the Vercel integration gave it (DATABASE_URL, STORAGE_DATABASE_URL, …). */
+export function dbUrl(): string | undefined {
+  const env = process.env;
+  if (env.DATABASE_URL) return env.DATABASE_URL;
+  if (env.POSTGRES_URL) return env.POSTGRES_URL;
+  const key = Object.keys(env)
+    .filter((k) => /(^|_)(DATABASE_URL|POSTGRES_URL)$/.test(k) && /^postgres(ql)?:\/\//.test(env[k] ?? ""))
+    .sort((a, b) => a.length - b.length)[0];
+  return key ? env[key] : undefined;
+}
+
 function url() {
-  const u = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  const u = dbUrl();
   if (!u) throw new Error("DATABASE_URL is not set");
   return u;
 }
@@ -28,7 +39,7 @@ export function sql() {
 }
 
 export function dbConfigured() {
-  return Boolean(process.env.DATABASE_URL || process.env.POSTGRES_URL);
+  return Boolean(dbUrl());
 }
 
 export function ensureSchema() {

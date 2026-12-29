@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { NextResponse } from "next/server";
-import { ensureSchema, sql } from "./db";
+import { dbUrl, ensureSchema, sql } from "./db";
 
 export const SESSION_COOKIE = "er_session";
 const SESSION_DAYS = 14;
@@ -24,7 +24,7 @@ export function verifyAuth(authKey: string, hash: string, salt: string) {
 
 /** Stable fake salt for unknown emails, so prelogin doesn't reveal who has an account. */
 export function fakeSalt(email: string) {
-  const pepper = process.env.SALT_PEPPER || process.env.DATABASE_URL || "ereturn";
+  const pepper = process.env.SALT_PEPPER || dbUrl() || "ereturn";
   return b64(createHmac("sha256", pepper).update(email).digest().subarray(0, 16));
 }
 
