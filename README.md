@@ -83,3 +83,19 @@ Archived). Filing on NBR stays manual; the app only prepares the draft, checklis
 - **Sign-out** removes cached client drafts from the browser. Actions are written to an `audit_log` table
   (who, which file, what, when — no tax data).
 - An existing draft (or an older single backup) becomes the first file automatically when you sign in.
+
+## Import last year's return (PDF)
+
+On the report page (and from each tax file's card), choose the return PDF printed from the NBR portal last
+year (`Return-<TIN>.pdf`). It is read **in the browser** with pdf.js: never uploaded, never stored, and the
+file input is cleared afterwards.
+
+- `lib/pdf-text.ts` rebuilds visual lines from pdf.js text positions; `lib/nbr-import.ts` (pure, no network)
+  matches the printed IT-11GA / IT-10B / annex layout and suggests up to 15 values: taxpayer details (name,
+  NID, TIN, circle, zone, date of birth, father/husband, spouse, address, mobile, email), last year's closing
+  net wealth (this year's opening figure), loan and other liability balances, employer and designation.
+- Every value is a suggestion: the user ticks, edits, then applies. Values that differ from what's already
+  entered are flagged and left unticked. Warnings: a TIN different from the open file's (nothing ticked),
+  a return that isn't last year's, several TINs in one PDF, no text layer (a scan), not an NBR return.
+- Tests use a synthetic PDF generated at test time (`tests/fixtures/synthetic-return.ts`); no real return is
+  kept in the repository.

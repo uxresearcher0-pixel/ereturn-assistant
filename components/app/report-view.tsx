@@ -12,6 +12,7 @@ import { useDraft } from "@/lib/store";
 import type { Lang } from "@/lib/types";
 import { DocView } from "./doc-view";
 import { DownloadButtons } from "./downloads";
+import { ImportReturn } from "./import-return";
 import { TopBar } from "./top-bar";
 
 export function ReportView({ lang }: { lang: Lang }) {
@@ -48,6 +49,8 @@ export function ReportView({ lang }: { lang: Lang }) {
             <Link href={`/${lang}/V01`} className="font-medium text-brand underline underline-offset-2">{R.back}</Link>
           </Alert>
         )}
+
+        <ImportReturn lang={lang} />
 
         <section aria-labelledby="det-h" className={card}>
           <div className="flex flex-col gap-1">

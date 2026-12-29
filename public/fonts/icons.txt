@@ -53,3 +53,6 @@ tab
 delete_forever
 cloud_download
 login
+upload_file
+picture_as_pdf
+done_all

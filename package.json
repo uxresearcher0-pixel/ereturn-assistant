@@ -23,6 +23,7 @@
     "jspdf-autotable": "^5.0.9",
     "jszip": "^3.10.2",
     "next": "^15.5.31",
+    "pdfjs-dist": "^5.7.284",
     "postgres": "^4.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
