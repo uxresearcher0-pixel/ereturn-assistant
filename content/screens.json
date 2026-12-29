@@ -1,0 +1,3321 @@
+[
+ {
+  "id": "S01",
+  "en": {
+   "id": "S01",
+   "n": "Drafts and language",
+   "step": 0,
+   "sec": "Setup · 01 Drafts and language",
+   "q": [
+    1,
+    4
+   ],
+   "back": false,
+   "edit": false,
+   "t": "Welcome back. Continue your saved return or start a new one?",
+   "d": "Your draft is stored only on this device. Switch between English and বাংলা at any time with the button at the top.",
+   "b": [
+    {
+     "k": "summary",
+     "c": [
+      {
+       "t": "Saved draft · AY 2026–2027",
+       "e": false,
+       "r": [
+        [
+         "Last edited",
+         "28 Dec 2026, 9:15 pm"
+        ],
+        [
+         "Next unresolved section",
+         "Assessment · Heads of income",
+         "w"
+        ],
+        [
+         "Language",
+         "English"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "k": "radio",
+     "o": [
+      "s|Continue my saved draft|Picks up at the next unanswered question",
+      "-|Start a new return|Your saved draft stays until you delete it"
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "warn",
+     "t": "Using a shared or office computer?",
+     "d": "Anyone who opens this browser can see the draft. Delete it when you finish — you'll be asked to confirm first."
+    }
+   ],
+   "alt": "Delete draft",
+   "p": [
+    {
+     "g": "YOUR DRAFT",
+     "r": [
+      "C|Language|English",
+      "C|Assessment year|2026-2027",
+      "C|Storage|This device only",
+      "P|Next section|Heads of Income"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "S01",
+   "n": "খসড়া ও ভাষা",
+   "step": 0,
+   "sec": "শুরু · 01 খসড়া ও ভাষা",
+   "q": [
+    1,
+    4
+   ],
+   "back": false,
+   "edit": false,
+   "t": "আবার স্বাগতম। সংরক্ষিত রিটার্ন চালিয়ে যাবেন, নাকি নতুন শুরু করবেন?",
+   "d": "আপনার খসড়া শুধু এই ডিভাইসে সংরক্ষিত আছে। ওপরের বোতাম দিয়ে যেকোনো সময় বাংলা ও English-এর মধ্যে বদলাতে পারবেন।",
+   "b": [
+    {
+     "k": "summary",
+     "c": [
+      {
+       "t": "সংরক্ষিত খসড়া · করবর্ষ 2026–2027",
+       "e": false,
+       "r": [
+        [
+         "সর্বশেষ সম্পাদনা",
+         "28 ডিসেম্বর 2026, রাত 9:15"
+        ],
+        [
+         "পরের অসম্পূর্ণ অংশ",
+         "কর নির্ধারণ · আয়ের খাত",
+         "w"
+        ],
+        [
+         "ভাষা",
+         "বাংলা"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "k": "radio",
+     "o": [
+      "s|সংরক্ষিত খসড়া চালিয়ে যান|পরের উত্তর না দেওয়া প্রশ্ন থেকে শুরু হবে",
+      "-|নতুন রিটার্ন শুরু করুন|মুছে না ফেলা পর্যন্ত সংরক্ষিত খসড়া থেকে যাবে"
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "warn",
+     "t": "শেয়ার করা বা অফিসের কম্পিউটার ব্যবহার করছেন?",
+     "d": "এই ব্রাউজার যিনি খুলবেন, তিনিই খসড়াটি দেখতে পাবেন। কাজ শেষে মুছে ফেলুন — মোছার আগে নিশ্চিত করতে বলা হবে।"
+    }
+   ],
+   "alt": "খসড়া মুছুন",
+   "p": [
+    {
+     "g": "আপনার খসড়া",
+     "r": [
+      "C|ভাষা|বাংলা",
+      "C|করবর্ষ|2026-2027",
+      "C|সংরক্ষণ|শুধু এই ডিভাইসে",
+      "P|পরের অংশ|Heads of Income"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "S02",
+  "en": {
+   "id": "S02",
+   "n": "Assessment year",
+   "step": 0,
+   "sec": "Setup · 02 Filing setup",
+   "q": [
+    2,
+    4
+   ],
+   "t": "Which assessment year are you filing for?",
+   "d": "The assessment year is the year you file in. Income is counted for the income year just before it.",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|2026–2027|Income year: 1 July 2025 – 30 June 2026",
+      "-|2025–2026|Income year: 1 July 2024 – 30 June 2025 · late-filing guidance applies"
+     ]
+    }
+   ],
+   "why": "Tax rates, the tax-free limit and portal labels change every year. This draft is locked to the AY 2026–2027 rules package (v0.1).",
+   "p": [
+    {
+     "g": "ASSESSMENT › ASSESSMENT INFORMATION",
+     "r": [
+      "C|Return Scheme|Self",
+      "U|Assessment Year|2026-2027",
+      "U|Income Year · From|01-07-2025",
+      "U|Income Year · To|30-06-2026"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "S02",
+   "n": "করবর্ষ",
+   "step": 0,
+   "sec": "শুরু · 02 করবর্ষ ও রিটার্নের ধরন",
+   "q": [
+    2,
+    4
+   ],
+   "t": "কোন করবর্ষের রিটার্ন দাখিল করছেন?",
+   "d": "যে বছরে রিটার্ন দাখিল করবেন সেটি করবর্ষ। তার ঠিক আগের আয়বর্ষের আয় হিসাব করা হয়।",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|2026–2027|আয়বর্ষ: 1 জুলাই 2025 – 30 জুন 2026",
+      "-|2025–2026|আয়বর্ষ: 1 জুলাই 2024 – 30 জুন 2025 · বিলম্বে দাখিলের নির্দেশনা প্রযোজ্য"
+     ]
+    }
+   ],
+   "why": "প্রতি বছর করহার, করমুক্ত সীমা ও পোর্টালের ঘরের নাম বদলায়। তাই এই খসড়া করবর্ষ 2026–2027-এর নিয়ম (সংস্করণ 0.1) অনুযায়ী স্থির রাখা হয়েছে।",
+   "p": [
+    {
+     "g": "ASSESSMENT › ASSESSMENT INFORMATION",
+     "r": [
+      "C|Return Scheme|Self",
+      "U|Assessment Year|2026-2027",
+      "U|Income Year · From|01-07-2025",
+      "U|Income Year · To|30-06-2026"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "S03",
+  "en": {
+   "id": "S03",
+   "n": "Regular or revised",
+   "step": 0,
+   "sec": "Setup · 02 Filing setup",
+   "q": [
+    3,
+    4
+   ],
+   "t": "Have you already submitted a return for AY 2026–2027?",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|No, this is my first return for this year|We'll prepare a regular return",
+      "-|Yes, I need to correct a submitted return|Revised returns (section 180(2)) follow official guidance",
+      "-|I'm not sure|We'll show how to check your Tax Record on NBR"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ASSESSMENT › ASSESSMENT INFORMATION",
+     "r": [
+      "C|Return Scheme|Self",
+      "C|Assessment Year|2026-2027",
+      "C|Income Year|01-07-2025 to 30-06-2026",
+      "U|Return type|Regular e-Return"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "S03",
+   "n": "নিয়মিত বা সংশোধিত",
+   "step": 0,
+   "sec": "শুরু · 02 করবর্ষ ও রিটার্নের ধরন",
+   "q": [
+    3,
+    4
+   ],
+   "t": "করবর্ষ 2026–2027-এর রিটার্ন কি ইতিমধ্যে দাখিল করেছেন?",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|না, এ বছরের প্রথম রিটার্ন|নিয়মিত রিটার্ন প্রস্তুত করা হবে",
+      "-|হ্যাঁ, দাখিল করা রিটার্ন সংশোধন করতে চাই|সংশোধিত রিটার্ন (ধারা 180(2)) অফিশিয়াল নির্দেশনা অনুযায়ী হবে",
+      "-|নিশ্চিত নই|NBR-এ Tax Record দেখে কীভাবে যাচাই করবেন তা দেখানো হবে"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ASSESSMENT › ASSESSMENT INFORMATION",
+     "r": [
+      "C|Return Scheme|Self",
+      "C|Assessment Year|2026-2027",
+      "C|Income Year|01-07-2025 to 30-06-2026",
+      "U|Return type|Regular e-Return"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "S03G",
+  "en": {
+   "id": "S03G",
+   "n": "Revised return support route",
+   "step": 0,
+   "sec": "Setup · Support route",
+   "edit": false,
+   "cta": "Open NBR guidance",
+   "t": "Revised returns are prepared with official guidance",
+   "d": "This first release covers regular returns only. Your answers are saved and nothing has been filed.",
+   "b": [
+    {
+     "k": "note",
+     "tone": "info",
+     "t": "What to do next",
+     "d": "1. Sign in to NBR e-Return and open Revised Return (u/s 180(2)).\n2. Keep your original acknowledgement and corrected documents ready.\n3. If unsure, contact your Taxes Circle or the NBR help desk."
+    },
+    {
+     "k": "summary",
+     "c": [
+      {
+       "t": "Saved answers",
+       "e": false,
+       "r": [
+        [
+         "Assessment year",
+         "2026–2027"
+        ],
+        [
+         "Return type",
+         "Revised · not supported yet",
+         "w"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "YOUR DRAFT",
+     "r": [
+      "C|Assessment year|2026-2027",
+      "P|Return type|Revised · support route",
+      "E|Standard calculation|Not started"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "S03G",
+   "n": "সংশোধিত রিটার্নের সহায়তা পথ",
+   "step": 0,
+   "sec": "শুরু · সহায়তা পথ",
+   "edit": false,
+   "cta": "NBR নির্দেশনা খুলুন",
+   "t": "সংশোধিত রিটার্ন অফিশিয়াল নির্দেশনা অনুযায়ী প্রস্তুত করতে হয়",
+   "d": "এই প্রথম সংস্করণে শুধু নিয়মিত রিটার্ন রয়েছে। আপনার উত্তরগুলো সংরক্ষিত আছে, কিছুই দাখিল হয়নি।",
+   "b": [
+    {
+     "k": "note",
+     "tone": "info",
+     "t": "এরপর কী করবেন",
+     "d": "1. NBR ই-রিটার্নে সাইন ইন করে Revised Return খুলুন।\n2. মূল প্রাপ্তিস্বীকারপত্র ও সংশোধিত নথি হাতের কাছে রাখুন।\n3. নিশ্চিত না হলে আপনার কর সার্কেল বা NBR হেল্প ডেস্কে যোগাযোগ করুন।"
+    },
+    {
+     "k": "summary",
+     "c": [
+      {
+       "t": "সংরক্ষিত উত্তর",
+       "e": false,
+       "r": [
+        [
+         "করবর্ষ",
+         "2026–2027"
+        ],
+        [
+         "রিটার্নের ধরন",
+         "সংশোধিত · এখনো সমর্থিত নয়",
+         "w"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "আপনার খসড়া",
+     "r": [
+      "C|করবর্ষ|2026-2027",
+      "P|রিটার্নের ধরন|সংশোধিত · সহায়তা পথ",
+      "E|সাধারণ হিসাব|শুরু হয়নি"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "S04",
+  "en": {
+   "id": "S04",
+   "n": "Documents or manual entry",
+   "step": 0,
+   "sec": "Setup · 03 Documents and verification",
+   "q": [
+    4,
+    4
+   ],
+   "t": "How would you like to add your figures?",
+   "d": "You can switch later. Values suggested from documents are never used until you confirm them.",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|I'll type the figures myself|You can add a source note to any amount",
+      "-|Add documents and review suggested values|Salary certificate, payslip, PF or DPS statement, challan or last year's return (PDF or image)"
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "warn",
+     "t": "Check the period on each document",
+     "d": "A tax card for 2026–2027 projects next year's salary. We flag it and keep its values out of this return until you confirm figures for the correct year."
+    }
+   ],
+   "p": [
+    {
+     "g": "YOUR DRAFT",
+     "r": [
+      "C|Language|English",
+      "C|Assessment year|2026-2027",
+      "C|Return type|Regular",
+      "U|Entry method|Manual entry"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "S04",
+   "n": "নথি বা নিজে লেখা",
+   "step": 0,
+   "sec": "শুরু · 03 নথি ও যাচাই",
+   "q": [
+    4,
+    4
+   ],
+   "t": "অঙ্কগুলো কীভাবে যোগ করতে চান?",
+   "d": "পরে বদলাতে পারবেন। নথি থেকে প্রস্তাবিত অঙ্ক আপনি নিশ্চিত না করা পর্যন্ত ব্যবহার করা হবে না।",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|আমি নিজে অঙ্ক লিখব|প্রতিটি অঙ্কের সঙ্গে উৎসের নোট রাখতে পারবেন",
+      "-|নথি দিয়ে প্রস্তাবিত অঙ্ক যাচাই করব|বেতন সনদ, পে-স্লিপ, PF বা DPS বিবরণী, চালান বা গত বছরের রিটার্ন (PDF বা ছবি)"
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "warn",
+     "t": "প্রতিটি নথির সময়কাল মিলিয়ে নিন",
+     "d": "2026–2027 সালের ট্যাক্স কার্ডে পরের বছরের সম্ভাব্য বেতন থাকে। আমরা সেটি চিহ্নিত করি এবং সঠিক বছরের অঙ্ক নিশ্চিত না করা পর্যন্ত এই রিটার্নের বাইরে রাখি।"
+    }
+   ],
+   "p": [
+    {
+     "g": "আপনার খসড়া",
+     "r": [
+      "C|ভাষা|বাংলা",
+      "C|করবর্ষ|2026-2027",
+      "C|রিটার্নের ধরন|নিয়মিত",
+      "U|লেখার পদ্ধতি|নিজে লেখা"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "A01",
+  "en": {
+   "id": "A01",
+   "n": "Resident status",
+   "step": 1,
+   "sec": "Assessment · 04 Assessment and income heads",
+   "q": [
+    1,
+    10
+   ],
+   "t": "Were you a resident of Bangladesh during the income year?",
+   "d": "Income year: 1 July 2025 – 30 June 2026",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|Resident|You stayed in Bangladesh 183 days or more, or 90 days or more plus 365 days over the previous four years",
+      "-|Non-resident|Different rates apply · we'll guide you to the specialist route",
+      "-|I'm not sure|We'll ask for your travel dates and work it out with you"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ASSESSMENT › ASSESSMENT INFORMATION",
+     "r": [
+      "C|Return Scheme|Self",
+      "C|Assessment Year|2026-2027",
+      "C|Income Year|01-07-2025 to 30-06-2026",
+      "U|Resident Status|Resident"
+     ]
+    },
+    {
+     "g": "ASSESSMENT › HEADS OF INCOME",
+     "r": [
+      "E|Any taxable income in the income year?|—"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "A01",
+   "n": "আবাসিক অবস্থা",
+   "step": 1,
+   "sec": "কর নির্ধারণ · 04 করবর্ষ ও আয়ের খাত",
+   "q": [
+    1,
+    10
+   ],
+   "t": "আয়বর্ষে আপনি কি বাংলাদেশের নিবাসী ছিলেন?",
+   "d": "আয়বর্ষ: 1 জুলাই 2025 – 30 জুন 2026",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|নিবাসী|বাংলাদেশে 183 দিন বা তার বেশি ছিলেন, অথবা 90 দিন বা তার বেশি এবং আগের চার বছরে মোট 365 দিন",
+      "-|অনিবাসী|ভিন্ন করহার প্রযোজ্য · বিশেষ সহায়তা পথে নিয়ে যাওয়া হবে",
+      "-|নিশ্চিত নই|ভ্রমণের তারিখ জেনে আমরা একসাথে নির্ধারণ করব"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ASSESSMENT › ASSESSMENT INFORMATION",
+     "r": [
+      "C|Return Scheme|Self",
+      "C|Assessment Year|2026-2027",
+      "C|Income Year|01-07-2025 to 30-06-2026",
+      "U|Resident Status|Resident"
+     ]
+    },
+    {
+     "g": "ASSESSMENT › HEADS OF INCOME",
+     "r": [
+      "E|Any taxable income in the income year?|—"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "A02",
+  "en": {
+   "id": "A02",
+   "n": "Taxable income heads",
+   "step": 1,
+   "sec": "Assessment · 04 Assessment and income heads",
+   "q": [
+    2,
+    10
+   ],
+   "t": "Which kinds of taxable income did you have?",
+   "d": "Select all that apply. This release fully supports salary and bank or deposit income.",
+   "b": [
+    {
+     "k": "checkbox",
+     "o": [
+      "s|Employment (salary)|One or more employers, including bonus and allowances",
+      "-|Rent from house or property|Specialist route · guidance provided",
+      "-|Agriculture|Specialist route",
+      "-|Business or profession|Specialist route",
+      "-|Capital gains|Specialist route",
+      "s|Financial assets|Bank interest or profit, DPS, FDR, savings",
+      "-|Other sources|Specialist route"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ASSESSMENT › ASSESSMENT INFORMATION",
+     "r": [
+      "C|Return Scheme|Self",
+      "C|Assessment Year|2026-2027",
+      "C|Income Year|01-07-2025 to 30-06-2026",
+      "C|Resident Status|Resident"
+     ]
+    },
+    {
+     "g": "ASSESSMENT › HEADS OF INCOME",
+     "r": [
+      "C|Any taxable income in the income year?|Yes",
+      "U|Income from Employment|Selected",
+      "U|Income from Financial Assets|Selected",
+      "E|Rent, Agriculture, Business, Capital Gains, Other|Not selected"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "A02",
+   "n": "করযোগ্য আয়ের খাত",
+   "step": 1,
+   "sec": "কর নির্ধারণ · 04 করবর্ষ ও আয়ের খাত",
+   "q": [
+    2,
+    10
+   ],
+   "t": "কোন কোন খাতে করযোগ্য আয় ছিল?",
+   "d": "প্রযোজ্য সব বেছে নিন। এই সংস্করণে বেতন এবং ব্যাংক বা আমানতের আয় পুরোপুরি সমর্থিত।",
+   "b": [
+    {
+     "k": "checkbox",
+     "o": [
+      "s|চাকরি (বেতন)|এক বা একাধিক নিয়োগকর্তা, বোনাস ও ভাতাসহ",
+      "-|বাড়ি বা সম্পত্তির ভাড়া|বিশেষ সহায়তা পথ · নির্দেশনা দেওয়া হবে",
+      "-|কৃষি|বিশেষ সহায়তা পথ",
+      "-|ব্যবসা বা পেশা|বিশেষ সহায়তা পথ",
+      "-|মূলধনী মুনাফা|বিশেষ সহায়তা পথ",
+      "s|আর্থিক সম্পদ|ব্যাংকের সুদ বা মুনাফা, DPS, FDR, সঞ্চয়",
+      "-|অন্যান্য উৎস|বিশেষ সহায়তা পথ"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ASSESSMENT › ASSESSMENT INFORMATION",
+     "r": [
+      "C|Return Scheme|Self",
+      "C|Assessment Year|2026-2027",
+      "C|Income Year|01-07-2025 to 30-06-2026",
+      "C|Resident Status|Resident"
+     ]
+    },
+    {
+     "g": "ASSESSMENT › HEADS OF INCOME",
+     "r": [
+      "C|Any taxable income in the income year?|Yes",
+      "U|Income from Employment|Selected",
+      "U|Income from Financial Assets|Selected",
+      "E|Rent, Agriculture, Business, Capital Gains, Other|Not selected"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "A03",
+  "en": {
+   "id": "A03",
+   "n": "Special income sources",
+   "step": 1,
+   "sec": "Assessment · 04 Assessment and income heads",
+   "q": [
+    3,
+    10
+   ],
+   "t": "Did you have income from any of these sources?",
+   "d": "Select all that apply.",
+   "b": [
+    {
+     "k": "checkbox",
+     "o": [
+      "-|Partner of a firm|",
+      "-|Member of an association of persons (AoP)|",
+      "-|Income earned outside Bangladesh|",
+      "-|Income of your spouse or minor children|Only if they are not assessed separately",
+      "s|None of these|"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ASSESSMENT › HEADS OF INCOME",
+     "r": [
+      "C|Income from Employment|Selected",
+      "C|Income from Financial Assets|Selected",
+      "U|Any income from the following sources?|None"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "A03",
+   "n": "বিশেষ উৎসের আয়",
+   "step": 1,
+   "sec": "কর নির্ধারণ · 04 করবর্ষ ও আয়ের খাত",
+   "q": [
+    3,
+    10
+   ],
+   "t": "নিচের কোনো উৎস থেকে কি আয় ছিল?",
+   "d": "প্রযোজ্য সব বেছে নিন।",
+   "b": [
+    {
+     "k": "checkbox",
+     "o": [
+      "-|কোনো ফার্মের অংশীদার|",
+      "-|ব্যক্তিসংঘের (AoP) সদস্য|",
+      "-|বাংলাদেশের বাইরে অর্জিত আয়|",
+      "-|স্বামী/স্ত্রী বা নাবালক সন্তানের আয়|যদি তাঁদের আলাদাভাবে কর নির্ধারণ না হয়",
+      "s|এগুলোর কোনোটিই নয়|"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ASSESSMENT › HEADS OF INCOME",
+     "r": [
+      "C|Income from Employment|Selected",
+      "C|Income from Financial Assets|Selected",
+      "U|Any income from the following sources?|None"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "A04",
+  "en": {
+   "id": "A04",
+   "n": "Fully exempt income",
+   "step": 1,
+   "sec": "Assessment · 04 Assessment and income heads",
+   "q": [
+    4,
+    10
+   ],
+   "t": "Did you have any income that is fully exempt from tax?",
+   "d": "For example, income listed as exempt in the Sixth Schedule, Part 1.",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|No|",
+      "-|Yes|We'll ask for the type and amount"
+     ]
+    }
+   ],
+   "why": "Don't include the general salary exemption here. It is calculated automatically in the salary step.",
+   "p": [
+    {
+     "g": "ASSESSMENT › HEADS OF INCOME",
+     "r": [
+      "C|Income from Employment|Selected",
+      "C|Income from Financial Assets|Selected",
+      "C|Any income from the following sources?|None"
+     ]
+    },
+    {
+     "g": "ASSESSMENT › TAX EXEMPTED INCOME",
+     "r": [
+      "U|Any income which is fully exempted from tax?|No"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "A04",
+   "n": "সম্পূর্ণ করমুক্ত আয়",
+   "step": 1,
+   "sec": "কর নির্ধারণ · 04 করবর্ষ ও আয়ের খাত",
+   "q": [
+    4,
+    10
+   ],
+   "t": "আপনার কি এমন কোনো আয় ছিল যা সম্পূর্ণ করমুক্ত?",
+   "d": "যেমন ষষ্ঠ তফসিলের অংশ 1-এ করমুক্ত হিসেবে তালিকাভুক্ত আয়।",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|না|",
+      "-|হ্যাঁ|ধরন ও অঙ্ক জানতে চাওয়া হবে"
+     ]
+    }
+   ],
+   "why": "বেতনের সাধারণ করমুক্ত অংশ এখানে যোগ করবেন না। বেতনের ধাপে সেটি স্বয়ংক্রিয়ভাবে হিসাব হবে।",
+   "p": [
+    {
+     "g": "ASSESSMENT › HEADS OF INCOME",
+     "r": [
+      "C|Income from Employment|Selected",
+      "C|Income from Financial Assets|Selected",
+      "C|Any income from the following sources?|None"
+     ]
+    },
+    {
+     "g": "ASSESSMENT › TAX EXEMPTED INCOME",
+     "r": [
+      "U|Any income which is fully exempted from tax?|No"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "A05",
+  "en": {
+   "id": "A05",
+   "n": "Voluntary disclosure",
+   "step": 1,
+   "sec": "Assessment · 04 Assessment and income heads",
+   "q": [
+    5,
+    10
+   ],
+   "t": "Do you need to declare income you left out of a previous year's return?",
+   "d": "This is called voluntary disclosure. Most people answer No.",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|No|",
+      "-|Yes|We'll pause the standard path and show official guidance"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ASSESSMENT › TAX EXEMPTED INCOME",
+     "r": [
+      "C|Any income which is fully exempted from tax?|No"
+     ]
+    },
+    {
+     "g": "ASSESSMENT › VOLUNTARY DISCLOSURE OF INCOME",
+     "r": [
+      "U|Voluntary Disclosure of Income under 1st Schedule|No"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "A05",
+   "n": "স্বপ্রণোদিত আয় ঘোষণা",
+   "step": 1,
+   "sec": "কর নির্ধারণ · 04 করবর্ষ ও আয়ের খাত",
+   "q": [
+    5,
+    10
+   ],
+   "t": "আগের কোনো বছরের রিটার্নে বাদ পড়া আয় কি ঘোষণা করতে চান?",
+   "d": "একে স্বপ্রণোদিত আয় ঘোষণা বলে। বেশিরভাগ করদাতার উত্তর ‘না’।",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|না|",
+      "-|হ্যাঁ|সাধারণ ধাপ থামিয়ে অফিশিয়াল নির্দেশনা দেখানো হবে"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ASSESSMENT › TAX EXEMPTED INCOME",
+     "r": [
+      "C|Any income which is fully exempted from tax?|No"
+     ]
+    },
+    {
+     "g": "ASSESSMENT › VOLUNTARY DISCLOSURE OF INCOME",
+     "r": [
+      "U|Voluntary Disclosure of Income under 1st Schedule|No"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "A06",
+  "en": {
+   "id": "A06",
+   "n": "Main income location",
+   "step": 1,
+   "sec": "Assessment · 05 Additional information",
+   "q": [
+    6,
+    10
+   ],
+   "t": "Where was your main job or income source based?",
+   "d": "Choose the city corporation or area of your main workplace. It sets your tax zone and minimum tax.",
+   "b": [
+    {
+     "k": "select",
+     "l": "Location of main source of income",
+     "h": "Type a city, district or upazila to search",
+     "v": "Dhaka North City Corporation"
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION",
+     "r": [
+      "U|Location of Main Source of Income|Dhaka North City Corporation",
+      "E|Taxpayer benefits|—",
+      "E|Claim tax rebate for investment?|—",
+      "E|Donation (6th Schedule Part-2)?|—"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "A06",
+   "n": "প্রধান আয়ের উৎসের এলাকা",
+   "step": 1,
+   "sec": "কর নির্ধারণ · 05 অতিরিক্ত তথ্য",
+   "q": [
+    6,
+    10
+   ],
+   "t": "আপনার প্রধান চাকরি বা আয়ের উৎস কোথায় ছিল?",
+   "d": "প্রধান কর্মস্থলের সিটি কর্পোরেশন বা এলাকা বেছে নিন। এটি দিয়ে কর অঞ্চল ও ন্যূনতম কর নির্ধারিত হয়।",
+   "b": [
+    {
+     "k": "select",
+     "l": "প্রধান আয়ের উৎসের এলাকা",
+     "h": "শহর, জেলা বা উপজেলার নাম লিখে খুঁজুন",
+     "v": "ঢাকা উত্তর সিটি কর্পোরেশন"
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION",
+     "r": [
+      "U|Location of Main Source of Income|Dhaka North City Corporation",
+      "E|Taxpayer benefits|—",
+      "E|Claim tax rebate for investment?|—",
+      "E|Donation (6th Schedule Part-2)?|—"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "A07",
+  "en": {
+   "id": "A07",
+   "n": "Taxpayer benefits",
+   "step": 1,
+   "sec": "Assessment · 05 Additional information",
+   "q": [
+    7,
+    10
+   ],
+   "t": "Do any of these taxpayer categories apply to you?",
+   "d": "These can raise your tax-free limit. We only ask for what proves the category you choose.",
+   "b": [
+    {
+     "k": "checkbox",
+     "o": [
+      "-|War-wounded gazetted freedom fighter or wounded gazetted July fighter|",
+      "-|Person with disability or third gender|",
+      "-|Parent or legal guardian of a person with disability|",
+      "s|None of these|"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION",
+     "r": [
+      "C|Location of Main Source of Income|Dhaka North City Corporation",
+      "U|Taxpayer benefits|None",
+      "E|Claim tax rebate for investment?|—",
+      "E|Donation (6th Schedule Part-2)?|—"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "A07",
+   "n": "বিশেষ করসুবিধা",
+   "step": 1,
+   "sec": "কর নির্ধারণ · 05 অতিরিক্ত তথ্য",
+   "q": [
+    7,
+    10
+   ],
+   "t": "নিচের কোনো বিশেষ করদাতা শ্রেণি কি আপনার জন্য প্রযোজ্য?",
+   "d": "এগুলোতে করমুক্ত সীমা বাড়তে পারে। আপনি যে শ্রেণি বেছে নেবেন, শুধু তা প্রমাণের তথ্য চাওয়া হবে।",
+   "b": [
+    {
+     "k": "checkbox",
+     "o": [
+      "-|যুদ্ধাহত গেজেটভুক্ত মুক্তিযোদ্ধা বা আহত গেজেটভুক্ত জুলাই যোদ্ধা|",
+      "-|প্রতিবন্ধী ব্যক্তি বা তৃতীয় লিঙ্গের করদাতা|",
+      "-|প্রতিবন্ধী ব্যক্তির পিতা-মাতা বা আইনগত অভিভাবক|",
+      "s|এগুলোর কোনোটিই নয়|"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION",
+     "r": [
+      "C|Location of Main Source of Income|Dhaka North City Corporation",
+      "U|Taxpayer benefits|None",
+      "E|Claim tax rebate for investment?|—",
+      "E|Donation (6th Schedule Part-2)?|—"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "A08",
+  "en": {
+   "id": "A08",
+   "n": "Investment rebate",
+   "step": 1,
+   "sec": "Assessment · 05 Additional information",
+   "q": [
+    8,
+    10
+   ],
+   "t": "Did you invest in anything that qualifies for a tax rebate?",
+   "d": "For example, a DPS or your recognized provident fund.",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|Yes|We'll ask for the actual amounts paid during the income year",
+      "-|No|",
+      "-|I'm not sure|We'll show the eligible categories"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION",
+     "r": [
+      "C|Location of Main Source of Income|Dhaka North City Corporation",
+      "C|Taxpayer benefits|None",
+      "U|Claim tax rebate for investment?|Yes",
+      "E|Donation (6th Schedule Part-2)?|—"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "A08",
+   "n": "বিনিয়োগ রেয়াত",
+   "step": 1,
+   "sec": "কর নির্ধারণ · 05 অতিরিক্ত তথ্য",
+   "q": [
+    8,
+    10
+   ],
+   "t": "কর রেয়াতযোগ্য কোনো খাতে কি বিনিয়োগ করেছেন?",
+   "d": "যেমন DPS বা স্বীকৃত প্রভিডেন্ট ফান্ড।",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|হ্যাঁ|আয়বর্ষে প্রকৃত জমার অঙ্ক জানতে চাওয়া হবে",
+      "-|না|",
+      "-|নিশ্চিত নই|যোগ্য খাতগুলো দেখানো হবে"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION",
+     "r": [
+      "C|Location of Main Source of Income|Dhaka North City Corporation",
+      "C|Taxpayer benefits|None",
+      "U|Claim tax rebate for investment?|Yes",
+      "E|Donation (6th Schedule Part-2)?|—"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "A09",
+  "en": {
+   "id": "A09",
+   "n": "Donation",
+   "step": 1,
+   "sec": "Assessment · 05 Additional information",
+   "q": [
+    9,
+    10
+   ],
+   "t": "Did you make a donation listed in the Sixth Schedule, Part 2?",
+   "d": "Such as donations to approved charitable hospitals, educational institutions or national funds.",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "-|Yes|We'll ask for the type, recipient and receipt",
+      "s|No|"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION",
+     "r": [
+      "C|Location of Main Source of Income|Dhaka North City Corporation",
+      "C|Taxpayer benefits|None",
+      "C|Claim tax rebate for investment?|Yes",
+      "U|Donation (6th Schedule Part-2)?|No"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "A09",
+   "n": "অনুদান",
+   "step": 1,
+   "sec": "কর নির্ধারণ · 05 অতিরিক্ত তথ্য",
+   "q": [
+    9,
+    10
+   ],
+   "t": "ষষ্ঠ তফসিলের অংশ 2-এ তালিকাভুক্ত কোনো খাতে কি দান করেছেন?",
+   "d": "যেমন অনুমোদিত দাতব্য হাসপাতাল, শিক্ষাপ্রতিষ্ঠান বা জাতীয় তহবিলে দান।",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "-|হ্যাঁ|ধরন, গ্রহীতা ও রসিদ জানতে চাওয়া হবে",
+      "s|না|"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION",
+     "r": [
+      "C|Location of Main Source of Income|Dhaka North City Corporation",
+      "C|Taxpayer benefits|None",
+      "C|Claim tax rebate for investment?|Yes",
+      "U|Donation (6th Schedule Part-2)?|No"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "A10",
+  "en": {
+   "id": "A10",
+   "n": "IT-10B screening",
+   "step": 1,
+   "sec": "Assessment · 05 Additional information",
+   "q": [
+    10,
+    10
+   ],
+   "t": "On 30 June 2026, did any of these apply to you?",
+   "d": "This decides whether the full assets and liabilities statement (IT-10B) is mandatory this year.",
+   "b": [
+    {
+     "k": "checkbox",
+     "o": [
+      "-|Gross wealth over ৳50,00,000|Everything you owned, before subtracting loans",
+      "-|You owned a motor car|",
+      "-|You owned assets outside Bangladesh|",
+      "-|You were a shareholder-director of a company|",
+      "-|You owned a house or apartment|",
+      "s|None of these|"
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "success",
+     "t": "IT-10B looks optional for you",
+     "d": "The portal will still ask for your Amount of Gross Wealth. You can choose the full statement later in Assets."
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION › IT10B REQUIREMENTS",
+     "r": [
+      "U|Gross Wealth over 50,00,000?|No",
+      "U|Own Motor Car?|No",
+      "U|Own Offshore Property?|No",
+      "U|Shareholder director of a company?|No",
+      "U|Have any House Property?|No"
+     ]
+    },
+    {
+     "g": "ADDITIONAL INFORMATION › IT10B REQUIREMENTS",
+     "r": [
+      "P|IT10B may not be mandatory. Still want to submit?|Decide in Assets"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "A10",
+   "n": "আইটি-১০বি প্রযোজ্যতা",
+   "step": 1,
+   "sec": "কর নির্ধারণ · 05 অতিরিক্ত তথ্য",
+   "q": [
+    10,
+    10
+   ],
+   "t": "30 জুন 2026 তারিখে নিচের কোনোটি কি আপনার ক্ষেত্রে প্রযোজ্য ছিল?",
+   "d": "এর ভিত্তিতে নির্ধারিত হবে এ বছর সম্পদ ও দায়ের পূর্ণ বিবরণী (আইটি-১০বি) বাধ্যতামূলক কি না।",
+   "b": [
+    {
+     "k": "checkbox",
+     "o": [
+      "-|মোট সম্পদ ৳50,00,000-এর বেশি|ঋণ বাদ দেওয়ার আগে আপনার মালিকানার সবকিছু",
+      "-|নিজের মোটরগাড়ি ছিল|",
+      "-|বাংলাদেশের বাইরে সম্পদ ছিল|",
+      "-|কোনো কোম্পানির শেয়ারহোল্ডার-পরিচালক ছিলেন|",
+      "-|নিজের বাড়ি বা অ্যাপার্টমেন্ট ছিল|",
+      "s|এগুলোর কোনোটিই নয়|"
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "success",
+     "t": "আপনার জন্য আইটি-১০বি ঐচ্ছিক মনে হচ্ছে",
+     "d": "তবু পোর্টালে Amount of Gross Wealth লিখতে হবে। চাইলে সম্পদ অংশে পূর্ণ বিবরণী বেছে নিতে পারবেন।"
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION › IT10B REQUIREMENTS",
+     "r": [
+      "U|Gross Wealth over 50,00,000?|No",
+      "U|Own Motor Car?|No",
+      "U|Own Offshore Property?|No",
+      "U|Shareholder director of a company?|No",
+      "U|Have any House Property?|No"
+     ]
+    },
+    {
+     "g": "ADDITIONAL INFORMATION › IT10B REQUIREMENTS",
+     "r": [
+      "P|IT10B may not be mandatory. Still want to submit?|Decide in Assets"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "I01",
+  "en": {
+   "id": "I01",
+   "n": "Employer and designation",
+   "step": 2,
+   "sec": "Income · 06 Employment income",
+   "q": [
+    1,
+    5
+   ],
+   "t": "Who was your employer during the income year?",
+   "d": "Use the name and job title printed on your salary certificate for 1 July 2025 – 30 June 2026.",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "Name of the employer",
+       "v": "Nodi Tech Ltd.",
+       "pre": false,
+       "full": true
+      },
+      {
+       "l": "Designation",
+       "v": "Product Designer",
+       "pre": false,
+       "full": true
+      }
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "info",
+     "t": "Worked for more than one employer?",
+     "d": "You can add another employer after finishing this one."
+    }
+   ],
+   "p": [
+    {
+     "g": "INCOME › INCOME FROM EMPLOYMENT",
+     "r": [
+      "U|Name of the Employer|Nodi Tech Ltd.",
+      "U|Designation|Product Designer",
+      "E|Employment Type|—"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "I01",
+   "n": "প্রতিষ্ঠান ও পদবি",
+   "step": 2,
+   "sec": "আয় · 06 চাকরি থেকে আয়",
+   "q": [
+    1,
+    5
+   ],
+   "t": "আয়বর্ষে আপনার নিয়োগকর্তা কে ছিলেন?",
+   "d": "1 জুলাই 2025 – 30 জুন 2026 সময়ের বেতন সনদে লেখা প্রতিষ্ঠানের নাম ও পদবি ব্যবহার করুন।",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "প্রতিষ্ঠানের নাম",
+       "v": "Nodi Tech Ltd.",
+       "pre": false,
+       "full": true
+      },
+      {
+       "l": "পদবি",
+       "v": "Product Designer",
+       "pre": false,
+       "full": true
+      }
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "info",
+     "t": "একাধিক প্রতিষ্ঠানে কাজ করেছেন?",
+     "d": "এটি শেষ করার পর আরেকটি প্রতিষ্ঠান যোগ করতে পারবেন।"
+    }
+   ],
+   "p": [
+    {
+     "g": "INCOME › INCOME FROM EMPLOYMENT",
+     "r": [
+      "U|Name of the Employer|Nodi Tech Ltd.",
+      "U|Designation|Product Designer",
+      "E|Employment Type|—"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "I02",
+  "en": {
+   "id": "I02",
+   "n": "Employment type",
+   "step": 2,
+   "sec": "Income · 06 Employment income",
+   "q": [
+    2,
+    5
+   ],
+   "t": "How is your salary paid?",
+   "d": "Choose the option that matches your employer.",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|Private sector or other than government pay scale|Most private companies and NGOs",
+      "-|Government pay scale|Specialist route · different exemption rules",
+      "-|Salary subject to a reduced tax rate (SRO)|Specialist route · guidance provided"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "INCOME › INCOME FROM EMPLOYMENT",
+     "r": [
+      "C|Name of the Employer|Nodi Tech Ltd.",
+      "C|Designation|Product Designer",
+      "U|Employment Type|Private/Other than Government Pay Scale"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "I02",
+   "n": "চাকরির ধরন",
+   "step": 2,
+   "sec": "আয় · 06 চাকরি থেকে আয়",
+   "q": [
+    2,
+    5
+   ],
+   "t": "আপনার বেতন কোন কাঠামোতে দেওয়া হয়?",
+   "d": "আপনার প্রতিষ্ঠানের সঙ্গে মেলে এমন বিকল্প বেছে নিন।",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|বেসরকারি বা সরকারি বেতনস্কেলের বাইরে|বেশিরভাগ বেসরকারি কোম্পানি ও এনজিও",
+      "-|সরকারি বেতনস্কেল|বিশেষ সহায়তা পথ · করমুক্তির নিয়ম ভিন্ন",
+      "-|হ্রাসকৃত করহারের বেতন (এসআরও)|বিশেষ সহায়তা পথ · নির্দেশনা দেওয়া হবে"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "INCOME › INCOME FROM EMPLOYMENT",
+     "r": [
+      "C|Name of the Employer|Nodi Tech Ltd.",
+      "C|Designation|Product Designer",
+      "U|Employment Type|Private/Other than Government Pay Scale"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "I03",
+  "en": {
+   "id": "I03",
+   "n": "Salary and allowances",
+   "step": 2,
+   "sec": "Income · 06 Employment income",
+   "q": [
+    3,
+    5
+   ],
+   "t": "What did Nodi Tech Ltd. pay you during the income year?",
+   "d": "Enter annual totals from your salary certificate. Type 0 if you received none; leave blank only if you don't know yet.",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "Basic salary",
+       "v": "6,00,000"
+      },
+      {
+       "l": "House rent allowance",
+       "v": "3,00,000"
+      },
+      {
+       "l": "Medical allowance",
+       "v": "60,000"
+      },
+      {
+       "l": "Conveyance allowance",
+       "v": "30,000"
+      },
+      {
+       "l": "Festival bonus",
+       "v": "1,00,000",
+       "h": "All festival bonuses in the year",
+       "st": "Focus"
+      },
+      {
+       "l": "Employer's contribution to RPF",
+       "v": "60,000",
+       "h": "Recognized provident fund only"
+      }
+     ]
+    }
+   ],
+   "why": "The general exemption (one-third of income, up to ৳4,50,000) is applied automatically. You'll see it in the preview.",
+   "p": [
+    {
+     "g": "EMPLOYMENT › PARTICULARS",
+     "r": [
+      "U|Basic Salary|6,00,000",
+      "U|House Rent Allowance|3,00,000",
+      "U|Medical Allowance|60,000",
+      "U|Conveyance Allowance|30,000",
+      "U|Festival Bonus|1,00,000",
+      "U|Employer's Contribution to RPF|60,000"
+     ]
+    }
+   ],
+   "tot": [
+    "Taxable salary after ৳3,83,333 exemption",
+    "7,66,667"
+   ]
+  },
+  "bn": {
+   "id": "I03",
+   "n": "বেতন ও ভাতা",
+   "step": 2,
+   "sec": "আয় · 06 চাকরি থেকে আয়",
+   "q": [
+    3,
+    5
+   ],
+   "t": "আয়বর্ষে Nodi Tech Ltd. আপনাকে কত দিয়েছে?",
+   "d": "বেতন সনদ থেকে বার্ষিক মোট অঙ্ক লিখুন। কিছু না পেলে 0 লিখুন; অঙ্ক জানা না থাকলেই কেবল ফাঁকা রাখুন।",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "মূল বেতন",
+       "v": "6,00,000"
+      },
+      {
+       "l": "বাড়িভাড়া ভাতা",
+       "v": "3,00,000"
+      },
+      {
+       "l": "চিকিৎসা ভাতা",
+       "v": "60,000"
+      },
+      {
+       "l": "যাতায়াত ভাতা",
+       "v": "30,000"
+      },
+      {
+       "l": "উৎসব বোনাস",
+       "v": "1,00,000",
+       "h": "বছরের সব উৎসব বোনাস",
+       "st": "Focus"
+      },
+      {
+       "l": "প্রতিষ্ঠানের RPF জমা",
+       "v": "60,000",
+       "h": "শুধু স্বীকৃত প্রভিডেন্ট ফান্ড"
+      }
+     ]
+    }
+   ],
+   "why": "সাধারণ করমুক্ত অংশ (আয়ের এক-তৃতীয়াংশ, সর্বোচ্চ ৳4,50,000) স্বয়ংক্রিয়ভাবে বাদ যাবে। প্রিভিউতে দেখতে পাবেন।",
+   "p": [
+    {
+     "g": "EMPLOYMENT › PARTICULARS",
+     "r": [
+      "U|Basic Salary|6,00,000",
+      "U|House Rent Allowance|3,00,000",
+      "U|Medical Allowance|60,000",
+      "U|Conveyance Allowance|30,000",
+      "U|Festival Bonus|1,00,000",
+      "U|Employer's Contribution to RPF|60,000"
+     ]
+    }
+   ],
+   "tot": [
+    "করমুক্ত ৳3,83,333 বাদে করযোগ্য বেতন",
+    "7,66,667"
+   ]
+  }
+ },
+ {
+  "id": "I04",
+  "en": {
+   "id": "I04",
+   "n": "Bank interest",
+   "step": 2,
+   "sec": "Income · 07 Bank and deposit income",
+   "q": [
+    4,
+    5
+   ],
+   "t": "Did you receive any bank interest or profit during the income year?",
+   "d": "Include savings accounts, DPS, FDR and other deposits, even if an account was closed.",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|Yes|",
+      "-|No|"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "INCOME › INCOME FROM EMPLOYMENT",
+     "r": [
+      "C|Taxable income from employment|7,66,667"
+     ]
+    },
+    {
+     "g": "INCOME › INCOME FROM FINANCIAL ASSETS",
+     "r": [
+      "U|Type of income|Bank/FI Interest/Profit",
+      "E|Gross Interest/Profit|—"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "I04",
+   "n": "ব্যাংকের সুদ",
+   "step": 2,
+   "sec": "আয় · 07 ব্যাংক ও আমানত থেকে আয়",
+   "q": [
+    4,
+    5
+   ],
+   "t": "আয়বর্ষের মধ্যে কি ব্যাংক থেকে কোনো সুদ বা মুনাফা পেয়েছেন?",
+   "d": "সঞ্চয়ী হিসাব, DPS, FDR ও অন্যান্য আমানত ধরুন, হিসাব বন্ধ হয়ে গেলেও।",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|হ্যাঁ|",
+      "-|না|"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "INCOME › INCOME FROM EMPLOYMENT",
+     "r": [
+      "C|Taxable income from employment|7,66,667"
+     ]
+    },
+    {
+     "g": "INCOME › INCOME FROM FINANCIAL ASSETS",
+     "r": [
+      "U|Type of income|Bank/FI Interest/Profit",
+      "E|Gross Interest/Profit|—"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "I05",
+  "en": {
+   "id": "I05",
+   "n": "Deposit details",
+   "step": 2,
+   "sec": "Income · 07 Bank and deposit income",
+   "q": [
+    5,
+    5
+   ],
+   "t": "Enter the details from your bank's tax certificate",
+   "d": "Keep each value separate. A DPS closed during the year can show interest with a zero year-end balance.",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "Bank and branch",
+       "v": "Shapla Bank PLC · Gulshan branch",
+       "pre": false,
+       "full": true
+      },
+      {
+       "l": "Account type",
+       "v": "DPS · closed 15 May 2026",
+       "pre": false
+      },
+      {
+       "l": "Account reference",
+       "v": "•••• 4821",
+       "pre": false,
+       "h": "Masked by default"
+      },
+      {
+       "l": "Gross interest or profit",
+       "v": "18,500",
+       "h": "Before tax was deducted"
+      },
+      {
+       "l": "Related fees or charges",
+       "v": "0"
+      },
+      {
+       "l": "Tax deducted at source (TDS)",
+       "v": "1,850"
+      },
+      {
+       "l": "Year-end balance, 30 June 2026",
+       "v": "0",
+       "h": "0 because the DPS was closed"
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "INCOME › INCOME FROM FINANCIAL ASSETS",
+     "r": [
+      "C|Type of income|Bank/FI Interest/Profit",
+      "U|Bank/FI Name|Shapla Bank PLC",
+      "U|Account Type|DPS",
+      "U|Gross Interest/Profit|18,500",
+      "U|Related Fees/Charges|0",
+      "U|TDS|1,850",
+      "U|Year End Balance|0"
+     ]
+    }
+   ],
+   "tot": [
+    "Net income from financial assets",
+    "18,500"
+   ]
+  },
+  "bn": {
+   "id": "I05",
+   "n": "আমানতের বিবরণ",
+   "step": 2,
+   "sec": "আয় · 07 ব্যাংক ও আমানত থেকে আয়",
+   "q": [
+    5,
+    5
+   ],
+   "t": "ব্যাংকের কর সনদ থেকে তথ্য লিখুন",
+   "d": "প্রতিটি অঙ্ক আলাদা রাখুন। বছরের মাঝে বন্ধ হওয়া DPS-এ সুদ থাকতে পারে, কিন্তু বছরশেষের স্থিতি শূন্য হয়।",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "ব্যাংক ও শাখা",
+       "v": "Shapla Bank PLC · Gulshan শাখা",
+       "pre": false,
+       "full": true
+      },
+      {
+       "l": "অ্যাকাউন্টের ধরন",
+       "v": "DPS · বন্ধ 15 মে 2026",
+       "pre": false
+      },
+      {
+       "l": "অ্যাকাউন্ট রেফারেন্স",
+       "v": "•••• 4821",
+       "pre": false,
+       "h": "স্বয়ংক্রিয়ভাবে আংশিক লুকানো"
+      },
+      {
+       "l": "মোট সুদ বা মুনাফা",
+       "v": "18,500",
+       "h": "কর কাটার আগের অঙ্ক"
+      },
+      {
+       "l": "সংশ্লিষ্ট ফি বা চার্জ",
+       "v": "0"
+      },
+      {
+       "l": "উৎসে কর (TDS)",
+       "v": "1,850"
+      },
+      {
+       "l": "30 জুন 2026-এ বছরশেষের স্থিতি",
+       "v": "0",
+       "h": "DPS বন্ধ হওয়ায় 0"
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "INCOME › INCOME FROM FINANCIAL ASSETS",
+     "r": [
+      "C|Type of income|Bank/FI Interest/Profit",
+      "U|Bank/FI Name|Shapla Bank PLC",
+      "U|Account Type|DPS",
+      "U|Gross Interest/Profit|18,500",
+      "U|Related Fees/Charges|0",
+      "U|TDS|1,850",
+      "U|Year End Balance|0"
+     ]
+    }
+   ],
+   "tot": [
+    "আর্থিক সম্পদ থেকে নিট আয়",
+    "18,500"
+   ]
+  }
+ },
+ {
+  "id": "R01",
+  "en": {
+   "id": "R01",
+   "n": "Investment categories",
+   "step": 3,
+   "sec": "Rebate · 08 Investment rebate",
+   "q": [
+    1,
+    2
+   ],
+   "t": "Which investments did you make during the income year?",
+   "d": "Fully supported: DPS and recognized provident fund. Other categories show guidance on whether they apply.",
+   "b": [
+    {
+     "k": "checkbox",
+     "o": [
+      "s|Deposit Pension Scheme (DPS)|",
+      "s|Recognized Provident Fund (RPF)|Your contribution and your employer's",
+      "-|Life insurance premium|Guidance",
+      "-|Approved savings certificates and government securities|Guidance",
+      "-|Listed stocks or mutual funds|Guidance",
+      "-|Others|Guidance"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "REBATE › INVESTMENT CATEGORY",
+     "r": [
+      "U|Deposit Pension Scheme (DPS)|Selected",
+      "U|Recognized Provident Fund (RPF)|Selected",
+      "E|Total Actual Investment|—"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "R01",
+   "n": "বিনিয়োগের খাত",
+   "step": 3,
+   "sec": "রেয়াত · 08 বিনিয়োগের কর রেয়াত",
+   "q": [
+    1,
+    2
+   ],
+   "t": "আয়বর্ষে কোন কোন খাতে বিনিয়োগ করেছেন?",
+   "d": "পুরোপুরি সমর্থিত: DPS ও স্বীকৃত প্রভিডেন্ট ফান্ড। অন্য খাতে প্রযোজ্যতার নির্দেশনা দেখানো হবে।",
+   "b": [
+    {
+     "k": "checkbox",
+     "o": [
+      "s|ডিপোজিট পেনশন স্কিম (DPS)|",
+      "s|স্বীকৃত প্রভিডেন্ট ফান্ড (RPF)|আপনার ও প্রতিষ্ঠানের জমা",
+      "-|জীবনবিমার প্রিমিয়াম|নির্দেশনা",
+      "-|অনুমোদিত সঞ্চয়পত্র ও সরকারি সিকিউরিটিজ|নির্দেশনা",
+      "-|তালিকাভুক্ত শেয়ার বা মিউচুয়াল ফান্ড|নির্দেশনা",
+      "-|অন্যান্য|নির্দেশনা"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "REBATE › INVESTMENT CATEGORY",
+     "r": [
+      "U|Deposit Pension Scheme (DPS)|Selected",
+      "U|Recognized Provident Fund (RPF)|Selected",
+      "E|Total Actual Investment|—"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "R02",
+  "en": {
+   "id": "R02",
+   "n": "DPS and RPF amounts",
+   "step": 3,
+   "sec": "Rebate · 08 Investment rebate",
+   "q": [
+    2,
+    2
+   ],
+   "t": "How much did you actually pay in during the income year?",
+   "d": "Count only deposits made between 1 July 2025 and 30 June 2026, even if the DPS was opened earlier.",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "DPS deposits paid",
+       "v": "60,000",
+       "h": "12 instalments × ৳5,000 · Jul 2025 – Jun 2026",
+       "full": true
+      },
+      {
+       "l": "Your RPF contribution",
+       "v": "60,000"
+      },
+      {
+       "l": "Employer's RPF contribution",
+       "v": "60,000",
+       "h": "Same as in your salary"
+      },
+      {
+       "l": "Fund recognition",
+       "v": "Confirmed · NBR-recognized fund",
+       "pre": false,
+       "full": true
+      }
+     ]
+    }
+   ],
+   "why": "Rebate is the lowest of 3% of taxable income, 15% of eligible investment, or ৳10,00,000 (rules package AY 2026–27 v0.1, to be verified).",
+   "p": [
+    {
+     "g": "REBATE › DPS AND RECOGNIZED PROVIDENT FUND",
+     "r": [
+      "U|Deposit Pension Scheme (DPS)|60,000",
+      "U|Recognized Provident Fund · employee|60,000",
+      "U|Recognized Provident Fund · employer|60,000"
+     ]
+    },
+    {
+     "g": "REBATE › SUMMARY",
+     "r": [
+      "U|Total Actual Investment|1,80,000",
+      "U|Total Allowable Investment for Rebate|1,80,000",
+      "P|3% of taxable income (7,85,167)|23,555 · estimate"
+     ]
+    }
+   ],
+   "tot": [
+    "Estimated tax rebate",
+    "23,555"
+   ]
+  },
+  "bn": {
+   "id": "R02",
+   "n": "DPS ও RPF-এর অঙ্ক",
+   "step": 3,
+   "sec": "রেয়াত · 08 বিনিয়োগের কর রেয়াত",
+   "q": [
+    2,
+    2
+   ],
+   "t": "আয়বর্ষে প্রকৃতপক্ষে কত জমা দিয়েছেন?",
+   "d": "শুধু 1 জুলাই 2025 থেকে 30 জুন 2026-এর মধ্যে দেওয়া কিস্তি ধরুন, DPS আগে খোলা হলেও।",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "DPS-এ প্রকৃত জমা",
+       "v": "60,000",
+       "h": "12 কিস্তি × ৳5,000 · জুলাই 2025 – জুন 2026",
+       "full": true
+      },
+      {
+       "l": "নিজের RPF জমা",
+       "v": "60,000"
+      },
+      {
+       "l": "প্রতিষ্ঠানের RPF জমা",
+       "v": "60,000",
+       "h": "বেতনের হিসাবে যে অঙ্ক আছে"
+      },
+      {
+       "l": "তহবিলের স্বীকৃতি",
+       "v": "নিশ্চিত · NBR-স্বীকৃত তহবিল",
+       "pre": false,
+       "full": true
+      }
+     ]
+    }
+   ],
+   "why": "রেয়াত হবে করযোগ্য আয়ের 3%, যোগ্য বিনিয়োগের 15% অথবা ৳10,00,000 — এই তিনটির মধ্যে যেটি কম (করবর্ষ 2026–27-এর নিয়ম, সংস্করণ 0.1, যাচাই সাপেক্ষ)।",
+   "p": [
+    {
+     "g": "REBATE › DPS AND RECOGNIZED PROVIDENT FUND",
+     "r": [
+      "U|Deposit Pension Scheme (DPS)|60,000",
+      "U|Recognized Provident Fund · employee|60,000",
+      "U|Recognized Provident Fund · employer|60,000"
+     ]
+    },
+    {
+     "g": "REBATE › SUMMARY",
+     "r": [
+      "U|Total Actual Investment|1,80,000",
+      "U|Total Allowable Investment for Rebate|1,80,000",
+      "P|3% of taxable income (7,85,167)|23,555 · estimate"
+     ]
+    }
+   ],
+   "tot": [
+    "আনুমানিক কর রেয়াত",
+    "23,555"
+   ]
+  }
+ },
+ {
+  "id": "X01",
+  "en": {
+   "id": "X01",
+   "n": "Everyday living costs",
+   "step": 4,
+   "sec": "Expenditure · 09 Lifestyle expenditure",
+   "q": [
+    1,
+    2
+   ],
+   "t": "What did you spend on everyday living during the income year?",
+   "d": "Enter yearly totals you paid yourself. Type 0 for none, or leave blank to mark ‘Not known yet’ and come back later.",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "Food, clothing and essentials",
+       "v": "2,40,000"
+      },
+      {
+       "l": "House rent and accommodation",
+       "v": "3,00,000"
+      },
+      {
+       "l": "Transport",
+       "v": "36,000"
+      },
+      {
+       "l": "Electricity, gas, water and internet",
+       "v": "48,000",
+       "h": "Add itemized bills (optional)"
+      },
+      {
+       "l": "Education",
+       "v": "0",
+       "h": "0 · confirmed none"
+      },
+      {
+       "l": "Travel and festivals",
+       "v": "",
+       "h": "Not known yet · we'll remind you in Review"
+      }
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "info",
+     "t": "Shared or family-paid costs",
+     "d": "Enter only your share. Add a comment if a relative paid part of the rent."
+    }
+   ],
+   "p": [
+    {
+     "g": "EXPENDITURE",
+     "r": [
+      "U|Food, Clothing and Other Essentials|2,40,000",
+      "U|Accommodation Expense|3,00,000",
+      "U|Transport Expense|36,000",
+      "U|Electricity, Gas, Water, Internet|48,000",
+      "C|Education Expenses|0",
+      "P|Festival, Travel and Other Special Expenses|Not known yet"
+     ]
+    }
+   ],
+   "tot": [
+    "Expenditure so far (provisional)",
+    "6,24,000"
+   ]
+  },
+  "bn": {
+   "id": "X01",
+   "n": "দৈনন্দিন জীবনযাপন ব্যয়",
+   "step": 4,
+   "sec": "ব্যয় · 09 জীবনযাপন ব্যয়",
+   "q": [
+    1,
+    2
+   ],
+   "t": "আয়বর্ষে দৈনন্দিন জীবনযাপনে কত খরচ করেছেন?",
+   "d": "নিজে পরিশোধ করা বার্ষিক মোট অঙ্ক লিখুন। খরচ না থাকলে 0 লিখুন, আর জানা না থাকলে ফাঁকা রেখে ‘এখনো জানা নেই’ চিহ্নিত করুন।",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "খাবার, পোশাক ও নিত্যপ্রয়োজনীয়",
+       "v": "2,40,000"
+      },
+      {
+       "l": "বাড়িভাড়া ও আবাসন",
+       "v": "3,00,000"
+      },
+      {
+       "l": "যাতায়াত",
+       "v": "36,000"
+      },
+      {
+       "l": "বিদ্যুৎ, গ্যাস, পানি ও ইন্টারনেট",
+       "v": "48,000",
+       "h": "চাইলে আলাদা বিল যোগ করুন"
+      },
+      {
+       "l": "শিক্ষা",
+       "v": "0",
+       "h": "0 · কোনো খরচ নেই, নিশ্চিত"
+      },
+      {
+       "l": "ভ্রমণ ও উৎসব",
+       "v": "",
+       "h": "এখনো জানা নেই · যাচাই ধাপে মনে করিয়ে দেওয়া হবে"
+      }
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "info",
+     "t": "ভাগাভাগি বা পরিবারের দেওয়া খরচ",
+     "d": "শুধু নিজের অংশ লিখুন। আত্মীয় ভাড়ার কিছু অংশ দিলে মন্তব্য যোগ করুন।"
+    }
+   ],
+   "p": [
+    {
+     "g": "EXPENDITURE",
+     "r": [
+      "U|Food, Clothing and Other Essentials|2,40,000",
+      "U|Accommodation Expense|3,00,000",
+      "U|Transport Expense|36,000",
+      "U|Electricity, Gas, Water, Internet|48,000",
+      "C|Education Expenses|0",
+      "P|Festival, Travel and Other Special Expenses|Not known yet"
+     ]
+    }
+   ],
+   "tot": [
+    "এ পর্যন্ত ব্যয় (অস্থায়ী)",
+    "6,24,000"
+   ]
+  }
+ },
+ {
+  "id": "X02",
+  "en": {
+   "id": "X02",
+   "n": "Medical, loan interest and earlier tax",
+   "step": 4,
+   "sec": "Expenditure · 09 Lifestyle expenditure",
+   "q": [
+    2,
+    2
+   ],
+   "t": "Did you pay any of these during the income year?",
+   "d": "These are also counted as expenditure on the portal.",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "Medical expenses you paid",
+       "v": "25,000"
+      },
+      {
+       "l": "Interest paid on personal loans",
+       "v": "0",
+       "h": "Interest portion only, not principal"
+      },
+      {
+       "l": "Tax paid with last year's return (AY 2025–2026)",
+       "v": "3,500",
+       "h": "Paid 28 Nov 2025 · challan date recorded",
+       "full": true
+      },
+      {
+       "l": "Other expenses",
+       "v": "0"
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "EXPENDITURE",
+     "r": [
+      "C|Living expenses so far|6,24,000",
+      "U|Medical Expenses|25,000",
+      "U|Interest Payment of Personal Loan|0",
+      "U|Tax Paid in Last Year with Return|3,500",
+      "U|Other Expenses|0",
+      "P|Festival, Travel and Other Special Expenses|Not known yet"
+     ]
+    }
+   ],
+   "tot": [
+    "Total expenditure (provisional)",
+    "6,52,500"
+   ]
+  },
+  "bn": {
+   "id": "X02",
+   "n": "চিকিৎসা, ঋণের সুদ ও আগের কর",
+   "step": 4,
+   "sec": "ব্যয় · 09 জীবনযাপন ব্যয়",
+   "q": [
+    2,
+    2
+   ],
+   "t": "আয়বর্ষে কি নিচের কোনোটি পরিশোধ করেছেন?",
+   "d": "পোর্টালে এগুলোও ব্যয় হিসেবে গণ্য হয়।",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "নিজে পরিশোধ করা চিকিৎসা ব্যয়",
+       "v": "25,000"
+      },
+      {
+       "l": "ব্যক্তিগত ঋণের সুদ",
+       "v": "0",
+       "h": "শুধু সুদের অংশ, আসল নয়"
+      },
+      {
+       "l": "গত বছরের রিটার্নের সঙ্গে দেওয়া কর (করবর্ষ 2025–2026)",
+       "v": "3,500",
+       "h": "পরিশোধ 28 নভেম্বর 2025 · চালানের তারিখ সংরক্ষিত",
+       "full": true
+      },
+      {
+       "l": "অন্যান্য ব্যয়",
+       "v": "0"
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "EXPENDITURE",
+     "r": [
+      "C|Living expenses so far|6,24,000",
+      "U|Medical Expenses|25,000",
+      "U|Interest Payment of Personal Loan|0",
+      "U|Tax Paid in Last Year with Return|3,500",
+      "U|Other Expenses|0",
+      "P|Festival, Travel and Other Special Expenses|Not known yet"
+     ]
+    }
+   ],
+   "tot": [
+    "মোট ব্যয় (অস্থায়ী)",
+    "6,52,500"
+   ]
+  }
+ },
+ {
+  "id": "W01",
+  "en": {
+   "step": 5,
+   "sec": "Assets · 10 Gross wealth check",
+   "q": [
+    1,
+    2
+   ],
+   "t": "What did you own on 30 June 2026?",
+   "d": "Enter year-end values before subtracting any loans. Keep items you declared before at their earlier value, and new purchases at actual cost.",
+   "id": "W01",
+   "n": "Gross wealth",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "Bank balances",
+       "h": "All accounts, including the closed DPS at 0",
+       "v": ""
+      },
+      {
+       "l": "Cash in hand",
+       "v": "25,000"
+      },
+      {
+       "l": "Mobile wallet balances",
+       "v": "4,500"
+      },
+      {
+       "l": "Provident fund closing balance",
+       "v": "3,10,000",
+       "h": "From your PF statement"
+      },
+      {
+       "l": "Furniture and electronics",
+       "v": "1,45,500",
+       "h": "Earlier items at declared value + new purchases at cost"
+      },
+      {
+       "l": "Other investments and valuables",
+       "v": "0"
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION › IT10B REQUIREMENTS",
+     "r": [
+      "P|Amount of Gross Wealth|Provisional · 1 value pending"
+     ]
+    },
+    {
+     "g": "ASSETS ON 30 JUNE 2026 · YOUR WORKSHEET",
+     "r": [
+      "E|Bank Balances|—",
+      "C|Cash in Hand|25,000",
+      "C|Mobile Wallet Balance|4,500",
+      "C|Provident Fund Closing Balance|3,10,000",
+      "C|Furniture and Electronics|1,45,500",
+      "C|Other Investments and Valuables|0"
+     ]
+    }
+   ],
+   "tot": [
+    "Gross wealth (provisional)",
+    "4,85,000"
+   ],
+   "validation": {
+    "summaryTitle": "There is a problem",
+    "summaryLink": "Enter your bank balances on 30 June 2026, or type 0 if you had none",
+    "fieldError": "Enter your bank balances, or type 0 if you had none",
+    "totalDone": "Gross wealth on 30 June 2026",
+    "totalPending": "Gross wealth (provisional)"
+   }
+  },
+  "bn": {
+   "step": 5,
+   "sec": "সম্পদ · 10 মোট সম্পদ যাচাই",
+   "q": [
+    1,
+    2
+   ],
+   "t": "30 জুন 2026 তারিখে আপনার কী কী সম্পদ ছিল?",
+   "d": "ঋণ বাদ দেওয়ার আগের বছরশেষের মূল্য লিখুন। আগে ঘোষণা করা জিনিস আগের মূল্যে, নতুন কেনা জিনিস প্রকৃত দামে লিখুন।",
+   "id": "W01",
+   "n": "মোট সম্পদ",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "ব্যাংক স্থিতি",
+       "h": "বন্ধ DPS (0) সহ সব হিসাব",
+       "v": ""
+      },
+      {
+       "l": "হাতে নগদ",
+       "v": "25,000"
+      },
+      {
+       "l": "মোবাইল ওয়ালেটের স্থিতি",
+       "v": "4,500"
+      },
+      {
+       "l": "প্রভিডেন্ট ফান্ডের সমাপনী স্থিতি",
+       "v": "3,10,000",
+       "h": "PF বিবরণী অনুযায়ী"
+      },
+      {
+       "l": "আসবাব ও ইলেকট্রনিক সামগ্রী",
+       "v": "1,45,500",
+       "h": "পুরোনো জিনিস আগের মূল্যে + নতুন কেনা প্রকৃত দামে"
+      },
+      {
+       "l": "অন্যান্য বিনিয়োগ ও মূল্যবান সামগ্রী",
+       "v": "0"
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION › IT10B REQUIREMENTS",
+     "r": [
+      "P|Amount of Gross Wealth|Provisional · 1 value pending"
+     ]
+    },
+    {
+     "g": "ASSETS ON 30 JUNE 2026 · YOUR WORKSHEET",
+     "r": [
+      "E|Bank Balances|—",
+      "C|Cash in Hand|25,000",
+      "C|Mobile Wallet Balance|4,500",
+      "C|Provident Fund Closing Balance|3,10,000",
+      "C|Furniture and Electronics|1,45,500",
+      "C|Other Investments and Valuables|0"
+     ]
+    }
+   ],
+   "tot": [
+    "মোট সম্পদ (অস্থায়ী)",
+    "4,85,000"
+   ],
+   "validation": {
+    "summaryTitle": "একটি সমস্যা আছে",
+    "summaryLink": "30 জুন 2026-এর ব্যাংক স্থিতি লিখুন, না থাকলে 0 লিখুন",
+    "fieldError": "ব্যাংক স্থিতি লিখুন, না থাকলে 0 লিখুন",
+    "totalDone": "30 জুন 2026-এ মোট সম্পদ",
+    "totalPending": "মোট সম্পদ (অস্থায়ী)"
+   }
+  }
+ },
+ {
+  "id": "W02",
+  "en": {
+   "id": "W02",
+   "n": "IT-10B choice",
+   "step": 5,
+   "sec": "Assets · 10 Gross wealth check",
+   "q": [
+    2,
+    2
+   ],
+   "t": "Do you want to submit the full assets and liabilities statement (IT-10B)?",
+   "d": "It isn't mandatory for you this year. The portal only needs your Amount of Gross Wealth: ৳7,25,000.",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|No, use the simplified path|We'll copy ৳7,25,000 to Amount of Gross Wealth",
+      "-|Yes, prepare the full IT-10B statement|Adds prior-year assets, liabilities, funding and reconciliation"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION › IT10B REQUIREMENTS",
+     "r": [
+      "C|Gross Wealth over 50,00,000?|No",
+      "C|Own Motor Car / Offshore / Director / House?|No",
+      "U|IT10B may not be mandatory. Still want to submit?|No",
+      "C|Amount of Gross Wealth|7,25,000"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "W02",
+   "n": "আইটি-১০বি বেছে নেওয়া",
+   "step": 5,
+   "sec": "সম্পদ · 10 মোট সম্পদ যাচাই",
+   "q": [
+    2,
+    2
+   ],
+   "t": "সম্পদ ও দায়ের পূর্ণ বিবরণী (আইটি-১০বি) কি জমা দিতে চান?",
+   "d": "এ বছর এটি আপনার জন্য বাধ্যতামূলক নয়। পোর্টালে শুধু Amount of Gross Wealth লাগবে: ৳7,25,000।",
+   "b": [
+    {
+     "k": "radio",
+     "o": [
+      "s|না, সহজ পদ্ধতিতে এগোব|Amount of Gross Wealth ঘরে ৳7,25,000 বসানো হবে",
+      "-|হ্যাঁ, পূর্ণ আইটি-১০বি বিবরণী প্রস্তুত করব|আগের বছরের সম্পদ, দায়, অর্থের উৎস ও হিসাব মিলানো যোগ হবে"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "ADDITIONAL INFORMATION › IT10B REQUIREMENTS",
+     "r": [
+      "C|Gross Wealth over 50,00,000?|No",
+      "C|Own Motor Car / Offshore / Director / House?|No",
+      "U|IT10B may not be mandatory. Still want to submit?|No",
+      "C|Amount of Gross Wealth|7,25,000"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "T01",
+  "en": {
+   "id": "T01",
+   "n": "Tax preview",
+   "step": 6,
+   "sec": "Tax · 12 Tax preview",
+   "q": [
+    1,
+    3
+   ],
+   "t": "Here's your estimated tax for AY 2026–2027",
+   "d": "Based on rules package v0.1. Values marked Pending may change once confirmed. The portal's figure is final.",
+   "b": [
+    {
+     "k": "summary",
+     "c": [
+      {
+       "t": "Income",
+       "r": [
+        [
+         "Gross salary",
+         "11,50,000"
+        ],
+        [
+         "Less: employment exemption (1/3, max ৳4,50,000)",
+         "− 3,83,333"
+        ],
+        [
+         "Taxable salary",
+         "7,66,667"
+        ],
+        [
+         "Bank/FI interest (DPS)",
+         "18,500"
+        ],
+        [
+         "Total taxable income",
+         "7,85,167",
+         "b"
+        ]
+       ]
+      },
+      {
+       "t": "Tax on income",
+       "e": false,
+       "r": [
+        [
+         "First ৳3,75,000 at 0%",
+         "0"
+        ],
+        [
+         "Next ৳3,00,000 at 10%",
+         "30,000"
+        ],
+        [
+         "Remaining ৳1,10,167 at 15%",
+         "16,525"
+        ],
+        [
+         "Gross tax",
+         "46,525",
+         "b"
+        ]
+       ],
+       "n": "AY 2026–2027 rates · rules package v0.1 · verify against the current NBR guide before release"
+      },
+      {
+       "t": "Rebate and credits",
+       "r": [
+        [
+         "Investment rebate",
+         "− 23,555"
+        ],
+        [
+         "Net tax after rebate (above ৳5,000 minimum tax)",
+         "22,970"
+        ],
+        [
+         "Salary TDS claimed",
+         "− 18,000"
+        ],
+        [
+         "Bank TDS claimed",
+         "− 1,850"
+        ],
+        [
+         "Estimated balance to pay",
+         "3,120",
+         "b"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "TAX & PAYMENT",
+     "r": [
+      "U|Total Income|7,85,167",
+      "U|Gross Tax|46,525",
+      "U|Tax Rebate|23,555",
+      "U|Net Tax|22,970",
+      "P|Source Tax Claimed|19,850 · check ledger"
+     ]
+    }
+   ],
+   "tot": [
+    "Estimated balance payable",
+    "3,120"
+   ]
+  },
+  "bn": {
+   "id": "T01",
+   "n": "করের প্রাথমিক হিসাব",
+   "step": 6,
+   "sec": "কর · 12 করের প্রাথমিক হিসাব",
+   "q": [
+    1,
+    3
+   ],
+   "t": "করবর্ষ 2026–2027-এর আপনার আনুমানিক কর",
+   "d": "নিয়ম সংস্করণ 0.1 অনুযায়ী হিসাব। ‘বাকি’ চিহ্নিত অঙ্ক নিশ্চিত হলে বদলাতে পারে। পোর্টালের হিসাবই চূড়ান্ত।",
+   "b": [
+    {
+     "k": "summary",
+     "c": [
+      {
+       "t": "আয়",
+       "r": [
+        [
+         "মোট বেতন",
+         "11,50,000"
+        ],
+        [
+         "বাদ: চাকরির করমুক্ত অংশ (1/3, সর্বোচ্চ ৳4,50,000)",
+         "− 3,83,333"
+        ],
+        [
+         "করযোগ্য বেতন",
+         "7,66,667"
+        ],
+        [
+         "ব্যাংকের সুদ (DPS)",
+         "18,500"
+        ],
+        [
+         "মোট করযোগ্য আয়",
+         "7,85,167",
+         "b"
+        ]
+       ]
+      },
+      {
+       "t": "আয়ের ওপর কর",
+       "e": false,
+       "r": [
+        [
+         "প্রথম ৳3,75,000-এ 0%",
+         "0"
+        ],
+        [
+         "পরের ৳3,00,000-এ 10%",
+         "30,000"
+        ],
+        [
+         "অবশিষ্ট ৳1,10,167-এ 15%",
+         "16,525"
+        ],
+        [
+         "মোট কর",
+         "46,525",
+         "b"
+        ]
+       ],
+       "n": "করবর্ষ 2026–2027-এর করহার · নিয়ম সংস্করণ 0.1 · প্রকাশের আগে NBR-এর হালনাগাদ নির্দেশিকার সঙ্গে যাচাই করুন"
+      },
+      {
+       "t": "রেয়াত ও ক্রেডিট",
+       "r": [
+        [
+         "বিনিয়োগ রেয়াত",
+         "− 23,555"
+        ],
+        [
+         "রেয়াতের পর নিট কর (ন্যূনতম কর ৳5,000-এর বেশি)",
+         "22,970"
+        ],
+        [
+         "বেতনের উৎসে কর",
+         "− 18,000"
+        ],
+        [
+         "ব্যাংকের উৎসে কর",
+         "− 1,850"
+        ],
+        [
+         "আনুমানিক পরিশোধযোগ্য",
+         "3,120",
+         "b"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "TAX & PAYMENT",
+     "r": [
+      "U|Total Income|7,85,167",
+      "U|Gross Tax|46,525",
+      "U|Tax Rebate|23,555",
+      "U|Net Tax|22,970",
+      "P|Source Tax Claimed|19,850 · check ledger"
+     ]
+    }
+   ],
+   "tot": [
+    "আনুমানিক পরিশোধযোগ্য কর",
+    "3,120"
+   ]
+  }
+ },
+ {
+  "id": "T02",
+  "en": {
+   "id": "T02",
+   "n": "Salary TDS ledger",
+   "step": 6,
+   "sec": "Tax · 13 Salary TDS ledger",
+   "q": [
+    2,
+    3
+   ],
+   "t": "Match your salary tax to certificates and challans",
+   "d": "Your employer's certificate is the simplest proof. Challans are needed only when the certificate doesn't cover a month.",
+   "b": [
+    {
+     "k": "table",
+     "h": [
+      "Month",
+      "Proof",
+      "Reference",
+      "Deposit date",
+      "Your share (৳)"
+     ],
+     "r": [
+      [
+       "Jul 2025 – May 2026",
+       "Certificate",
+       "Nodi/TDS/2026/118",
+       "—",
+       "16,500"
+      ],
+      [
+       "Jun 2026",
+       "Challan",
+       "Ch-0042 · Sonali Bank",
+       "07 Jul 2026",
+       "1,500"
+      ],
+      [
+       "Jun 2026",
+       "Challan",
+       "Ch-0042 (again)",
+       "07 Jul 2026",
+       "⚠ 1,500"
+      ]
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "warn",
+     "t": "Possible duplicate credit",
+     "d": "Challan Ch-0042 appears twice. Remove the extra row, or confirm with your employer if the certificate already covers June."
+    },
+    {
+     "k": "summary",
+     "c": [
+      {
+       "t": "Shared challan Ch-0042",
+       "e": false,
+       "r": [
+        [
+         "Full challan amount (all employees)",
+         "2,84,000"
+        ],
+        [
+         "Your claimed amount",
+         "1,500"
+        ]
+       ],
+       "n": "June tax deposited on 7 July 2026 still counts for this year. Both the withholding month and the deposit date are kept."
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "TAX & PAYMENT › CLAIM SOURCE TAX › SALARY (OTHERS)",
+     "r": [
+      "U|Employer|Nodi Tech Ltd.",
+      "U|Certificate No. · Claimed Amount|Nodi/TDS/2026/118 · 16,500",
+      "U|Challan No. · Total Amount|Ch-0042 · 2,84,000",
+      "U|Challan · Claimed Amount|1,500",
+      "P|Duplicate check|1 row to review"
+     ]
+    }
+   ],
+   "tot": [
+    "Salary TDS claimed",
+    "18,000"
+   ]
+  },
+  "bn": {
+   "id": "T02",
+   "n": "বেতনের উৎসে করের লেজার",
+   "step": 6,
+   "sec": "কর · 13 বেতনের উৎসে করের লেজার",
+   "q": [
+    2,
+    3
+   ],
+   "t": "বেতনের উৎসে কর সনদ ও চালানের সঙ্গে মিলিয়ে নিন",
+   "d": "প্রতিষ্ঠানের সনদই সবচেয়ে সহজ প্রমাণ। সনদে কোনো মাস বাদ পড়লেই কেবল চালান লাগবে।",
+   "b": [
+    {
+     "k": "table",
+     "h": [
+      "মাস",
+      "প্রমাণ",
+      "রেফারেন্স",
+      "জমার তারিখ",
+      "আপনার অংশ (৳)"
+     ],
+     "r": [
+      [
+       "জুলাই 2025 – মে 2026",
+       "সনদ",
+       "Nodi/TDS/2026/118",
+       "—",
+       "16,500"
+      ],
+      [
+       "জুন 2026",
+       "চালান",
+       "Ch-0042 · Sonali Bank",
+       "07 জুলাই 2026",
+       "1,500"
+      ],
+      [
+       "জুন 2026",
+       "চালান",
+       "Ch-0042 (আবার)",
+       "07 জুলাই 2026",
+       "⚠ 1,500"
+      ]
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "warn",
+     "t": "দ্বৈত ক্রেডিটের সম্ভাবনা",
+     "d": "চালান Ch-0042 দুবার আছে। বাড়তি সারিটি মুছুন, অথবা সনদে জুন মাস ধরা আছে কি না প্রতিষ্ঠানের কাছে নিশ্চিত হোন।"
+    },
+    {
+     "k": "summary",
+     "c": [
+      {
+       "t": "যৌথ চালান Ch-0042",
+       "e": false,
+       "r": [
+        [
+         "চালানের মোট অঙ্ক (সব কর্মী)",
+         "2,84,000"
+        ],
+        [
+         "আপনার দাবি",
+         "1,500"
+        ]
+       ],
+       "n": "জুনের কর 7 জুলাই 2026-এ জমা হলেও এ বছরের হিসাবেই ধরা হবে। কর্তনের মাস ও জমার তারিখ দুটিই সংরক্ষিত থাকে।"
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "TAX & PAYMENT › CLAIM SOURCE TAX › SALARY (OTHERS)",
+     "r": [
+      "U|Employer|Nodi Tech Ltd.",
+      "U|Certificate No. · Claimed Amount|Nodi/TDS/2026/118 · 16,500",
+      "U|Challan No. · Total Amount|Ch-0042 · 2,84,000",
+      "U|Challan · Claimed Amount|1,500",
+      "P|Duplicate check|1 row to review"
+     ]
+    }
+   ],
+   "tot": [
+    "দাবি করা বেতনের উৎসে কর",
+    "18,000"
+   ]
+  }
+ },
+ {
+  "id": "T03",
+  "en": {
+   "id": "T03",
+   "n": "Bank TDS and other payments",
+   "step": 6,
+   "sec": "Tax · 14 Bank TDS and other payments",
+   "q": [
+    3,
+    3
+   ],
+   "t": "Did you pay any advance tax or other tax for this year?",
+   "d": "Your bank tax credit is already linked to the DPS interest. On the portal, use Sync from Income, then compare with the bank certificate.",
+   "b": [
+    {
+     "k": "table",
+     "h": [
+      "Credit",
+      "Evidence",
+      "Amount (৳)",
+      "Status"
+     ],
+     "r": [
+      [
+       "Bank/FI Interest/Profit · Shapla Bank DPS",
+       "Tax certificate, 2 Jul 2026",
+       "1,850",
+       "Matched"
+      ],
+      [
+       "Salary (Others) · Nodi Tech Ltd.",
+       "Certificate + challan",
+       "18,000",
+       "1 row to review"
+      ]
+     ]
+    },
+    {
+     "k": "radio",
+     "o": [
+      "s|No advance tax or other payments|",
+      "-|Yes, add a payment|Advance tax, refund adjustment or payment made with this return"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "TAX & PAYMENT › CLAIM SOURCE TAX",
+     "r": [
+      "C|Salary (Others)|18,000",
+      "U|Bank/FI Interest/Profit|1,850 · Sync from Income",
+      "U|Advance Tax Paid|0"
+     ]
+    }
+   ],
+   "tot": [
+    "Total tax credits",
+    "19,850"
+   ]
+  },
+  "bn": {
+   "id": "T03",
+   "n": "ব্যাংকের উৎসে কর ও অন্যান্য পরিশোধ",
+   "step": 6,
+   "sec": "কর · 14 ব্যাংকের উৎসে কর ও অন্যান্য পরিশোধ",
+   "q": [
+    3,
+    3
+   ],
+   "t": "এ বছরের জন্য কি অগ্রিম কর বা অন্য কোনো কর দিয়েছেন?",
+   "d": "ব্যাংকের উৎসে কর আগেই DPS-এর সুদের সঙ্গে যুক্ত হয়েছে। পোর্টালে Sync from Income ব্যবহার করে ব্যাংকের সনদের সঙ্গে মিলিয়ে নিন।",
+   "b": [
+    {
+     "k": "table",
+     "h": [
+      "ক্রেডিট",
+      "প্রমাণ",
+      "অঙ্ক (৳)",
+      "অবস্থা"
+     ],
+     "r": [
+      [
+       "ব্যাংকের সুদ · Shapla Bank DPS",
+       "কর সনদ, 2 জুলাই 2026",
+       "1,850",
+       "মিলেছে"
+      ],
+      [
+       "বেতন · Nodi Tech Ltd.",
+       "সনদ + চালান",
+       "18,000",
+       "1টি সারি যাচাই বাকি"
+      ]
+     ]
+    },
+    {
+     "k": "radio",
+     "o": [
+      "s|অগ্রিম কর বা অন্য কোনো পরিশোধ নেই|",
+      "-|হ্যাঁ, পরিশোধ যোগ করব|অগ্রিম কর, ফেরত সমন্বয় বা এই রিটার্নের সঙ্গে পরিশোধ"
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "TAX & PAYMENT › CLAIM SOURCE TAX",
+     "r": [
+      "C|Salary (Others)|18,000",
+      "U|Bank/FI Interest/Profit|1,850 · Sync from Income",
+      "U|Advance Tax Paid|0"
+     ]
+    }
+   ],
+   "tot": [
+    "মোট কর ক্রেডিট",
+    "19,850"
+   ]
+  }
+ },
+ {
+  "id": "V01",
+  "en": {
+   "id": "V01",
+   "n": "Review and export",
+   "step": 7,
+   "sec": "Review · 15 Review and export",
+   "edit": false,
+   "alt": "Export checklist (incomplete)",
+   "cta": "Go to NBR filing",
+   "t": "Review your return before you go to NBR",
+   "d": "Each Edit takes you to that question and brings you back here.",
+   "b": [
+    {
+     "k": "note",
+     "tone": "warn",
+     "t": "2 items need attention before the draft is ready",
+     "links": [
+      "Travel and festivals: amount not known yet",
+      "Salary TDS: possible duplicate challan Ch-0042"
+     ]
+    },
+    {
+     "k": "summary",
+     "c": [
+      {
+       "t": "Assessment",
+       "r": [
+        [
+         "Assessment year · Resident status",
+         "2026–2027 · Resident"
+        ],
+        [
+         "Heads of income",
+         "Employment, Financial assets"
+        ]
+       ]
+      },
+      {
+       "t": "Income",
+       "r": [
+        [
+         "Taxable salary",
+         "7,66,667"
+        ],
+        [
+         "Bank interest (DPS)",
+         "18,500"
+        ]
+       ]
+      },
+      {
+       "t": "Rebate",
+       "r": [
+        [
+         "Eligible investment · Estimated rebate",
+         "1,80,000 · 23,555"
+        ]
+       ]
+      },
+      {
+       "t": "Expenditure",
+       "r": [
+        [
+         "Total (1 value pending)",
+         "6,52,500",
+         "w"
+        ]
+       ]
+      },
+      {
+       "t": "Assets",
+       "r": [
+        [
+         "Gross wealth · IT-10B optional",
+         "7,25,000"
+        ]
+       ]
+      },
+      {
+       "t": "Tax",
+       "r": [
+        [
+         "Net tax · Credits",
+         "22,970 · 19,850"
+        ],
+        [
+         "Estimated balance to pay",
+         "3,120",
+         "b"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "READINESS",
+     "r": [
+      "C|Critical fields|All complete",
+      "P|Items to review|2",
+      "E|Draft status|Not ready · can export as incomplete"
+     ]
+    },
+    {
+     "g": "FIELD-BY-FIELD CHECKLIST",
+     "r": [
+      "C|Assessment › Assessment Information|4 fields",
+      "C|Income › Employment › Particulars|6 fields",
+      "C|Income › Financial Assets|5 fields",
+      "C|Rebate › DPS and RPF|3 fields",
+      "P|Expenditure|1 pending",
+      "P|Tax & Payment › Salary (Others)|1 to review"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "V01",
+   "n": "যাচাই ও এক্সপোর্ট",
+   "step": 7,
+   "sec": "যাচাই · 15 যাচাই ও এক্সপোর্ট",
+   "edit": false,
+   "alt": "চেকলিস্ট এক্সপোর্ট (অসম্পূর্ণ)",
+   "cta": "NBR-এ দাখিলে যান",
+   "t": "NBR-এ যাওয়ার আগে রিটার্নটি যাচাই করুন",
+   "d": "প্রতিটি ‘সম্পাদনা’ আপনাকে সংশ্লিষ্ট প্রশ্নে নিয়ে যাবে এবং আবার এখানে ফিরিয়ে আনবে।",
+   "b": [
+    {
+     "k": "note",
+     "tone": "warn",
+     "t": "খসড়া প্রস্তুত হওয়ার আগে 2টি বিষয় দেখতে হবে",
+     "links": [
+      "ভ্রমণ ও উৎসব: অঙ্ক এখনো জানা নেই",
+      "বেতনের উৎসে কর: চালান Ch-0042 দুবার থাকতে পারে"
+     ]
+    },
+    {
+     "k": "summary",
+     "c": [
+      {
+       "t": "কর নির্ধারণ",
+       "r": [
+        [
+         "করবর্ষ · আবাসিক অবস্থা",
+         "2026–2027 · নিবাসী"
+        ],
+        [
+         "আয়ের খাত",
+         "চাকরি, আর্থিক সম্পদ"
+        ]
+       ]
+      },
+      {
+       "t": "আয়",
+       "r": [
+        [
+         "করযোগ্য বেতন",
+         "7,66,667"
+        ],
+        [
+         "ব্যাংকের সুদ (DPS)",
+         "18,500"
+        ]
+       ]
+      },
+      {
+       "t": "রেয়াত",
+       "r": [
+        [
+         "যোগ্য বিনিয়োগ · আনুমানিক রেয়াত",
+         "1,80,000 · 23,555"
+        ]
+       ]
+      },
+      {
+       "t": "ব্যয়",
+       "r": [
+        [
+         "মোট (1টি অঙ্ক বাকি)",
+         "6,52,500",
+         "w"
+        ]
+       ]
+      },
+      {
+       "t": "সম্পদ",
+       "r": [
+        [
+         "মোট সম্পদ · আইটি-১০বি ঐচ্ছিক",
+         "7,25,000"
+        ]
+       ]
+      },
+      {
+       "t": "কর",
+       "r": [
+        [
+         "নিট কর · ক্রেডিট",
+         "22,970 · 19,850"
+        ],
+        [
+         "আনুমানিক পরিশোধযোগ্য",
+         "3,120",
+         "b"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "প্রস্তুতি",
+     "r": [
+      "C|জরুরি ঘর|সব পূরণ হয়েছে",
+      "P|যাচাই বাকি|2টি",
+      "E|খসড়ার অবস্থা|প্রস্তুত নয় · অসম্পূর্ণ হিসেবে এক্সপোর্ট করা যাবে"
+     ]
+    },
+    {
+     "g": "FIELD-BY-FIELD CHECKLIST",
+     "r": [
+      "C|Assessment › Assessment Information|4 fields",
+      "C|Income › Employment › Particulars|6 fields",
+      "C|Income › Financial Assets|5 fields",
+      "C|Rebate › DPS and RPF|3 fields",
+      "P|Expenditure|1 pending",
+      "P|Tax & Payment › Salary (Others)|1 to review"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "V02",
+  "en": {
+   "id": "V02",
+   "n": "NBR filing and receipt",
+   "step": 7,
+   "sec": "Review · 16 NBR filing and receipt",
+   "edit": false,
+   "alt": "Open NBR e-Return",
+   "cta": "Save receipt",
+   "t": "File on NBR e-Return, then record your receipt",
+   "d": "Sign-in, payment and submission happen only on the official portal. We never ask for your NBR password or OTP.",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "Final Payable shown on NBR",
+       "v": "3,120",
+       "h": "Copy it from Tax & Payment › Final Payable",
+       "full": true
+      }
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "success",
+     "t": "Matches our estimate · difference ৳0",
+     "d": "If it differs, we compare income, rebate, rates and credits line by line and link to the section to fix."
+    },
+    {
+     "k": "radio",
+     "o": [
+      "s|I paid and submitted the return on NBR|",
+      "-|Not yet · keep my draft ready|"
+     ]
+    },
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "Submission date",
+       "v": "29 Dec 2026",
+       "pre": false
+      },
+      {
+       "l": "Acknowledgement reference",
+       "v": "•••• •••• 7731",
+       "pre": false,
+       "h": "Masked · attach the receipt PDF (optional)"
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "FINAL PAYABLE AND TAX RECORD",
+     "r": [
+      "C|Assistant estimate|3,120",
+      "U|NBR Final Payable|3,120",
+      "U|Variance|0"
+     ]
+    },
+    {
+     "g": "STATUS",
+     "r": [
+      "C|Draft ready|Yes",
+      "U|Reported as submitted|29-12-2026",
+      "P|Receipt verified|Attach acknowledgement"
+     ]
+    }
+   ]
+  },
+  "bn": {
+   "id": "V02",
+   "n": "NBR দাখিল ও প্রাপ্তিস্বীকার",
+   "step": 7,
+   "sec": "যাচাই · 16 NBR দাখিল ও প্রাপ্তিস্বীকার",
+   "edit": false,
+   "alt": "NBR ই-রিটার্ন খুলুন",
+   "cta": "প্রাপ্তিস্বীকার সংরক্ষণ",
+   "t": "NBR ই-রিটার্নে দাখিল করুন, তারপর প্রাপ্তিস্বীকার সংরক্ষণ করুন",
+   "d": "সাইন ইন, পরিশোধ ও দাখিল শুধু অফিশিয়াল পোর্টালেই হয়। আমরা কখনো আপনার NBR পাসওয়ার্ড বা OTP চাই না।",
+   "b": [
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "NBR-এ দেখানো Final Payable",
+       "v": "3,120",
+       "h": "Tax & Payment › Final Payable থেকে কপি করুন",
+       "full": true
+      }
+     ]
+    },
+    {
+     "k": "note",
+     "tone": "success",
+     "t": "আমাদের হিসাবের সঙ্গে মিলেছে · পার্থক্য ৳0",
+     "d": "পার্থক্য থাকলে আয়, রেয়াত, করহার ও ক্রেডিট সারি ধরে মিলিয়ে সংশোধনের অংশে নিয়ে যাওয়া হবে।"
+    },
+    {
+     "k": "radio",
+     "o": [
+      "s|NBR-এ পরিশোধ করে রিটার্ন দাখিল করেছি|",
+      "-|এখনো নয় · খসড়া প্রস্তুত রাখুন|"
+     ]
+    },
+    {
+     "k": "fields",
+     "f": [
+      {
+       "l": "দাখিলের তারিখ",
+       "v": "29 ডিসেম্বর 2026",
+       "pre": false
+      },
+      {
+       "l": "প্রাপ্তিস্বীকার রেফারেন্স",
+       "v": "•••• •••• 7731",
+       "pre": false,
+       "h": "আংশিক লুকানো · চাইলে রসিদের PDF যোগ করুন"
+      }
+     ]
+    }
+   ],
+   "p": [
+    {
+     "g": "FINAL PAYABLE AND TAX RECORD",
+     "r": [
+      "C|Assistant estimate|3,120",
+      "U|NBR Final Payable|3,120",
+      "U|Variance|0"
+     ]
+    },
+    {
+     "g": "অবস্থা",
+     "r": [
+      "C|খসড়া প্রস্তুত|হ্যাঁ",
+      "U|দাখিল করা হয়েছে বলে জানিয়েছেন|29-12-2026",
+      "P|প্রাপ্তিস্বীকার যাচাই|প্রাপ্তিস্বীকারপত্র যোগ করুন"
+     ]
+    }
+   ]
+  }
+ }
+]

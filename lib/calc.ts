@@ -1,0 +1,196 @@
+import { getScreen } from "./content";
+import { formatAmount, parseAmount } from "./format";
+import { STR } from "./i18n";
+import type { Answers } from "./store";
+import type { FieldsBlock, Lang, OptionBlock, RowState, Screen, ScreenContent } from "./types";
+
+export type PreviewRowData = { state: RowState; field: string; value: string };
+export type PreviewGroupData = { g: string; rows: PreviewRowData[] };
+
+/** Which preview row each input field feeds (group index, row index per field). */
+export const FIELD_MAP: Record<string, { g: number; rows: (number | null)[]; short?: number[] }> = {
+  I01: { g: 0, rows: [0, 1] },
+  I03: { g: 0, rows: [0, 1, 2, 3, 4, 5] },
+  I05: { g: 0, rows: [1, 2, null, 3, 4, 5, 6], short: [0, 1] },
+  R02: { g: 0, rows: [0, 1, 2, null] },
+  X01: { g: 0, rows: [0, 1, 2, 3, 4, 5] },
+  X02: { g: 0, rows: [1, 2, 3, 4] },
+  W01: { g: 1, rows: [0, 1, 2, 3, 4, 5] },
+  V02: { g: 0, rows: [1, null, null] },
+};
+
+export const ASSISTANT_ESTIMATE = 3120;
+
+export function fieldsOf(c: ScreenContent): FieldsBlock["f"] {
+  return (c.b ?? []).filter((b): b is FieldsBlock => b.k === "fields").flatMap((b) => b.f);
+}
+
+export function defaultOptions(block: OptionBlock): number[] {
+  return block.o.map((o, i) => (o.startsWith("s|") ? i : -1)).filter((i) => i >= 0);
+}
+
+/** Current raw value of field i: user's edit, else the screen's demo default in that language. */
+export function fieldValue(screen: Screen, lang: Lang, i: number, answers: Answers): string {
+  const edited = answers[screen.id]?.fields?.[i];
+  if (edited !== undefined) return edited;
+  return fieldsOf(screen[lang])[i]?.v ?? "";
+}
+
+function num(screen: Screen, i: number, answers: Answers): number | null {
+  return parseAmount(fieldValue(screen, "en", i, answers));
+}
+const n0 = (x: number | null) => x ?? 0;
+
+export function salary(answers: Answers) {
+  const s = getScreen("I03")!;
+  const gross = [0, 1, 2, 3, 4, 5].reduce((a, i) => a + n0(num(s, i, answers)), 0);
+  const exemption = Math.min(gross / 3, 450000);
+  return { gross, exemption, taxable: gross - exemption };
+}
+export function interest(answers: Answers) {
+  const s = getScreen("I05")!;
+  return n0(num(s, 3, answers)) - n0(num(s, 4, answers));
+}
+export function living(answers: Answers) {
+  const s = getScreen("X01")!;
+  return [0, 1, 2, 3, 4, 5].reduce((a, i) => a + n0(num(s, i, answers)), 0);
+}
+
+function displayValue(screen: Screen, i: number, answers: Answers): string {
+  const spec = fieldsOf(screen.en)[i];
+  const raw = fieldValue(screen, "en", i, answers);
+  if (FIELD_MAP[screen.id]?.short?.includes(i)) return raw.split(" · ")[0];
+  if (spec?.pre === false) return raw;
+  const n = parseAmount(raw);
+  return n === null ? raw : formatAmount(n);
+}
+
+export function computePreview(
+  screen: Screen,
+  lang: Lang,
+  answers: Answers,
+  opts: { showErrors?: boolean } = {}
+): { groups: PreviewGroupData[]; total?: [string, string] } {
+  const c = screen[lang];
+  const S = STR[lang];
+  const groups: PreviewGroupData[] = (c.p ?? []).map((g) => ({
+    g: g.g,
+    rows: g.r.map((r) => {
+      const [state, field, value] = r.split("|");
+      return { state: state as RowState, field, value };
+    }),
+  }));
+  let total = c.tot ? ([...c.tot] as [string, string]) : undefined;
+
+  // 1) Fields → their preview rows
+  const map = FIELD_MAP[screen.id];
+  if (map) {
+    const specEn = fieldsOf(screen.en);
+    map.rows.forEach((ri, fi) => {
+      if (ri == null || !groups[map.g]?.rows[ri]) return;
+      const row = groups[map.g].rows[ri];
+      const raw = fieldValue(screen, "en", fi, answers).trim();
+      const changed = answers[screen.id]?.fields?.[fi] !== undefined && raw !== (specEn[fi]?.v ?? "");
+      if (raw === "") {
+        if (screen.id === "W01") Object.assign(row, opts.showErrors ? { state: "P", value: S.required } : { state: "E", value: "—" });
+        else Object.assign(row, { state: "P", value: S.notKnown });
+      } else {
+        row.value = displayValue(screen, fi, answers);
+        row.state = changed ? "U" : row.state === "E" || row.state === "P" ? "U" : row.state;
+      }
+    });
+  }
+
+  // 2) Derived totals
+  switch (screen.id) {
+    case "I03": {
+      const { exemption, taxable } = salary(answers);
+      if (total) total = [total[0].replace(/৳[\d,]+/, `৳${formatAmount(exemption)}`), formatAmount(taxable)];
+      break;
+    }
+    case "I05":
+      if (total) total = [total[0], formatAmount(interest(answers))];
+      break;
+    case "R02": {
+      const s = getScreen("R02")!;
+      const inv = [0, 1, 2].reduce((a, i) => a + n0(num(s, i, answers)), 0);
+      const ti = salary(answers).taxable + interest(answers);
+      const rebate = Math.min(0.03 * ti, 0.15 * inv, 1000000);
+      const g = groups[1];
+      if (g) {
+        g.rows[0].value = formatAmount(inv);
+        g.rows[1].value = formatAmount(inv);
+        g.rows[2].field = g.rows[2].field.replace(/\([\d,]+\)/, `(${formatAmount(ti)})`);
+        g.rows[2].value = `${formatAmount(rebate)} · estimate`;
+      }
+      if (total) total = [total[0], formatAmount(rebate)];
+      break;
+    }
+    case "X01":
+      if (total) total = [total[0], formatAmount(living(answers))];
+      break;
+    case "X02": {
+      const s = getScreen("X02")!;
+      const l = living(answers);
+      if (groups[0]) groups[0].rows[0].value = formatAmount(l);
+      const sum = l + [0, 1, 2, 3].reduce((a, i) => a + n0(num(s, i, answers)), 0);
+      if (total) total = [total[0], formatAmount(sum)];
+      break;
+    }
+    case "W01": {
+      const s = getScreen("W01")!;
+      const vals = [0, 1, 2, 3, 4, 5].map((i) => num(s, i, answers));
+      const missing = vals.filter((v) => v === null).length;
+      const sum = vals.reduce<number>((a, v) => a + n0(v), 0);
+      const v = c.validation!;
+      if (groups[0]) groups[0].rows[0] = missing
+        ? { ...groups[0].rows[0], state: "P", value: S.provisional(missing) }
+        : { ...groups[0].rows[0], state: "U", value: formatAmount(sum) };
+      total = [missing ? v.totalPending : v.totalDone, formatAmount(sum)];
+      break;
+    }
+    case "V02": {
+      const s = getScreen("V02")!;
+      const nbr = num(s, 0, answers);
+      if (groups[0]) groups[0].rows[2].value = nbr === null ? "—" : formatAmount(nbr - ASSISTANT_ESTIMATE);
+      break;
+    }
+  }
+
+  // 3) Radio answers that differ from the default replace the first "updated" row.
+  (c.b ?? []).forEach((b, bi) => {
+    if (b.k !== "radio") return;
+    const sel = answers[screen.id]?.opts?.[bi];
+    if (!sel) return;
+    const def = defaultOptions(b);
+    if (sel.join() === def.join()) return;
+    const enBlock = (screen.en.b ?? [])[bi] as OptionBlock;
+    const label = sel.map((i) => enBlock.o[i].split("|")[1]).join(", ");
+    for (const g of groups) {
+      const row = g.rows.find((r) => r.state === "U");
+      if (row) {
+        row.value = label;
+        break;
+      }
+    }
+  });
+
+  return { groups, total };
+}
+
+/** Plain-text checklist for "Export checklist" on the review screen. */
+export function checklist(screens: Screen[], answers: Answers): string {
+  const lines = ["e-Return Assistant · NBR e-Return field checklist · AY 2026–2027", "Demo data only. Check every value against your own documents.", ""];
+  for (const s of screens) {
+    const { groups, total } = computePreview(s, "en", answers);
+    if (!groups.length) continue;
+    lines.push(`## ${s.id} · ${s.en.n}`);
+    for (const g of groups) {
+      if (g.g) lines.push(`  ${g.g}`);
+      for (const r of g.rows) lines.push(`    [${({ C: "x", U: "x", P: "!", E: " " } as const)[r.state]}] ${r.field}: ${r.value}`);
+    }
+    if (total) lines.push(`  ${total[0]}: ${total[1]}`);
+    lines.push("");
+  }
+  return lines.join("\n");
+}
