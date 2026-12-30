@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { AppShell } from "@/components/app/app-shell";
+import { CloudSync } from "@/components/app/cloud-sync";
 import { HomeDashboard } from "@/components/app/home-view";
 import { SideNavList } from "@/components/app/side-nav";
 import type { Lang } from "@/lib/types";
@@ -39,4 +41,18 @@ export const SidePanel: S = {
 export const SidePanelBangla: S = {
   render: () => <aside className="h-[640px] w-64 border-r border-line bg-card px-4 py-6"><SideNavList lang="bn" current="home" /></aside>,
   globals: { lang: "bn" },
+};
+
+/** The whole signed-in home page: top bar, side panel and dashboard, as the app shows it. */
+export const DashboardPage: S = {
+  parameters: { layout: "fullscreen" },
+  render: () => (
+    <CloudSync>
+    <AppShell lang="en" current="home" savedAt="21:15" hrefFor={(l) => `/${l}/home`}>
+      <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-8">
+        <HomeDashboard lang="en" email="agent@example.com" files={files} loadErr={false} active={active} onOpen={() => {}} />
+      </main>
+    </AppShell>
+    </CloudSync>
+  ),
 };
