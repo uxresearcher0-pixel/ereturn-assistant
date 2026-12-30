@@ -7,7 +7,7 @@ A guided, one-question-at-a-time helper for preparing a Bangladesh income tax e-
 ## Highlights
 
 - **31 screens × 2 languages** (62 static pages), built from the same content as the Figma file *e-TIN › UI-V1*.
-- **Live preview**: typed amounts update the portal fields and totals right away. For example, the taxable salary after the ⅓ / ৳4,50,000 exemption, the rebate estimate and gross wealth. Changes are announced politely to screen readers.
+- **Live preview**: typed amounts update the portal fields and totals right away. For example, the taxable salary after the ⅓ / ৳5,00,000 exemption, the rebate estimate and gross wealth. Changes are announced politely to screen readers.
 - **Branching and validation**: a revised return goes to a support route. Bank balance is required on the wealth step, with an error summary that takes focus and links to the field.
 - **Private by design**: the draft is saved in this browser (`localStorage`) as you type.
 - **Encrypted yearly backups (optional account)**: sign in to keep each assessment year's return in Postgres, so you can view it next year or on another device. Your figures are **encrypted in the browser** (PBKDF2-SHA256 600k → HKDF → AES-256-GCM). The server stores only ciphertext and a scrypt hash of a derived auth key, so it can't read returns or reset passwords. A one-time **recovery code** resets a forgotten password. Every save is also kept as a version (last 50 per year).
@@ -63,6 +63,7 @@ components/app        TopBar, StepNav, LivePreview, PreviewRow, ScreenView, bloc
 content/screens.json  all screen copy (EN + BN), extracted from the Figma build
 lib/calc.ts           field → preview mapping and tax arithmetic
 lib/flow.ts           next/back/branch rules
+lib/rules.ts          AY 2026–2027 tax rules (slabs, limits, rebate, minimum tax) in one place
 lib/store.tsx         on-device draft storage
 ```
 

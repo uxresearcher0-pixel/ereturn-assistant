@@ -25,9 +25,20 @@ test("live preview follows typed amounts and announces changes", async ({ page }
   const preview = page.getByRole("complementary", { name: "Live preview" });
   await page.getByLabel("Festival bonus").fill("150000");
   await expect(preview.getByText("1,50,000")).toBeVisible();
-  // gross 12,00,000 → exemption min(1/3, 4,50,000) = 4,00,000 → taxable 8,00,000
+  // gross 12,00,000 → exemption min(1/3, 5,00,000) = 4,00,000 → taxable 8,00,000
   await expect(preview.getByText("8,00,000")).toBeVisible();
   await expect(preview.getByRole("status")).toContainText("Festival Bonus");
+});
+
+test("a taxpayer category raises the tax-free limit on the tax screen", async ({ page }) => {
+  await page.goto("/en/A07");
+  await page.getByText("Woman, or aged 65 or over").click();
+  await expect(page.getByRole("checkbox", { name: /Woman, or aged 65 or over/ })).toBeChecked();
+  await page.goto("/en/T01");
+  const card = page.locator("main");
+  await expect(card.getByText("First ৳4,50,000 at 0%")).toBeVisible();
+  // Demo income 7,85,167 → 10% of 3,00,000 + 15% of 35,167 = 35,275
+  await expect(card.getByText("35,275")).toBeVisible();
 });
 
 test("W01 needs a bank balance; 0 is accepted", async ({ page }) => {
@@ -54,7 +65,7 @@ test("draft survives a reload (stored on this device only)", async ({ page }) =>
 test("your own answers replace the demo names and figures on later screens", async ({ page }) => {
   // Untouched draft: the demo figures are internally consistent.
   await page.goto("/en/T01");
-  await expect(page.getByRole("complementary", { name: "Live preview" }).getByText("3,120")).toBeVisible();
+  await expect(page.getByRole("complementary", { name: "Live preview" }).getByText("3,725")).toBeVisible();
 
   await page.goto("/en/I01");
   await page.getByLabel("Name of the employer").fill("Example Works Ltd.");
@@ -65,14 +76,14 @@ test("your own answers replace the demo names and figures on later screens", asy
   await expect(page.getByRole("heading", { level: 1 })).toContainText("What did Example Works Ltd. pay you");
   await expect(page.getByText("Nodi Tech")).toHaveCount(0);
 
-  // Change basic salary 6,00,000 → 9,00,000: gross 14,50,000, exemption 4,50,000 (cap), taxable 10,00,000.
+  // Change basic salary 6,00,000 → 9,00,000: gross 14,50,000, exemption 4,83,333 (1/3, under the 5,00,000 cap), taxable 9,66,667.
   await page.getByLabel("Basic salary").fill("900000");
   await page.goto("/en/T01");
   const card = page.locator("main");
-  await expect(card.getByText("10,00,000").first()).toBeVisible();
-  await expect(card.getByText("− 4,50,000")).toBeVisible();
-  // Total income 10,18,500 → tax 0 + 30,000 + 15% of 3,43,500 = 51,525
-  await expect(card.getByText("51,525")).toBeVisible();
+  await expect(card.getByText("9,66,667").first()).toBeVisible();
+  await expect(card.getByText("− 4,83,333")).toBeVisible();
+  // Total income 9,85,167 → tax 0 on 4,00,000 + 30,000 + 15% of 2,85,167 = 72,775
+  await expect(card.getByText("72,775")).toBeVisible();
 
   // Same answers in Bangla.
   await page.goto("/bn/I03");

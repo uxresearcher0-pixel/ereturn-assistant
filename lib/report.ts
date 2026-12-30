@@ -77,7 +77,7 @@ export function buildReturn(a: Answers): Doc {
   const grossTax = m.tax.gross;
   const rebate = Math.min(m.rebate, grossTax);
   const afterRebate = grossTax - rebate;
-  const minTax = grossTax > 0 ? 5000 : 0;
+  const minTax = m.minTax;
   const payable = Math.max(afterRebate, minTax);
   const tds = m.credits;
   const paidWithReturn = Math.max(payable - tds, 0);
@@ -368,10 +368,10 @@ export function buildReturn(a: Answers): Doc {
       head: ["Investment", R("Amount"), R("Allowable amount")],
       widths: [52, 24, 24],
       rows: [
-        ["Deposit pension scheme (DPS)", R(dps), R(dps)],
+        ["Deposit pension scheme (DPS)", R(dps), R(m.allowable - rpf)],
         ["Recognized provident fund · your contribution", R(amt("R02", 1, a)), R(amt("R02", 1, a))],
         ["Recognized provident fund · employer's contribution", R(amt("R02", 2, a)), R(amt("R02", 2, a))],
-        [B("Total"), RB(m.investment), RB(m.investment)],
+        [B("Total"), RB(m.investment), RB(m.allowable)],
       ],
     },
     { k: "h", t: "Source tax, AIT and regular tax claim", sub: "Attachment for serial no 20, 21, 22, 23 of IT-11GA (2023)", center: true },

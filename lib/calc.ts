@@ -1,6 +1,7 @@
 import { getScreen } from "./content";
 import { formatAmount, parseAmount } from "./format";
 import { STR } from "./i18n";
+import { allowableInvestment, rebate as rebateOf, minimumTax, RULES, salaryExemption, slabTax, threshold, type Category } from "./rules";
 import type { Answers } from "./store";
 import type { FieldsBlock, Lang, OptionBlock, RowState, Screen, ScreenContent } from "./types";
 
@@ -43,7 +44,7 @@ const n0 = (x: number | null) => x ?? 0;
 export function salary(answers: Answers) {
   const s = getScreen("I03")!;
   const gross = [0, 1, 2, 3, 4, 5].reduce((a, i) => a + n0(num(s, i, answers)), 0);
-  const exemption = Math.min(gross / 3, 450000);
+  const exemption = salaryExemption(gross);
   return { gross, exemption, taxable: gross - exemption };
 }
 export function interest(answers: Answers) {
@@ -113,12 +114,13 @@ export function computePreview(
     case "R02": {
       const s = getScreen("R02")!;
       const inv = [0, 1, 2].reduce((a, i) => a + n0(num(s, i, answers)), 0);
+      const allowable = allowableInvestment(n0(num(s, 0, answers)), n0(num(s, 1, answers)) + n0(num(s, 2, answers)));
       const ti = salary(answers).taxable + interest(answers);
-      const rebate = Math.min(0.03 * ti, 0.15 * inv, 1000000);
+      const rebate = rebateOf(ti, allowable);
       const g = groups[1];
       if (g) {
         g.rows[0].value = formatAmount(inv);
-        g.rows[1].value = formatAmount(inv);
+        g.rows[1].value = formatAmount(allowable);
         g.rows[2].field = g.rows[2].field.replace(/\([\d,]+\)/, `(${formatAmount(ti)})`);
         g.rows[2].value = `${formatAmount(rebate)} · estimate`;
       }
@@ -179,30 +181,23 @@ export function computePreview(
 
 /** Salary TDS comes from the employer ledger (T02), which has no editable fields yet. */
 export const SALARY_TDS = 18000;
-
-/** AY 2026–2027 individual slabs (rules package v0.1, same as the design). */
-const SLABS: [number, number][] = [
-  [375000, 0],
-  [300000, 0.1],
-  [400000, 0.15],
-  [500000, 0.2],
-  [2000000, 0.25],
-  [Infinity, 0.3],
-];
-export const MIN_TAX = 5000;
+export const MIN_TAX = RULES.minTax.existing;
 
 const amt = (id: string, i: number, a: Answers) => parseAmount(fieldValue(getScreen(id)!, "en", i, a)) ?? 0;
 
-export function taxBreakdown(totalIncome: number) {
-  let left = totalIncome;
-  const rows: { cap: number; rate: number; amount: number; tax: number }[] = [];
-  for (const [cap, rate] of SLABS) {
-    if (left <= 0) break;
-    const amount = Math.min(left, cap);
-    rows.push({ cap, rate, amount, tax: Math.round(amount * rate) });
-    left -= amount;
-  }
-  return { rows, gross: rows.reduce((s, r) => s + r.tax, 0) };
+/** A07 options, by position: freedom fighter, disability or third gender, guardian, woman or 65+, none. */
+export function taxpayer(a: Answers) {
+  const block = getScreen("A07")?.en.b?.[0] as OptionBlock | undefined;
+  const sel = a.A07?.opts?.[0] ?? (block ? defaultOptions(block) : []);
+  const cats: Category[] = [];
+  if (sel.includes(0)) cats.push("freedomFighter");
+  if (sel.includes(1)) cats.push("disabledThirdGender");
+  if (sel.includes(3)) cats.push("womanSenior");
+  return { categories: cats, guardian: sel.includes(2), limit: threshold(cats, sel.includes(2)) };
+}
+
+export function taxBreakdown(totalIncome: number, limit: number = RULES.threshold.general) {
+  return slabTax(totalIncome, limit);
 }
 
 /** Every figure the later screens show, computed from the user's answers (or the demo defaults). */
@@ -211,14 +206,17 @@ export function model(a: Answers) {
   const int = interest(a);
   const totalIncome = Math.round(s.taxable) + int;
   const investment = amt("R02", 0, a) + amt("R02", 1, a) + amt("R02", 2, a);
-  const rebate = Math.round(Math.min(0.03 * totalIncome, 0.15 * investment, 1000000));
-  const tax = taxBreakdown(totalIncome);
-  const net = tax.gross > 0 ? Math.max(tax.gross - rebate, MIN_TAX) : 0;
+  const allowable = allowableInvestment(amt("R02", 0, a), amt("R02", 1, a) + amt("R02", 2, a));
+  const { limit } = taxpayer(a);
+  const tax = taxBreakdown(totalIncome, limit);
+  const rebate = Math.min(rebateOf(totalIncome, allowable), tax.gross);
+  const minTax = minimumTax(totalIncome, limit, false);
+  const net = totalIncome > limit ? Math.max(tax.gross - rebate, minTax) : 0;
   const bankTds = amt("I05", 5, a);
   const salaryTds = getScreen("T02") ? amt("T02", 0, a) : SALARY_TDS;
   const credits = salaryTds + bankTds;
   const expenditure = living(a) + [0, 1, 2, 3].reduce((x, i) => x + amt("X02", i, a), 0);
   const wealth = [0, 1, 2, 3, 4, 5].reduce((x, i) => x + amt("W01", i, a), 0);
-  return { ...s, int, totalIncome, investment, rebate, tax, net, salaryTds, bankTds, credits, balance: net - credits, expenditure, wealth };
+  return { ...s, int, totalIncome, investment, allowable, limit, rebate, tax, minTax, net, salaryTds, bankTds, credits, balance: net - credits, expenditure, wealth };
 }
 

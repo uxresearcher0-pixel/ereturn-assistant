@@ -154,7 +154,7 @@
      ]
     }
    ],
-   "why": "Tax rates, the tax-free limit and portal labels change every year. This draft is locked to the AY 2026–2027 rules package (v0.1).",
+   "why": "Tax rates, the tax-free limit and portal labels change every year. This draft is locked to the AY 2026–2027 rules (Finance Act 2026).",
    "p": [
     {
      "g": "ASSESSMENT › ASSESSMENT INFORMATION",
@@ -187,7 +187,7 @@
      ]
     }
    ],
-   "why": "প্রতি বছর করহার, করমুক্ত সীমা ও পোর্টালের ঘরের নাম বদলায়। তাই এই খসড়া করবর্ষ 2026–2027-এর নিয়ম (সংস্করণ 0.1) অনুযায়ী স্থির রাখা হয়েছে।",
+   "why": "প্রতি বছর করহার, করমুক্ত সীমা ও পোর্টালের ঘরের নাম বদলায়। তাই এই খসড়া করবর্ষ 2026–2027-এর নিয়ম (অর্থ আইন 2026) অনুযায়ী স্থির রাখা হয়েছে।",
    "p": [
     {
      "g": "ASSESSMENT › ASSESSMENT INFORMATION",
@@ -930,6 +930,7 @@
       "-|War-wounded gazetted freedom fighter or wounded gazetted July fighter|",
       "-|Person with disability or third gender|",
       "-|Parent or legal guardian of a person with disability|",
+      "-|Woman, or aged 65 or over|Raises the tax-free limit to ৳4,50,000",
       "s|None of these|"
      ]
     }
@@ -964,6 +965,7 @@
       "-|যুদ্ধাহত গেজেটভুক্ত মুক্তিযোদ্ধা বা আহত গেজেটভুক্ত জুলাই যোদ্ধা|",
       "-|প্রতিবন্ধী ব্যক্তি বা তৃতীয় লিঙ্গের করদাতা|",
       "-|প্রতিবন্ধী ব্যক্তির পিতা-মাতা বা আইনগত অভিভাবক|",
+      "-|নারী, অথবা বয়স 65 বছর বা তার বেশি|করমুক্ত সীমা বেড়ে ৳4,50,000 হয়",
       "s|এগুলোর কোনোটিই নয়|"
      ]
     }
@@ -1429,7 +1431,7 @@
      ]
     }
    ],
-   "why": "The general exemption (one-third of income, up to ৳4,50,000) is applied automatically. You'll see it in the preview.",
+   "why": "The general exemption (one-third of income, up to ৳5,00,000) is applied automatically. You'll see it in the preview.",
    "p": [
     {
      "g": "EMPLOYMENT › PARTICULARS",
@@ -1493,7 +1495,7 @@
      ]
     }
    ],
-   "why": "সাধারণ করমুক্ত অংশ (আয়ের এক-তৃতীয়াংশ, সর্বোচ্চ ৳4,50,000) স্বয়ংক্রিয়ভাবে বাদ যাবে। প্রিভিউতে দেখতে পাবেন।",
+   "why": "সাধারণ করমুক্ত অংশ (আয়ের এক-তৃতীয়াংশ, সর্বোচ্চ ৳5,00,000) স্বয়ংক্রিয়ভাবে বাদ যাবে। প্রিভিউতে দেখতে পাবেন।",
    "p": [
     {
      "g": "EMPLOYMENT › PARTICULARS",
@@ -1827,8 +1829,8 @@
      "f": [
       {
        "l": "DPS deposits paid",
-       "v": "60,000",
-       "h": "12 instalments × ৳5,000 · Jul 2025 – Jun 2026",
+       "v": "72,000",
+       "h": "12 instalments × ৳6,000 · Jul 2025 – Jun 2026",
        "full": true
       },
       {
@@ -1849,12 +1851,12 @@
      ]
     }
    ],
-   "why": "Rebate is the lowest of 3% of taxable income, 15% of eligible investment, or ৳10,00,000 (rules package AY 2026–27 v0.1, to be verified).",
+   "why": "Rebate is the lowest of 3% of taxable income, 10% of eligible investment (DPS counts up to ৳1,20,000), or ৳7,50,000 (Finance Act 2026; verify against the current NBR guide).",
    "p": [
     {
      "g": "REBATE › DPS AND RECOGNIZED PROVIDENT FUND",
      "r": [
-      "U|Deposit Pension Scheme (DPS)|60,000",
+      "U|Deposit Pension Scheme (DPS)|72,000",
       "U|Recognized Provident Fund · employee|60,000",
       "U|Recognized Provident Fund · employer|60,000"
      ]
@@ -1862,15 +1864,15 @@
     {
      "g": "REBATE › SUMMARY",
      "r": [
-      "U|Total Actual Investment|1,80,000",
-      "U|Total Allowable Investment for Rebate|1,80,000",
-      "P|3% of taxable income (7,85,167)|23,555 · estimate"
+      "U|Total Actual Investment|1,92,000",
+      "U|Total Allowable Investment for Rebate|1,92,000",
+      "P|Rebate · lowest of 3% of income (7,85,167), 10% of investment, ৳7,50,000|19,200 · estimate"
      ]
     }
    ],
    "tot": [
     "Estimated tax rebate",
-    "23,555"
+    "19,200"
    ]
   },
   "bn": {
@@ -1891,7 +1893,7 @@
       {
        "l": "DPS-এ প্রকৃত জমা",
        "v": "60,000",
-       "h": "12 কিস্তি × ৳5,000 · জুলাই 2025 – জুন 2026",
+       "h": "12 কিস্তি × ৳6,000 · জুলাই 2025 – জুন 2026",
        "full": true
       },
       {
@@ -1912,12 +1914,12 @@
      ]
     }
    ],
-   "why": "রেয়াত হবে করযোগ্য আয়ের 3%, যোগ্য বিনিয়োগের 15% অথবা ৳10,00,000 — এই তিনটির মধ্যে যেটি কম (করবর্ষ 2026–27-এর নিয়ম, সংস্করণ 0.1, যাচাই সাপেক্ষ)।",
+   "why": "রেয়াত হবে করযোগ্য আয়ের 3%, যোগ্য বিনিয়োগের 10% (DPS সর্বোচ্চ ৳1,20,000 পর্যন্ত ধরা হয়) অথবা ৳7,50,000 — এই তিনটির মধ্যে যেটি কম (অর্থ আইন 2026; NBR-এর হালনাগাদ নির্দেশিকার সঙ্গে যাচাই করুন)।",
    "p": [
     {
      "g": "REBATE › DPS AND RECOGNIZED PROVIDENT FUND",
      "r": [
-      "U|Deposit Pension Scheme (DPS)|60,000",
+      "U|Deposit Pension Scheme (DPS)|72,000",
       "U|Recognized Provident Fund · employee|60,000",
       "U|Recognized Provident Fund · employer|60,000"
      ]
@@ -1925,15 +1927,15 @@
     {
      "g": "REBATE › SUMMARY",
      "r": [
-      "U|Total Actual Investment|1,80,000",
-      "U|Total Allowable Investment for Rebate|1,80,000",
-      "P|3% of taxable income (7,85,167)|23,555 · estimate"
+      "U|Total Actual Investment|1,92,000",
+      "U|Total Allowable Investment for Rebate|1,92,000",
+      "P|Rebate · lowest of 3% of income (7,85,167), 10% of investment, ৳7,50,000|19,200 · estimate"
      ]
     }
    ],
    "tot": [
     "আনুমানিক কর রেয়াত",
-    "23,555"
+    "19,200"
    ]
   }
  },
@@ -2425,7 +2427,7 @@
     3
    ],
    "t": "Here's your estimated tax for AY 2026–2027",
-   "d": "Based on rules package v0.1. Values marked Pending may change once confirmed. The portal's figure is final.",
+   "d": "Based on the Finance Act 2026 rules. Values marked Pending may change once confirmed. The portal's figure is final.",
    "b": [
     {
      "k": "summary",
@@ -2438,7 +2440,7 @@
          "11,50,000"
         ],
         [
-         "Less: employment exemption (1/3, max ৳4,50,000)",
+         "Less: employment exemption (1/3, max ৳5,00,000)",
          "− 3,83,333"
         ],
         [
@@ -2461,7 +2463,7 @@
        "e": false,
        "r": [
         [
-         "First ৳3,75,000 at 0%",
+         "First ৳4,00,000 at 0%",
          "0"
         ],
         [
@@ -2469,27 +2471,27 @@
          "30,000"
         ],
         [
-         "Remaining ৳1,10,167 at 15%",
-         "16,525"
+         "Remaining ৳85,167 at 15%",
+         "12,775"
         ],
         [
          "Gross tax",
-         "46,525",
+         "42,775",
          "b"
         ]
        ],
-       "n": "AY 2026–2027 rates · rules package v0.1 · verify against the current NBR guide before release"
+       "n": "AY 2026–2027 rates · Finance Act 2026 · verify against the current NBR guide before release"
       },
       {
        "t": "Rebate and credits",
        "r": [
         [
          "Investment rebate",
-         "− 23,555"
+         "− 19,200"
         ],
         [
          "Net tax after rebate (above ৳5,000 minimum tax)",
-         "22,970"
+         "23,575"
         ],
         [
          "Salary TDS claimed",
@@ -2501,7 +2503,7 @@
         ],
         [
          "Estimated balance to pay",
-         "3,120",
+         "3,725",
          "b"
         ]
        ]
@@ -2514,16 +2516,16 @@
      "g": "TAX & PAYMENT",
      "r": [
       "U|Total Income|7,85,167",
-      "U|Gross Tax|46,525",
-      "U|Tax Rebate|23,555",
-      "U|Net Tax|22,970",
+      "U|Gross Tax|42,775",
+      "U|Tax Rebate|19,200",
+      "U|Net Tax|23,575",
       "P|Source Tax Claimed|19,850 · check ledger"
      ]
     }
    ],
    "tot": [
     "Estimated balance payable",
-    "3,120"
+    "3,725"
    ]
   },
   "bn": {
@@ -2536,7 +2538,7 @@
     3
    ],
    "t": "করবর্ষ 2026–2027-এর আপনার আনুমানিক কর",
-   "d": "নিয়ম সংস্করণ 0.1 অনুযায়ী হিসাব। ‘বাকি’ চিহ্নিত অঙ্ক নিশ্চিত হলে বদলাতে পারে। পোর্টালের হিসাবই চূড়ান্ত।",
+   "d": "অর্থ আইন 2026-এর নিয়ম অনুযায়ী হিসাব। ‘বাকি’ চিহ্নিত অঙ্ক নিশ্চিত হলে বদলাতে পারে। পোর্টালের হিসাবই চূড়ান্ত।",
    "b": [
     {
      "k": "summary",
@@ -2549,7 +2551,7 @@
          "11,50,000"
         ],
         [
-         "বাদ: চাকরির করমুক্ত অংশ (1/3, সর্বোচ্চ ৳4,50,000)",
+         "বাদ: চাকরির করমুক্ত অংশ (1/3, সর্বোচ্চ ৳5,00,000)",
          "− 3,83,333"
         ],
         [
@@ -2572,7 +2574,7 @@
        "e": false,
        "r": [
         [
-         "প্রথম ৳3,75,000-এ 0%",
+         "প্রথম ৳4,00,000-এ 0%",
          "0"
         ],
         [
@@ -2580,27 +2582,27 @@
          "30,000"
         ],
         [
-         "অবশিষ্ট ৳1,10,167-এ 15%",
-         "16,525"
+         "অবশিষ্ট ৳85,167-এ 15%",
+         "12,775"
         ],
         [
          "মোট কর",
-         "46,525",
+         "42,775",
          "b"
         ]
        ],
-       "n": "করবর্ষ 2026–2027-এর করহার · নিয়ম সংস্করণ 0.1 · প্রকাশের আগে NBR-এর হালনাগাদ নির্দেশিকার সঙ্গে যাচাই করুন"
+       "n": "করবর্ষ 2026–2027-এর করহার · অর্থ আইন 2026 · প্রকাশের আগে NBR-এর হালনাগাদ নির্দেশিকার সঙ্গে যাচাই করুন"
       },
       {
        "t": "রেয়াত ও ক্রেডিট",
        "r": [
         [
          "বিনিয়োগ রেয়াত",
-         "− 23,555"
+         "− 19,200"
         ],
         [
          "রেয়াতের পর নিট কর (ন্যূনতম কর ৳5,000-এর বেশি)",
-         "22,970"
+         "23,575"
         ],
         [
          "বেতনের উৎসে কর",
@@ -2612,7 +2614,7 @@
         ],
         [
          "আনুমানিক পরিশোধযোগ্য",
-         "3,120",
+         "3,725",
          "b"
         ]
        ]
@@ -2625,16 +2627,16 @@
      "g": "TAX & PAYMENT",
      "r": [
       "U|Total Income|7,85,167",
-      "U|Gross Tax|46,525",
-      "U|Tax Rebate|23,555",
-      "U|Net Tax|22,970",
+      "U|Gross Tax|42,775",
+      "U|Tax Rebate|19,200",
+      "U|Net Tax|23,575",
       "P|Source Tax Claimed|19,850 · check ledger"
      ]
     }
    ],
    "tot": [
     "আনুমানিক পরিশোধযোগ্য কর",
-    "3,120"
+    "3,725"
    ]
   }
  },
@@ -3034,7 +3036,7 @@
        "r": [
         [
          "Eligible investment · Estimated rebate",
-         "1,80,000 · 23,555"
+         "1,92,000 · 19,200"
         ]
        ]
       },
@@ -3062,11 +3064,11 @@
        "r": [
         [
          "Net tax · Credits",
-         "22,970 · 19,850"
+         "23,575 · 19,850"
         ],
         [
          "Estimated balance to pay",
-         "3,120",
+         "3,725",
          "b"
         ]
        ]
@@ -3150,7 +3152,7 @@
        "r": [
         [
          "যোগ্য বিনিয়োগ · আনুমানিক রেয়াত",
-         "1,80,000 · 23,555"
+         "1,92,000 · 19,200"
         ]
        ]
       },
@@ -3178,11 +3180,11 @@
        "r": [
         [
          "নিট কর · ক্রেডিট",
-         "22,970 · 19,850"
+         "23,575 · 19,850"
         ],
         [
          "আনুমানিক পরিশোধযোগ্য",
-         "3,120",
+         "3,725",
          "b"
         ]
        ]
@@ -3231,7 +3233,7 @@
      "f": [
       {
        "l": "Final Payable shown on NBR",
-       "v": "3,120",
+       "v": "3,725",
        "h": "Copy it from Tax & Payment › Final Payable",
        "full": true
       }
@@ -3271,8 +3273,8 @@
     {
      "g": "FINAL PAYABLE AND TAX RECORD",
      "r": [
-      "C|Assistant estimate|3,120",
-      "U|NBR Final Payable|3,120",
+      "C|Assistant estimate|3,725",
+      "U|NBR Final Payable|3,725",
       "U|Variance|0"
      ]
     },
@@ -3302,7 +3304,7 @@
      "f": [
       {
        "l": "NBR-এ দেখানো Final Payable",
-       "v": "3,120",
+       "v": "3,725",
        "h": "Tax & Payment › Final Payable থেকে কপি করুন",
        "full": true
       }
@@ -3342,8 +3344,8 @@
     {
      "g": "FINAL PAYABLE AND TAX RECORD",
      "r": [
-      "C|Assistant estimate|3,120",
-      "U|NBR Final Payable|3,120",
+      "C|Assistant estimate|3,725",
+      "U|NBR Final Payable|3,725",
       "U|Variance|0"
      ]
     },

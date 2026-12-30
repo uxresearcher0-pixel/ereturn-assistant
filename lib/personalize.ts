@@ -38,14 +38,14 @@ function rules(a: Answers): Rule[] {
   n("7,66,667", m.taxable, "I03");
   n("18,500", m.int, "I05");
   n("7,85,167", m.totalIncome, "I03", "I05");
-  n("1,80,000", m.investment, "R02");
-  n("23,555", m.rebate, "I03", "I05", "R02");
-  n("46,525", m.tax.gross, "I03", "I05");
-  n("22,970", m.net, "I03", "I05", "R02");
+  n("1,92,000", m.investment, "R02");
+  n("19,200", m.rebate, "I03", "I05", "R02", "A07");
+  n("42,775", m.tax.gross, "I03", "I05", "A07");
+  n("23,575", m.net, "I03", "I05", "R02", "A07");
   n("1,850", m.bankTds, "I05");
   n("18,000", m.salaryTds, "T02");
   n("19,850", m.credits, "I05", "T02");
-  n("3,120", m.balance, "I03", "I05", "R02", "T02");
+  n("3,725", m.balance, "I03", "I05", "R02", "T02", "A07");
   n("6,24,000", m.expenditure - [0, 1, 2, 3].reduce((x, i) => x + num("X02", i, a), 0), "X01");
   n("6,52,500", m.expenditure, "X01", "X02");
   n("7,25,000", m.wealth, "W01");
@@ -77,7 +77,7 @@ function walk<T>(v: T, rs: Rule[], key?: string): T {
 
 /** Rebuilds the slab rows of the tax screen for the user's own income. */
 function taxCard(c: ScreenContent, a: Answers, lang: "en" | "bn"): ScreenContent {
-  if (c.id !== "T01" || !touched(a, "I03", "I05")) return c;
+  if (c.id !== "T01" || !touched(a, "I03", "I05", "A07")) return c;
   const { tax } = model(a);
   const b = c.b?.[0] as SummaryBlock | undefined;
   if (!b || b.k !== "summary") return c;
