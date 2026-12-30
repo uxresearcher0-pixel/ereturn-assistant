@@ -79,10 +79,12 @@ export function buildReturn(a: Answers): Doc {
   const afterRebate = grossTax - rebate;
   const minTax = m.minTax;
   const payable = Math.max(afterRebate, minTax);
+  const adjustment = m.adjustment; // early filing reduces, late filing adds
+  const total = Math.max(payable + adjustment, 0);
   const tds = m.credits;
-  const paidWithReturn = Math.max(payable - tds, 0);
+  const paidWithReturn = Math.max(total - tds, 0);
   const totalPaid = tds + paidWithReturn;
-  const excess = Math.max(totalPaid - payable, 0);
+  const excess = Math.max(totalPaid - total, 0);
 
   // Salary (Schedule 1, part b)
   const basic = amt("I03", 0, a);
@@ -189,8 +191,8 @@ export function buildReturn(a: Answers): Doc {
         ["15.", "Minimum tax", R(minTax)],
         ["16.", "Tax payable (higher of 14 and 15)", R(payable)],
         ["17.", "(a) Net wealth surcharge · (b) tobacco surcharge · (c) environmental surcharge (if applicable)", R(0)],
-        ["18.", "Delay interest, penalty or any other amount under Income Tax Act (if any)", R(0)],
-        ["19.", B("Total amount payable (16 + 17 + 18)"), RB(payable)],
+        ["18.", adjustment < 0 ? "Reduction for filing early (Finance Act 2026)" : "Delay interest, penalty or any other amount under Income Tax Act (if any)", R(adjustment < 0 ? `− ${f(-adjustment)}` : adjustment)],
+        ["19.", B("Total amount payable (16 + 17 + 18)"), RB(total)],
       ],
     },
     {

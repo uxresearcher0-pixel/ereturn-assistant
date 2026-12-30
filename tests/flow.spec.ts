@@ -41,6 +41,32 @@ test("a taxpayer category raises the tax-free limit on the tax screen", async ({
   await expect(card.getByText("35,275")).toBeVisible();
 });
 
+test("a first return lowers the minimum tax", async ({ page }) => {
+  await page.goto("/en/S04");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page).toHaveURL(/\/en\/A00$/);
+  const preview = page.getByRole("complementary", { name: "Live preview" });
+  await expect(preview.getByText("5,000")).toBeVisible();
+  await page.getByText("No, this is my first return").click();
+  await expect(preview.getByText("1,000", { exact: true })).toBeVisible();
+});
+
+test("filing time changes the balance on the tax screen", async ({ page }) => {
+  await page.goto("/en/T00");
+  // Late, April–June: 5% of the unpaid 3,725 is under the ৳5,000 floor, so 5,000 is added → 8,725.
+  await page.getByText("1 April – 30 June 2027 (late)").click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page).toHaveURL(/\/en\/T01$/);
+  const card = page.locator("main");
+  await expect(card.getByText("8,725").first()).toBeVisible();
+  // Early, July–September: 5% off the assessed 23,575 → − 1,179, balance 2,546.
+  await page.goto("/en/T00");
+  await page.getByText("1 July – 30 September 2026 (early)").click();
+  await page.goto("/en/T01");
+  await expect(card.getByText("− 1,179")).toBeVisible();
+  await expect(card.getByText("2,546").first()).toBeVisible();
+});
+
 test("W01 needs a bank balance; 0 is accepted", async ({ page }) => {
   await page.goto("/en/W01");
   await page.getByRole("button", { name: "Continue" }).click();

@@ -1,4 +1,4 @@
-import { computePreview, fieldValue, model } from "./calc";
+import { computePreview, fieldValue, model, signed } from "./calc";
 import { getScreen } from "./content";
 import { formatAmount, parseAmount } from "./format";
 import type { Answers } from "./store";
@@ -41,11 +41,11 @@ function rules(a: Answers): Rule[] {
   n("1,92,000", m.investment, "R02");
   n("19,200", m.rebate, "I03", "I05", "R02", "A07");
   n("42,775", m.tax.gross, "I03", "I05", "A07");
-  n("23,575", m.net, "I03", "I05", "R02", "A07");
+  n("23,575", m.net, "I03", "I05", "R02", "A07", "A00");
   n("1,850", m.bankTds, "I05");
   n("18,000", m.salaryTds, "T02");
   n("19,850", m.credits, "I05", "T02");
-  n("3,725", m.balance, "I03", "I05", "R02", "T02", "A07");
+  n("3,725", m.balance, "I03", "I05", "R02", "T02", "A07", "A00", "T00");
   n("6,24,000", m.expenditure - [0, 1, 2, 3].reduce((x, i) => x + num("X02", i, a), 0), "X01");
   n("6,52,500", m.expenditure, "X01", "X02");
   n("7,25,000", m.wealth, "W01");
@@ -73,6 +73,19 @@ function walk<T>(v: T, rs: Rule[], key?: string): T {
     return o as T;
   }
   return v;
+}
+
+/** T01: the early or late filing row follows the filing time chosen on T00. */
+function filingRow(c: ScreenContent, a: Answers): ScreenContent {
+  if (c.id !== "T01" || !touched(a, "T00")) return c;
+  const b = c.b?.[0] as SummaryBlock | undefined;
+  if (!b || b.k !== "summary") return c;
+  const value = signed(model(a).adjustment);
+  const cards = b.c.map((card) => ({
+    ...card,
+    r: card.r.map((r): [string, string, string?] => (/Early or late filing|আগাম বা বিলম্বে/.test(r[0]) ? [r[0], value, r[2]] : r)),
+  }));
+  return { ...c, b: [{ ...b, c: cards }, ...(c.b ?? []).slice(1)] };
 }
 
 /** Rebuilds the slab rows of the tax screen for the user's own income. */
@@ -190,6 +203,6 @@ function review(c: ScreenContent, a: Answers, lang: "en" | "bn"): ScreenContent 
 /** The screen with demo names and figures replaced by what the user entered. */
 export function personalize(screen: Screen, a: Answers): Screen {
   const rs = rules(a);
-  const fix = (c: ScreenContent, lang: "en" | "bn") => review(salaryLedger(taxCard(walk(c, rs), a, lang), a), a, lang);
+  const fix = (c: ScreenContent, lang: "en" | "bn") => review(salaryLedger(filingRow(taxCard(walk(c, rs), a, lang), a), a), a, lang);
   return { id: screen.id, en: fix(screen.en, "en"), bn: fix(screen.bn, "bn") };
 }

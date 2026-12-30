@@ -1,7 +1,7 @@
 import { getScreen } from "./content";
 import { formatAmount, parseAmount } from "./format";
 import { STR } from "./i18n";
-import { allowableInvestment, rebate as rebateOf, minimumTax, RULES, salaryExemption, slabTax, threshold, type Category } from "./rules";
+import { allowableInvestment, filingAdjustment, rebate as rebateOf, minimumTax, RULES, salaryExemption, slabTax, threshold, type Category, type FilingWindow } from "./rules";
 import type { Answers } from "./store";
 import type { FieldsBlock, Lang, OptionBlock, RowState, Screen, ScreenContent } from "./types";
 
@@ -150,6 +150,16 @@ export function computePreview(
       total = [missing ? v.totalPending : v.totalDone, formatAmount(sum)];
       break;
     }
+    case "A00": {
+      const row = groups[0]?.rows[1];
+      if (row) row.value = formatAmount(firstTimeFiler(answers) ? RULES.minTax.firstTime : RULES.minTax.existing);
+      break;
+    }
+    case "T00": {
+      const row = groups[0]?.rows[1];
+      if (row) row.value = signed(model(answers).adjustment);
+      break;
+    }
     case "V02": {
       const s = getScreen("V02")!;
       const nbr = num(s, 0, answers);
@@ -196,6 +206,27 @@ export function taxpayer(a: Answers) {
   return { categories: cats, guardian: sel.includes(2), limit: threshold(cats, sel.includes(2)) };
 }
 
+const pick = (a: Answers, id: string) => {
+  const block = getScreen(id)?.en.b?.[0] as OptionBlock | undefined;
+  return a[id]?.opts?.[0] ?? (block ? defaultOptions(block) : []);
+};
+
+/** A00: "No, this is my first return" (option 1) lowers the minimum tax. */
+export function firstTimeFiler(a: Answers) {
+  return pick(a, "A00").includes(1);
+}
+
+/** T00 options, by position. */
+const WINDOWS: FilingWindow[] = ["early", "regular", "lateQ3", "lateQ4"];
+export function filingWindow(a: Answers): FilingWindow {
+  return WINDOWS[pick(a, "T00")[0] ?? 1] ?? "regular";
+}
+
+/** "− 5,000" for a reduction, "5,000" for extra tax, "0" for none. */
+export function signed(n: number) {
+  return n < 0 ? `− ${formatAmount(-n)}` : formatAmount(n);
+}
+
 export function taxBreakdown(totalIncome: number, limit: number = RULES.threshold.general) {
   return slabTax(totalIncome, limit);
 }
@@ -210,13 +241,16 @@ export function model(a: Answers) {
   const { limit } = taxpayer(a);
   const tax = taxBreakdown(totalIncome, limit);
   const rebate = Math.min(rebateOf(totalIncome, allowable), tax.gross);
-  const minTax = minimumTax(totalIncome, limit, false);
+  const minTax = minimumTax(totalIncome, limit, firstTimeFiler(a));
   const net = totalIncome > limit ? Math.max(tax.gross - rebate, minTax) : 0;
   const bankTds = amt("I05", 5, a);
   const salaryTds = getScreen("T02") ? amt("T02", 0, a) : SALARY_TDS;
   const credits = salaryTds + bankTds;
+  const window = filingWindow(a);
+  const adjustment = filingAdjustment(window, net, Math.max(0, net - credits));
+  const payable = Math.max(0, net + adjustment);
   const expenditure = living(a) + [0, 1, 2, 3].reduce((x, i) => x + amt("X02", i, a), 0);
   const wealth = [0, 1, 2, 3, 4, 5].reduce((x, i) => x + amt("W01", i, a), 0);
-  return { ...s, int, totalIncome, investment, allowable, limit, rebate, tax, minTax, net, salaryTds, bankTds, credits, balance: net - credits, expenditure, wealth };
+  return { ...s, int, totalIncome, investment, allowable, limit, rebate, tax, minTax, net, salaryTds, bankTds, credits, window, adjustment, payable, balance: payable - credits, expenditure, wealth };
 }
 
