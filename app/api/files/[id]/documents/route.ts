@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { isB64, json } from "@/lib/server/auth";
 import { sql } from "@/lib/server/db";
+import { blobEnabled, delDocs, putDoc } from "@/lib/server/blob";
 import { audit, ownFile } from "@/lib/server/files";
 
 export const runtime = "nodejs";
@@ -36,7 +37,15 @@ export async function POST(req: Request, { params }: P) {
     from documents d join files x on x.id = d.file_id where x.user_id = ${o.user.id}`)[0];
   if (Number(usage.used) + body.length > MAX_ACCOUNT_BYTES) return json({ error: "quota" }, 413);
   if (usage.here >= MAX_PER_FILE) return json({ error: "too_many" }, 413);
-  const r = (await db`insert into documents (file_id, meta_ct, meta_iv, body, size) values (${f.id}, ${metaCt}, ${metaIv}, ${body}, ${body.length}) returning id, created_at`)[0];
+  const key = blobEnabled() ? await putDoc(f.id, body) : null;
+  let r;
+  try {
+    r = (await db`insert into documents (file_id, meta_ct, meta_iv, body, blob_key, size)
+      values (${f.id}, ${metaCt}, ${metaIv}, ${key ? null : body}, ${key}, ${body.length}) returning id, created_at`)[0];
+  } catch (e) {
+    await delDocs([key]);
+    throw e;
+  }
   await db`update files set updated_at = now() where id = ${f.id}`;
   await audit(o.user.id, f.id, "document_added");
   return json({ id: r.id, createdAt: r.created_at }, 201);

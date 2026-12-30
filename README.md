@@ -110,7 +110,10 @@ acknowledgement and ID papers.
   re-drawn on a canvas before upload, which drops hidden metadata such as GPS location, and scaled down to
   2,400 px if larger. Limit: 4 MB per file, 60 per tax file, 100 MB per account.
 - Encrypted in the browser (AES-GCM with the account's data key) before upload; the file name, type and
-  category are encrypted too. The server stores ciphertext (`documents.body`, bytea) plus size and date.
+  category are encrypted too. The server stores only ciphertext plus size and date.
+- Storage: when a private Vercel Blob store is connected (`BLOB_READ_WRITE_TOKEN`), new documents go there
+  (`documents.blob_key`); otherwise, and for documents uploaded before, the ciphertext stays in Postgres
+  (`documents.body`). Blobs are deleted with their document, with purged files and with deleted accounts.
 - View (in-page preview) and download decrypt in the browser. Deleting a document needs the password again.
   Archived files are read-only.
 - A stored "Last year's return" PDF has **Import values from this return**, which hands it to the importer

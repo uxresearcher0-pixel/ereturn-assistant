@@ -135,6 +135,9 @@ export function ensureSchema() {
         created_at timestamptz not null default now()
       )`;
       await db`create index if not exists documents_file_idx on documents (file_id, created_at desc)`;
+      // Newer documents live in a private Vercel Blob store (blob_key); older ones keep their bytes in body.
+      await db`alter table documents add column if not exists blob_key text`;
+      await db`alter table documents alter column body drop not null`;
       // Client approval links. The draft snapshot is encrypted with a random share key that only lives in the link's
       // #fragment (never sent to the server); the owner keeps a copy of that key wrapped with their data key.
       await db`create table if not exists shares (

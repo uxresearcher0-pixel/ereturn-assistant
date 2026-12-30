@@ -1,4 +1,5 @@
 import { isB64, json, readJson } from "@/lib/server/auth";
+import { delDocs, docKeysOf } from "@/lib/server/blob";
 import { sql } from "@/lib/server/db";
 import { audit, ownFile, UNDO_DAYS } from "@/lib/server/files";
 
@@ -9,7 +10,10 @@ export async function GET() {
   const o = await ownFile(false);
   if (o.error) return o.error;
   const db = sql();
-  const gone = await db`delete from files where user_id = ${o.user.id} and delete_requested_at < now() - make_interval(days => ${UNDO_DAYS}) returning id`;
+  const due = await db`select id from files where user_id = ${o.user.id} and delete_requested_at < now() - make_interval(days => ${UNDO_DAYS})`;
+  const keys = await docKeysOf({ fileIds: due.map((d) => d.id as string) });
+  const gone = due.length ? await db`delete from files where id = any(${due.map((d) => d.id as string)}) returning id` : [];
+  await delDocs(keys);
   for (const g of gone) await audit(o.user.id, g.id, "purged");
   const files = await db`select id, ciphertext, iv, stage, archived_at, retain_until, delete_requested_at, created_at, updated_at
     from files where user_id = ${o.user.id} order by updated_at desc`;
