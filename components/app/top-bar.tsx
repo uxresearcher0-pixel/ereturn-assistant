@@ -87,16 +87,21 @@ export function TopBar({ lang, savedAt, hrefFor, current = "return", panel = fal
   const S = t(lang);
   return (
     <>
-    <header className="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-line bg-card px-4 sm:px-6">
+    <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-card px-4 max-[359px]:gap-2 max-[359px]:px-3 sm:gap-4 sm:px-6">
       <NavDrawer lang={lang} current={current} always={!panel} />
-      <div className="flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-brand text-white">
+      <div className="flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-brand text-white max-[399px]:hidden">
         <Icon name="receipt_long" />
       </div>
       <div className="flex min-w-0 flex-col">
-        <p className="truncate text-[15px] font-semibold lh-20 text-ink">{S.app}</p>
+        <p className="truncate text-[15px] font-semibold lh-20 text-ink">
+          {/* Phones have no room for the full name beside the menu, account and language controls. */}
+          <span aria-hidden="true" className="sm:hidden">{S.app.split(" ")[0]}</span>
+          <span className="sr-only sm:not-sr-only">{S.app}</span>
+        </p>
         <p className="hidden text-xs lh-16 text-ink-2 sm:block">{S.tag}</p>
       </div>
-      <div className="flex-1" />
+      {/* Negative margin: on phones the empty spacer shouldn't cost two full gaps. */}
+      <div className="-mx-1.5 flex-1 sm:mx-0" />
       <p className="hidden items-center gap-2 text-[13px] lh-20 text-ink-2 md:flex">
         <Icon name="cloud_done" size={16} className={savedAt ? "text-ok" : "text-ink-2"} />
         {savedAt ? digits(S.saved(savedAt), lang) : S.notSaved}
