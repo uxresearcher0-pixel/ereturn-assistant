@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Browser, type Page } from "@playwright/test";
+import { deleteAccount } from "./fixtures/accounts";
 import { jsPDF } from "jspdf";
 
 test.skip(!process.env.DATABASE_URL, "DATABASE_URL not set");
@@ -8,6 +9,8 @@ test.setTimeout(120_000);
 
 const email = `ocr+${Date.now()}@example.com`;
 const password = "ocr pass phrase one";
+// Remove the throwaway account when the file finishes, so runs leave nothing behind.
+test.afterAll(async ({ browser }) => { await deleteAccount(browser, email, [password]); });
 const axeTags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
 
 function salaryPdf() {

@@ -52,6 +52,8 @@ npm run build-storybook && npm run test:stories
 
 Set `PW_CHROMIUM=/path/to/chrome` to run the tests with an existing Chromium instead of Playwright's download.
 
+Set `BASE_URL=https://…` to run the tests against a deployed site. Each test file that signs up deletes its throwaway `…@example.com` account when it finishes, through the app's own "Delete my account" flow (which also removes its Blob files). Tests that create a retention-locked archived file are skipped on a live site, because such an account must be kept; locally they are removed straight from the database. A `[cleanup] test account not removed` warning names any account that couldn't be deleted.
+
 ## Structure
 
 ```

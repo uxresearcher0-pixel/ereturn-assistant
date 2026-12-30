@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { deleteAccount } from "./fixtures/accounts";
 import postgres from "postgres";
 
 // Needs DATABASE_URL (a throwaway local Postgres is fine).
@@ -8,6 +9,8 @@ test.describe.configure({ mode: "serial" });
 
 const email = `tester+${Date.now()}@example.com`;
 const password = "correct horse battery";
+// Remove the throwaway account when the file finishes, so runs leave nothing behind.
+test.afterAll(async ({ browser }) => { await deleteAccount(browser, email, ["a brand new passphrase", password]); });
 let recoveryCode = "";
 const axeTags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
 

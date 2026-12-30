@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { deleteAccount } from "./fixtures/accounts";
 import { notAReturn, SYN, syntheticReturn } from "./fixtures/synthetic-return";
 
 const axeTags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
@@ -60,8 +61,9 @@ test("Bangla import panel passes axe", async ({ page }) => {
 
 test.describe("with a tax file open", () => {
   test.skip(!process.env.DATABASE_URL, "DATABASE_URL not set");
+  const email = `imp+${Date.now()}@example.com`, pw = "import pass phrase";
+  test.afterAll(async ({ browser }) => { await deleteAccount(browser, email, [pw]); });
   test("a return for a different TIN is flagged and nothing is ticked", async ({ page }) => {
-    const email = `imp+${Date.now()}@example.com`, pw = "import pass phrase";
     await page.goto("/en/account");
     await page.getByRole("tab", { name: "Create account" }).click();
     await page.getByLabel("Email").fill(email);

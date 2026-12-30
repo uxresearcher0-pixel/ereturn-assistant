@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { deleteAccount } from "./fixtures/accounts";
 import { jsPDF } from "jspdf";
 import postgres from "postgres";
 import { syntheticReturn } from "./fixtures/synthetic-return";
@@ -9,6 +10,8 @@ test.describe.configure({ mode: "serial" });
 
 const email = `docs+${Date.now()}@example.com`;
 const password = "documents pass phrase";
+// Remove the throwaway account when the file finishes, so runs leave nothing behind.
+test.afterAll(async ({ browser }) => { await deleteAccount(browser, email, [password]); });
 const axeTags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
 const pdf = (text: string) => { const d = new jsPDF(); d.text(text, 20, 20); return Buffer.from(d.output("arraybuffer")); };
 // 1×1 PNG

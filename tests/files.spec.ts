@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { deleteAccount, live } from "./fixtures/accounts";
 
 // Tax files for agents: several taxpayers per account, one per tab, stages, archive lock, protected deletion.
 test.skip(!process.env.DATABASE_URL, "DATABASE_URL not set");
@@ -7,6 +8,8 @@ test.describe.configure({ mode: "serial" });
 
 const email = `agent+${Date.now()}@example.com`;
 const password = "agent pass phrase 1";
+// Remove the throwaway account when the file finishes, so runs leave nothing behind.
+test.afterAll(async ({ browser }) => { await deleteAccount(browser, email, [password]); });
 const axeTags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
 // Synthetic taxpayers only.
 const A = { name: "Rahim Uddin", tin: "111122223333" };
@@ -164,6 +167,8 @@ test("edit a file's details: duplicate TIN refused, the open file's chip updates
 });
 
 test("stages, close and archive with a retention lock; deletion needs the password and TIN; restore", async ({ page }) => {
+  // Archiving sets a 2-year retention lock, so the account can no longer be deleted; never do that on a live site.
+  test.skip(live, "creates a retention-locked file that a live site must keep");
   await signIn(page);
   await page.goto("/en/files");
   const cardA = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: A.name }) });
@@ -210,6 +215,8 @@ test("stages, close and archive with a retention lock; deletion needs the passwo
 });
 
 test("the account can't be deleted while an archived file is locked", async ({ page }) => {
+  // Archiving sets a 2-year retention lock, so the account can no longer be deleted; never do that on a live site.
+  test.skip(live, "creates a retention-locked file that a live site must keep");
   await signIn(page);
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByLabel("I understand this deletes all my tax files").check();
