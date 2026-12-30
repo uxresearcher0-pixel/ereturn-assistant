@@ -88,6 +88,21 @@ export function AccountView({ lang }: { lang: Lang }) {
   };
 
   const card = "flex flex-col gap-6 rounded-[var(--radius-xl)] border border-line bg-card p-5 shadow-sm sm:p-8";
+  // Wide screens: the form beside a short list of what an account gives you.
+  const split = "grid items-start gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]";
+  const why = (
+    <aside aria-labelledby="why-h" className="flex flex-col gap-4 rounded-[var(--radius-xl)] border border-line bg-subtle p-5 sm:p-8">
+      <h2 id="why-h" className="text-lg font-semibold lh-28">{A.whyT}</h2>
+      <ul className="flex flex-col gap-4">
+        {A.why.map((w) => (
+          <li key={w.icon} className="flex items-start gap-3 text-sm lh-20 text-ink">
+            <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-md)] bg-brand-tint text-brand"><Icon name={w.icon} size={18} /></span>
+            <span className="pt-1.5">{w.text}</span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
 
   let body: React.ReactNode;
   if (vault.status === "loading") body = <p className="text-sm text-ink-2" role="status">{A.loading}</p>;
@@ -111,6 +126,7 @@ export function AccountView({ lang }: { lang: Lang }) {
     );
   } else if (vault.status === "signedOut") {
     body = (
+      <div className={split}>
       <section className={card} aria-labelledby="auth-h">
         <h2 id="auth-h" className="sr-only">{A.tabs[tab]}</h2>
         <div role="tablist" aria-label={A.title} className="flex flex-wrap gap-1 rounded-[var(--radius-md)] bg-subtle p-1 self-start">
@@ -131,9 +147,12 @@ export function AccountView({ lang }: { lang: Lang }) {
           <div><Button type="submit" disabled={busy} icon={busy ? "sync" : "lock"}>{busy ? A.working : tab === "signin" ? A.signin : tab === "signup" ? A.signup : A.recover}</Button></div>
         </form>
       </section>
+      {why}
+      </div>
     );
   } else if (vault.status === "locked") {
     body = (
+      <div className={split}>
       <section className={card} aria-labelledby="unlock-h">
         <h2 id="unlock-h" className="text-xl font-semibold lh-28">{A.unlockT}</h2>
         <p className="text-[15px] lh-24 text-ink-2">{A.unlockD(vault.email ?? "")}</p>
@@ -146,10 +165,12 @@ export function AccountView({ lang }: { lang: Lang }) {
           </div>
         </form>
       </section>
+      {why}
+      </div>
     );
   } else {
     body = (
-      <>
+      <div className="grid items-start gap-6 xl:grid-cols-2">
         <section className={card} aria-labelledby="files-h">
           <h2 id="files-h" className="text-xl font-semibold lh-28">{A.filesT}</h2>
           <p className="text-[15px] lh-24 text-ink-2">{A.filesD}</p>
@@ -180,14 +201,14 @@ export function AccountView({ lang }: { lang: Lang }) {
             <Button type="submit" variant="outline" icon="delete_forever" className="self-start border-err-border text-err-ink" disabled={busy || !delPw || !delAck}>{A.delBtn}</Button>
           </form>
         </section>
-      </>
+      </div>
     );
   }
 
   return (
     <>
       <AppShell lang={lang} current="account" savedAt={draft.savedAt} hrefFor={(l) => `/${l}/account`}>
-      <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 sm:p-8">
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-8">
         <Link href={`/${lang}/S01`} className="inline-flex items-center gap-2 self-start text-[13px] font-medium text-brand hover:underline">
           <Icon name="arrow_back" size={16} />{A.openApp}
         </Link>

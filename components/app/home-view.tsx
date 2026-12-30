@@ -81,7 +81,7 @@ export function HomeView({ lang }: { lang: Lang }) {
 
   return (
     <AppShell lang={lang} current="home" savedAt={draft.savedAt} hrefFor={(l) => `/${l}/home`}>
-      <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-4 sm:p-8">{body}</main>
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-8">{body}</main>
     </AppShell>
   );
 }
@@ -155,7 +155,8 @@ export function HomeDashboard({ lang, email, files, loadErr, active, onOpen }: {
           </ul>
         </section>
 
-        {/* Recent files */}
+        {/* Recent files and quick actions: side by side on wide screens */}
+        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <section className={card} aria-labelledby="h-files">
           <div className="flex flex-wrap items-end gap-2">
             <div className="flex flex-1 flex-col">
@@ -190,7 +191,7 @@ export function HomeDashboard({ lang, email, files, loadErr, active, onOpen }: {
         {/* Quick actions */}
         <section aria-labelledby="h-quick" className="flex flex-col gap-3">
           <h2 id="h-quick" className="text-lg font-semibold lh-28">{N.quickT}</h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
             {[
               { href: "files#new", icon: "create_new_folder", label: N.quick.newFile },
               { href: "report#import", icon: "upload_file", label: N.quick.importLast },
@@ -207,6 +208,7 @@ export function HomeDashboard({ lang, email, files, loadErr, active, onOpen }: {
             ))}
           </ul>
         </section>
+        </div>
 
         <Alert tone="info" title={N.reminderT}>{N.reminderD}</Alert>
       </>

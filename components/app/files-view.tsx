@@ -183,7 +183,7 @@ export function FilesView({ lang }: { lang: Lang }) {
   return (
     <>
       <AppShell lang={lang} current="files" savedAt={draft.savedAt} hrefFor={(l) => `/${l}/files`}>
-      <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 sm:p-8">
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-8">
         <div className="flex flex-col gap-2">
           <h1 className="text-2xl font-semibold lh-32">{F.title}</h1>
           <p className="text-[15px] lh-24 text-ink-2">{F.lead}</p>
@@ -231,14 +231,14 @@ function NewFile({ lang, onCancel, onCreate, initial, idPrefix = "nf" }: { lang:
     <form onSubmit={submit} noValidate className={editing ? "flex flex-col gap-4" : card} aria-labelledby={`${idPrefix}-h`}>
       {editing ? <h4 id={`${idPrefix}-h`} className="text-sm font-semibold">{F.editDetails}</h4> : <h2 id={`${idPrefix}-h`} className="text-lg font-semibold lh-28">{F.newFile}</h2>}
       {err && <Alert ref={errRef} tabIndex={-1} tone="error" role="alert" className="outline-none">{F.err[err] ?? F.err.network}</Alert>}
+      <div className="grid items-start gap-4 md:grid-cols-2">
       <Field ref={nameRef} id={`${idPrefix}-name`} label={F.name} value={p.name} error={errs.name} autoComplete="off" required
         onChange={(e) => setP({ ...p, name: e.target.value })} />
-      <div className="flex flex-col gap-4 sm:flex-row">
         <Field id={`${idPrefix}-tin`} label={F.tin} help={F.tinHelp} value={p.tin} error={errs.tin} inputMode="numeric" autoComplete="off" required
           ref={tinRef} onChange={(e) => setP({ ...p, tin: e.target.value })} />
         <Field id={`${idPrefix}-nid`} label={F.nid} value={p.nid} inputMode="numeric" autoComplete="off" onChange={(e) => setP({ ...p, nid: e.target.value })} />
-      </div>
       <Field id={`${idPrefix}-mobile`} label={F.mobile} value={p.mobile} type="tel" autoComplete="off" onChange={(e) => setP({ ...p, mobile: e.target.value })} />
+      </div>
       <div className="flex flex-wrap gap-2">
         <Button type="submit" icon={editing ? "save" : "folder_open"} disabled={busy}>{busy ? F.working : editing ? F.saveDetails : F.create}</Button>
         <Button variant="ghost" onClick={onCancel}>{F.cancel}</Button>

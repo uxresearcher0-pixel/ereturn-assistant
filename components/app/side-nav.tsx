@@ -83,8 +83,11 @@ export function SideNavList({ lang, current, idPrefix = "nav", onNavigate }: { l
 /** Persistent panel on wide screens (account-area pages). */
 export function SidePanel({ lang, current }: { lang: Lang; current?: NavKey }) {
   return (
-    <aside className="sticky top-16 hidden h-[calc(100vh-64px)] w-64 shrink-0 border-r border-line bg-card px-4 py-6 lg:block">
-      <SideNavList lang={lang} current={current} idPrefix="panel" />
+    // The outer column runs the full page height (background and border); the list inside stays in view while scrolling.
+    <aside className="hidden w-64 shrink-0 border-r border-line bg-card lg:block">
+      <div className="sticky top-16 h-[calc(100vh-64px)] px-4 py-6">
+        <SideNavList lang={lang} current={current} idPrefix="panel" />
+      </div>
     </aside>
   );
 }

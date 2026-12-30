@@ -36,12 +36,12 @@ function FileChip({ lang }: { lang: Lang }) {
   );
 }
 
-function SyncBanner({ lang }: { lang: Lang }) {
+export function SyncBanner({ lang, inset = false }: { lang: Lang; inset?: boolean }) {
   const sync = useSync();
   const F = FS[lang];
   if (!sync.conflict && !sync.readOnly && !sync.needsFile) return null;
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6">
+    <div className={inset ? "mx-auto w-full max-w-6xl px-4 pt-4 sm:px-8 sm:pt-8" : "mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6"}>
       {sync.conflict ? (
         <Alert tone="warn" role="alert" title={F.conflictT}>
           <p>{F.conflictD}</p>
@@ -108,7 +108,7 @@ export function TopBar({ lang, savedAt, hrefFor, current = "return", panel = fal
       <AccountLink lang={lang} />
       <LanguageToggle lang={lang} hrefFor={hrefFor} label={lang === "en" ? "Language" : "ভাষা"} />
     </header>
-    <SyncBanner lang={lang} />
+    {!panel && <SyncBanner lang={lang} />}
     </>
   );
 }

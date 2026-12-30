@@ -37,7 +37,7 @@ export function ReportView({ lang }: { lang: Lang }) {
   return (
     <>
       <AppShell lang={lang} current="report" savedAt={draft.savedAt} hrefFor={(l) => `/${l}/report`}>
-      <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-4 sm:p-8">
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-8">
         <Link href={`/${lang}/V01`} className="inline-flex items-center gap-2 self-start text-[13px] font-medium text-brand hover:underline">
           <Icon name="arrow_back" size={16} />{R.back}
         </Link>

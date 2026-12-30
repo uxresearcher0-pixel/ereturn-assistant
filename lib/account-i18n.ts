@@ -63,6 +63,13 @@ export const AS = {
     delBtn: "Delete my account",
     delLocked: (d: string) => `An archived file is locked until ${d}. The account can't be deleted before then.`,
     signedInAs: (e: string) => `Signed in as ${e}`,
+    whyT: "With an account you get",
+    why: [
+      { icon: "folder", text: "A tax file for each taxpayer, each one open in its own tab" },
+      { icon: "lock", text: "Encryption in this browser before upload, so we can't read your figures" },
+      { icon: "description", text: "A document folder for every tax file" },
+      { icon: "cloud_done", text: "Backups you can open next year or on another device" },
+    ],
   },
   bn: {
     title: "আপনার অ্যাকাউন্ট ও ব্যাকআপ",
@@ -128,5 +135,12 @@ export const AS = {
     delBtn: "আমার অ্যাকাউন্ট মুছুন",
     delLocked: (d: string) => `একটি আর্কাইভ ফাইল ${d} পর্যন্ত লক। এর আগে অ্যাকাউন্ট মোছা যাবে না।`,
     signedInAs: (e: string) => `${e} হিসেবে সাইন ইন`,
+    whyT: "অ্যাকাউন্ট থাকলে পাবেন",
+    why: [
+      { icon: "folder", text: "প্রতি করদাতার আলাদা ট্যাক্স ফাইল, প্রতিটি আলাদা ট্যাবে খোলা যায়" },
+      { icon: "lock", text: "আপলোডের আগেই এই ব্রাউজারে এনক্রিপশন, তাই আমরা আপনার অঙ্ক পড়তে পারি না" },
+      { icon: "description", text: "প্রতিটি ট্যাক্স ফাইলের জন্য নথির ফোল্ডার" },
+      { icon: "cloud_done", text: "পরের বছর বা অন্য ডিভাইসে খোলা যায় এমন ব্যাকআপ" },
+    ],
   },
 };
