@@ -118,7 +118,7 @@ export function Downloads({ lang }: { lang: Lang }) {
         <p className="text-sm lh-20 text-ink-2">{R.dlLead}</p>
       </div>
       <DownloadButtons lang={lang} />
-      <Link href={`/${lang}/report`} className="inline-flex items-center gap-1.5 self-start text-sm font-medium text-brand hover:underline">
+      <Link href={`/${lang}/report`} className="inline-flex items-center gap-2 self-start text-sm font-medium text-brand hover:underline">
         {digits(R.preview, lang)}<Icon name="arrow_forward" size={16} />
       </Link>
     </section>

@@ -34,7 +34,7 @@ function Field({ id, label, help, error, ...rest }: { id: string; label: string;
       <input id={id} aria-describedby={describedBy} aria-invalid={error ? true : undefined} className={field} {...rest} />
       {help && <p id={`${id}-help`} className="text-[13px] lh-20 text-ink-2">{help}</p>}
       {error && (
-        <p id={`${id}-err`} className="flex items-start gap-1.5 text-[13px] font-medium lh-20 text-err-ink">
+        <p id={`${id}-err`} className="flex items-start gap-2 text-[13px] font-medium lh-20 text-err-ink">
           <Icon name="error" size={16} className="mt-0.5" />
           <span>{error}</span>
         </p>

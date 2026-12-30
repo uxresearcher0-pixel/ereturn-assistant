@@ -204,7 +204,7 @@ export function DocumentsView({ lang }: { lang: Lang }) {
     <>
       <TopBar lang={lang} savedAt={draft.savedAt} hrefFor={(l) => `/${l}/documents`} />
       <main className={cn("mx-auto flex w-full flex-col gap-6 p-4 sm:p-8", reading ? "max-w-6xl" : "max-w-3xl")}>
-        <Link href={`/${lang}/files`} className="inline-flex items-center gap-1.5 self-start text-[13px] font-medium text-brand hover:underline">
+        <Link href={`/${lang}/files`} className="inline-flex items-center gap-2 self-start text-[13px] font-medium text-brand hover:underline">
           <Icon name="arrow_back" size={16} />{T.allFiles}
         </Link>
         <div className="flex flex-col gap-2">

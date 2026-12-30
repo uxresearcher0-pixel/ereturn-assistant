@@ -8,7 +8,7 @@ export function LanguageToggle({ lang, hrefFor, label }: { lang: Lang; hrefFor: 
     { l: "bn", text: "বাংলা" },
   ];
   return (
-    <nav aria-label={label} className="flex items-center gap-0.5 rounded-[var(--radius-md)] bg-subtle p-[3px]">
+    <nav aria-label={label} className="flex items-center gap-0.5 rounded-[var(--radius-md)] bg-subtle p-1">
       {items.map(({ l, text }) => {
         const on = l === lang;
         return (
@@ -19,7 +19,7 @@ export function LanguageToggle({ lang, hrefFor, label }: { lang: Lang; hrefFor: 
             hrefLang={l}
             aria-current={on ? "true" : undefined}
             className={cn(
-              "inline-flex h-[30px] items-center rounded-[var(--radius-sm)] px-3 text-[13px] font-medium lh-20",
+              "inline-flex h-7 items-center rounded-[var(--radius-sm)] px-3 text-[13px] font-medium lh-20",
               on ? "bg-card text-ink shadow-xs" : "text-ink-2 hover:text-ink"
             )}
           >

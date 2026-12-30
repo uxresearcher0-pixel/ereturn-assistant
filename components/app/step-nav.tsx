@@ -65,7 +65,7 @@ export function MobileSteps({ lang, step }: { lang: Lang; step: number }) {
               href={`/${lang}/${STEP_START[i]}`}
               aria-current={i === step ? "step" : undefined}
               className={cn(
-                "inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-3 text-[13px] font-medium",
+                "inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border border-line px-3 text-[13px] font-medium",
                 i === step ? "bg-brand-tint text-brand" : i < step ? "text-ink" : "text-ink-2"
               )}
             >

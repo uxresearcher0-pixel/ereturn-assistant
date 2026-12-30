@@ -195,7 +195,7 @@ export function ScreenView({ id, lang }: { id: string; lang: Lang }) {
               )}
             </div>
             {c.edit !== false && c.step > 0 && (
-              <Link href={href(STEP_START[c.step])} className="inline-flex items-center gap-1.5 self-start text-[13px] font-medium lh-20 text-brand hover:underline">
+              <Link href={href(STEP_START[c.step])} className="inline-flex items-center gap-2 self-start text-[13px] font-medium lh-20 text-brand hover:underline">
                 <Icon name="view_agenda" size={16} />{S.sectionEdit}
               </Link>
             )}

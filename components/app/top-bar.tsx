@@ -22,7 +22,7 @@ function FileChip({ lang }: { lang: Lang }) {
   const label = file ? (file.name ? digits(F.chipLabel(file.name, fmtTin(file.tin ?? "")), lang) : "…") : F.chipNone;
   const tin = file?.name && file.tin ? digits(` · ${F.tinShort(fmtTin(file.tin))}`, lang) : "";
   return (
-    <Link href={`/${lang}/files`} className="inline-flex h-9 min-w-0 max-w-[22rem] items-center gap-1.5 rounded-[var(--radius-md)] border border-line px-2 text-[13px] font-medium text-ink hover:bg-subtle">
+    <Link href={`/${lang}/files`} className="inline-flex h-9 min-w-0 max-w-[22rem] items-center gap-2 rounded-[var(--radius-md)] border border-line px-2 text-[13px] font-medium text-ink hover:bg-subtle">
       <Icon name={file ? "folder_open" : "folder"} size={18} className="text-brand" />
       {/* Visible text = accessible name; the name shortens first so the TIN always stays readable. */}
       <span className="hidden min-w-0 md:flex">
@@ -73,7 +73,7 @@ function AccountLink({ lang }: { lang: Lang }) {
       : v.status === "locked" ? (lang === "en" ? "Unlock backups" : "ব্যাকআপ আনলক") : lang === "en" ? "Sign in to back up" : "ব্যাকআপের জন্য সাইন ইন";
   const icon = v.status === "unlocked" ? (v.backupError ? "cloud_off" : "cloud_done") : v.status === "locked" ? "lock" : "account_circle";
   return (
-    <Link href={`/${lang}/account`} className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-md)] px-2 text-[13px] font-medium text-ink hover:bg-subtle">
+    <Link href={`/${lang}/account`} className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-md)] px-2 text-[13px] font-medium text-ink hover:bg-subtle">
       <Icon name={icon} size={18} className={v.backupError ? "text-err" : v.status === "unlocked" ? "text-ok" : undefined} />
       <span className="hidden sm:inline">{label}</span>
       <span className="sr-only sm:hidden">{label}</span>

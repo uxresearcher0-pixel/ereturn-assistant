@@ -56,7 +56,7 @@ export const TextField = forwardRef<HTMLInputElement, Props>(function TextField(
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="flex items-start gap-1.5 text-[13px] font-medium lh-20 text-err-ink">
+        <p id={`${id}-error`} className="flex items-start gap-2 text-[13px] font-medium lh-20 text-err-ink">
           <Icon name="error" size={16} className="mt-0.5" />
           <span>{error}</span>
         </p>

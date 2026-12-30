@@ -110,7 +110,7 @@ export function AccountView({ lang }: { lang: Lang }) {
     body = (
       <section className={card} aria-labelledby="auth-h">
         <h2 id="auth-h" className="sr-only">{A.tabs[tab]}</h2>
-        <div role="tablist" aria-label={A.title} className="flex flex-wrap gap-1 rounded-[var(--radius-md)] bg-subtle p-[3px] self-start">
+        <div role="tablist" aria-label={A.title} className="flex flex-wrap gap-1 rounded-[var(--radius-md)] bg-subtle p-1 self-start">
           {(Object.keys(A.tabs) as Tab[]).map((k) => (
             <button key={k} role="tab" type="button" aria-selected={tab === k} onClick={() => { setTab(k); setErr(null); }}
               className={cn("h-9 rounded-[var(--radius-sm)] px-3 text-[13px] font-medium", tab === k ? "bg-card text-ink shadow-xs" : "text-ink-2 hover:text-ink")}>
@@ -185,7 +185,7 @@ export function AccountView({ lang }: { lang: Lang }) {
     <>
       <TopBar lang={lang} savedAt={draft.savedAt} hrefFor={(l) => `/${l}/account`} />
       <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 sm:p-8">
-        <Link href={`/${lang}/S01`} className="inline-flex items-center gap-1.5 self-start text-[13px] font-medium text-brand hover:underline">
+        <Link href={`/${lang}/S01`} className="inline-flex items-center gap-2 self-start text-[13px] font-medium text-brand hover:underline">
           <Icon name="arrow_back" size={16} />{A.openApp}
         </Link>
         <div className="flex flex-col gap-2">
