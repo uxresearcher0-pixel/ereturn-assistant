@@ -19,8 +19,11 @@ import type { Lang } from "@/lib/types";
 import { ApiError, errorCode, useVault } from "@/lib/vault";
 import { PreviewRow } from "./preview-row";
 import { AppShell } from "./app-shell";
+import { AuthLayout } from "./auth-layout";
 
 type Tab = "signin" | "signup" | "recover";
+/** Pages a sign-in may return to (never an arbitrary URL). */
+const NEXT = ["home", "files", "documents", "report"];
 
 function PasswordField(props: { id: string; label: string; help?: string; value: string; onChange: (v: string) => void; autoComplete: string; lang: Lang }) {
   return (
@@ -44,7 +47,10 @@ export function AccountView({ lang }: { lang: Lang }) {
   const S = t(lang);
   const vault = useVault();
   const router = useRouter();
-  const welcome = () => router.push(`/${lang}/home`);
+  const welcome = () => {
+    const next = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("next") : null;
+    router.push(`/${lang}/${next && NEXT.includes(next) ? next : "home"}`);
+  };
   const draft = useDraft();
   const [tab, setTab] = useState<Tab>("signin");
   const [email, setEmail] = useState("");
@@ -61,6 +67,8 @@ export function AccountView({ lang }: { lang: Lang }) {
   const [delErr, setDelErr] = useState<string | null>(null);
   const [delUntil, setDelUntil] = useState<string | null>(null);
   const errRef = useRef<HTMLDivElement>(null);
+  const [qs, setQs] = useState(""); // keeps ?next= when switching language
+  useEffect(() => setQs(window.location.search), []);
 
   useEffect(() => { if (err) errRef.current?.focus(); }, [err]);
 
@@ -88,29 +96,12 @@ export function AccountView({ lang }: { lang: Lang }) {
   };
 
   const card = "flex flex-col gap-6 rounded-[var(--radius-xl)] border border-line bg-card p-5 shadow-sm sm:p-8";
-  // Wide screens: the form beside a short list of what an account gives you.
-  const split = "grid items-start gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]";
-  const why = (
-    <aside aria-labelledby="why-h" className="flex flex-col gap-4 rounded-[var(--radius-xl)] border border-line bg-subtle p-5 sm:p-8">
-      <h2 id="why-h" className="text-lg font-semibold lh-28">{A.whyT}</h2>
-      <ul className="flex flex-col gap-4">
-        {A.why.map((w) => (
-          <li key={w.icon} className="flex items-start gap-3 text-sm lh-20 text-ink">
-            <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-md)] bg-brand-tint text-brand"><Icon name={w.icon} size={18} /></span>
-            <span className="pt-1.5">{w.text}</span>
-          </li>
-        ))}
-      </ul>
-    </aside>
-  );
-
   let body: React.ReactNode;
   if (vault.status === "loading") body = <p className="text-sm text-ink-2" role="status">{A.loading}</p>;
   else if (vault.status === "unavailable") body = <Alert tone="info" title={A.unavailable} />;
   else if (newCode) {
     body = (
-      <section className={card} aria-labelledby="code-h">
-        <h2 id="code-h" className="text-xl font-semibold lh-28">{A.codeT}</h2>
+      <section className={card} aria-labelledby="auth-title">
         <p className="text-[15px] lh-24 text-ink-2">{A.codeD}</p>
         <p className="rounded-[var(--radius-lg)] bg-subtle px-4 py-4 text-center font-mono text-lg font-semibold tracking-wider text-ink" lang="en" aria-label={`${A.code}: ${newCode.split("").join(" ")}`}>{newCode}</p>
         <div className="flex flex-wrap gap-3">
@@ -126,17 +117,21 @@ export function AccountView({ lang }: { lang: Lang }) {
     );
   } else if (vault.status === "signedOut") {
     body = (
-      <div className={split}>
-      <section className={card} aria-labelledby="auth-h">
-        <h2 id="auth-h" className="sr-only">{A.tabs[tab]}</h2>
-        <div role="tablist" aria-label={A.title} className="flex flex-wrap gap-1 rounded-[var(--radius-md)] bg-subtle p-1 self-start">
-          {(Object.keys(A.tabs) as Tab[]).map((k) => (
-            <button key={k} role="tab" type="button" aria-selected={tab === k} onClick={() => { setTab(k); setErr(null); }}
-              className={cn("h-9 rounded-[var(--radius-sm)] px-3 text-[13px] font-medium", tab === k ? "bg-card text-ink shadow-xs" : "text-ink-2 hover:text-ink")}>
-              {A.tabs[k]}
-            </button>
-          ))}
-        </div>
+      <section className={card} aria-labelledby="auth-title">
+        {tab === "recover" ? (
+          <button type="button" onClick={() => { setTab("signin"); setErr(null); }} className="inline-flex items-center gap-2 self-start text-sm font-medium text-brand hover:underline">
+            <Icon name="arrow_back" size={16} />{A.backToSignin}
+          </button>
+        ) : (
+          <div role="tablist" aria-label={A.title} className="grid grid-cols-2 gap-1 rounded-[var(--radius-md)] bg-subtle p-1">
+            {(["signin", "signup"] as Tab[]).map((k) => (
+              <button key={k} role="tab" type="button" aria-selected={tab === k} onClick={() => { setTab(k); setErr(null); }}
+                className={cn("h-9 rounded-[var(--radius-sm)] px-3 text-[13px] font-medium", tab === k ? "bg-card text-ink shadow-xs" : "text-ink-2 hover:text-ink")}>
+                {A.tabs[k]}
+              </button>
+            ))}
+          </div>
+        )}
         <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
           {err && <Alert ref={errRef} tabIndex={-1} tone="error" role="alert" title={A.err[err] ?? A.err.network} className="outline-none" />}
           <TextField id="acc-email" label={A.email} value={email} onChange={setEmail} currency={false} />
@@ -144,29 +139,25 @@ export function AccountView({ lang }: { lang: Lang }) {
           <PasswordField lang={lang} id="acc-pw" label={tab === "recover" ? A.newPassword : A.password} help={needNew ? A.pwHelp : undefined} value={pw} onChange={setPw}
             autoComplete={tab === "signin" ? "current-password" : "new-password"} />
           {needNew && <PasswordField lang={lang} id="acc-pw2" label={A.confirm} value={pw2} onChange={setPw2} autoComplete="new-password" />}
-          <div><Button type="submit" disabled={busy} icon={busy ? "sync" : "lock"}>{busy ? A.working : tab === "signin" ? A.signin : tab === "signup" ? A.signup : A.recover}</Button></div>
+          <Button type="submit" disabled={busy} icon={busy ? "sync" : "lock"} className="w-full justify-center">{busy ? A.working : tab === "signin" ? A.signin : tab === "signup" ? A.signup : A.recover}</Button>
+          {tab === "signin" && (
+            <button type="button" onClick={() => { setTab("recover"); setErr(null); }} className="self-center text-[13px] font-medium text-brand hover:underline">{A.forgot}</button>
+          )}
         </form>
       </section>
-      {why}
-      </div>
     );
   } else if (vault.status === "locked") {
     body = (
-      <div className={split}>
-      <section className={card} aria-labelledby="unlock-h">
-        <h2 id="unlock-h" className="text-xl font-semibold lh-28">{A.unlockT}</h2>
-        <p className="text-[15px] lh-24 text-ink-2">{A.unlockD(vault.email ?? "")}</p>
+      <section className={card} aria-labelledby="auth-title">
         <form onSubmit={(e) => { e.preventDefault(); run(async () => { await vault.unlock(pw); welcome(); }); }} className="flex flex-col gap-5">
           {err && <Alert ref={errRef} tabIndex={-1} tone="error" role="alert" title={A.err[err] ?? A.err.network} className="outline-none" />}
           <PasswordField lang={lang} id="unlock-pw" label={A.password} value={pw} onChange={setPw} autoComplete="current-password" />
-          <div className="flex flex-wrap gap-3">
-            <Button type="submit" disabled={busy} icon="lock_open">{busy ? A.working : A.unlock}</Button>
-            <Button variant="ghost" icon="logout" onClick={() => vault.signOut()}>{A.signout}</Button>
-          </div>
+          <Button type="submit" disabled={busy} icon="lock_open" className="w-full justify-center">{busy ? A.working : A.unlock}</Button>
+          <button type="button" onClick={() => vault.signOut()} className="inline-flex items-center gap-2 self-center text-[13px] font-medium text-brand hover:underline">
+            <Icon name="logout" size={16} />{A.signout}
+          </button>
         </form>
       </section>
-      {why}
-      </div>
     );
   } else {
     body = (
@@ -203,6 +194,13 @@ export function AccountView({ lang }: { lang: Lang }) {
         </section>
       </div>
     );
+  }
+
+  const auth = newCode || vault.status === "signedOut" || vault.status === "locked";
+  if (auth) {
+    const title = newCode ? A.codeT : vault.status === "locked" ? A.unlockT : A.tabs[tab];
+    const lead = newCode ? undefined : vault.status === "locked" ? A.unlockD(vault.email ?? "") : A.lead;
+    return <AuthLayout lang={lang} hrefFor={(l) => `/${l}/account${qs}`} title={title} lead={lead}>{body}</AuthLayout>;
   }
 
   return (

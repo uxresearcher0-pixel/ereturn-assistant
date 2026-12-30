@@ -14,6 +14,7 @@ import { FS, fmtTin } from "@/lib/files-i18n";
 import { cn, digits } from "@/lib/format";
 import { useDraft } from "@/lib/store";
 import type { Lang } from "@/lib/types";
+import { useAuthRedirect } from "@/lib/auth-redirect";
 import { errorCode, useVault, type DocCategory, type DocItem } from "@/lib/vault";
 import { useSync } from "./cloud-sync";
 import { canRead, OcrPanel } from "./ocr-panel";
@@ -45,6 +46,7 @@ export function DocumentsView({ lang }: { lang: Lang }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const readOnly = file?.stage === "archived" || Boolean(sync.readOnly);
   const unlocked = vault.status === "unlocked";
+  const redirecting = useAuthRedirect(lang, "documents");
 
   const reload = useCallback(async () => {
     if (!file) return;
@@ -109,7 +111,9 @@ export function DocumentsView({ lang }: { lang: Lang }) {
   };
 
   let body: React.ReactNode;
-  if (!unlocked || !file) {
+  if (redirecting) {
+    body = <p role="status" className="text-sm text-ink-2">{FS[lang].working}</p>;
+  } else if (!unlocked || !file) {
     body = (
       <div className="flex flex-col gap-4">
         <Alert tone="info">{!unlocked ? FS[lang].needAccount : T.needFile}</Alert>

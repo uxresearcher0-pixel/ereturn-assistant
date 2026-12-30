@@ -33,9 +33,10 @@ async function newFile(page: Page, p: { name: string; tin: string }) {
   await page.waitForURL(/\/en\/S01$/);
 }
 
-test("signed out, the files page asks to sign in", async ({ page }) => {
+test("signed out, the files page opens the sign-in screen", async ({ page }) => {
   await page.goto("/en/files");
-  await expect(page.getByRole("link", { name: "Go to sign in" })).toBeVisible();
+  await expect(page).toHaveURL(/\/en\/account\?next=files$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Sign in" })).toBeVisible();
   const axe = await new AxeBuilder({ page }).withTags(axeTags).analyze();
   expect(axe.violations.map((v) => v.id)).toEqual([]);
 });

@@ -14,6 +14,7 @@ import { FS, fmtTin } from "@/lib/files-i18n";
 import { digits } from "@/lib/format";
 import { useDraft } from "@/lib/store";
 import type { Lang } from "@/lib/types";
+import { useAuthRedirect } from "@/lib/auth-redirect";
 import { errorCode, STAGES, useVault, type Profile, type Stage, type TaxFile } from "@/lib/vault";
 import { answersFrom, seedFile } from "./cloud-sync";
 import { AppShell } from "./app-shell";
@@ -48,6 +49,7 @@ export function FilesView({ lang }: { lang: Lang }) {
   const F = FS[lang];
   const router = useRouter();
   const vault = useVault();
+  const redirecting = useAuthRedirect(lang, "files");
   const draft = useDraft();
   const { file: active, setFile } = useActiveFile();
   const [files, setFiles] = useState<TaxFile[] | null>(null);
@@ -98,7 +100,7 @@ export function FilesView({ lang }: { lang: Lang }) {
   const pending = shown.filter((f) => f.deleteRequestedAt);
 
   let body: React.ReactNode;
-  if (vault.status === "loading") body = <p role="status" className="text-sm text-ink-2">{F.working}</p>;
+  if (vault.status === "loading" || redirecting) body = <p role="status" className="text-sm text-ink-2">{F.working}</p>;
   else if (vault.status === "unavailable") body = <Alert tone="info" title={F.unavailable} />;
   else if (vault.status !== "unlocked")
     body = (

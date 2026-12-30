@@ -12,6 +12,7 @@ import { digits } from "@/lib/format";
 import { NS } from "@/lib/nav-i18n";
 import { useDraft } from "@/lib/store";
 import type { Lang } from "@/lib/types";
+import { useAuthRedirect } from "@/lib/auth-redirect";
 import { useVault, type Stage, type TaxFile } from "@/lib/vault";
 import { AppShell } from "./app-shell";
 
@@ -28,6 +29,7 @@ export function HomeView({ lang }: { lang: Lang }) {
   const vault = useVault();
   const draft = useDraft();
   const router = useRouter();
+  const redirecting = useAuthRedirect(lang, "home", true);
   const { file: active, setFile } = useActiveFile();
   const [files, setFiles] = useState<TaxFile[] | null>(null);
   const [loadErr, setLoadErr] = useState(false);
@@ -45,7 +47,7 @@ export function HomeView({ lang }: { lang: Lang }) {
   };
 
   let body: React.ReactNode;
-  if (vault.status === "loading") {
+  if (vault.status === "loading" || redirecting) {
     body = <p className="text-sm text-ink-2" role="status">{N.loading}</p>;
   } else if (vault.status !== "unlocked") {
     const locked = vault.status === "locked";
