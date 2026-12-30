@@ -5,6 +5,7 @@ import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { PasswordInput } from "@/components/ui/password-input";
 import { useActiveFile } from "@/lib/active-file";
 import { SCREENS } from "@/lib/content";
 import { normalizeTin } from "@/lib/crypto";
@@ -385,7 +386,10 @@ export function FileCard({ lang, f, isOpen, onOpen, onImport, onDocs, onChanged,
               <h4 className="text-sm font-semibold">{F.deleteT}</h4>
               <p className="text-[13px] lh-20 text-ink-2">{digits(F.deleteD(undoDays), lang)}</p>
               <div className="flex flex-col gap-4 sm:flex-row">
-                <Field id={`${uid}-pw`} label={F.password} type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />
+                <div className="flex min-w-0 flex-1 flex-col gap-2">
+                  <label htmlFor={`${uid}-pw`} className="text-sm font-medium lh-20 text-ink">{F.password}</label>
+                  <PasswordInput id={`${uid}-pw`} lang={lang} autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />
+                </div>
                 <Field id={`${uid}-confirm`} label={f.profile.tin ? F.typeTin : F.typeName} autoComplete="off" value={confirmText} onChange={(e) => setConfirmText(e.target.value)} />
               </div>
               <Button type="submit" variant="outline" icon="delete" className="self-start border-err-border text-err-ink" disabled={busy || !pw || !confirmText}>{F.deleteBtn}</Button>

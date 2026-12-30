@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { PasswordInput } from "@/components/ui/password-input";
 import { useActiveFile } from "@/lib/active-file";
 import { prepare, PrepError, setPendingImport } from "@/lib/doc-prep";
 import { DOC_CATS, DS, fmtSize } from "@/lib/docs-i18n";
@@ -255,7 +256,7 @@ export function DocRow({ lang, d, readOnly, onView, onDownload, onImport, onRead
           try { await onDelete(pw); } catch (x) { setErr(errorCode(x)); setBusy(false); }
         }}>
           <label htmlFor={`del-${d.id}`} className="text-sm font-medium lh-20">{T.delConfirm}</label>
-          <input id={`del-${d.id}`} type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} className={field} autoFocus />
+          <PasswordInput id={`del-${d.id}`} lang={lang} autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus />
           {err && <p role="alert" className="text-[13px] font-medium text-err-ink">{T.err[err] ?? T.err.network}</p>}
           <div className="flex flex-wrap gap-2">
             <Button type="submit" variant="outline" icon="delete" className="border-err-border text-err-ink" disabled={busy || !pw}>{T.delBtn}</Button>

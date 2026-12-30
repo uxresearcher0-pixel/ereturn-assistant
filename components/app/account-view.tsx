@@ -5,6 +5,7 @@ import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { PasswordInput } from "@/components/ui/password-input";
 import { TextField } from "@/components/ui/text-field";
 import { AS } from "@/lib/account-i18n";
 import { computePreview } from "@/lib/calc";
@@ -20,13 +21,12 @@ import { TopBar } from "./top-bar";
 
 type Tab = "signin" | "signup" | "recover";
 
-function PasswordField(props: { id: string; label: string; help?: string; value: string; onChange: (v: string) => void; autoComplete: string }) {
+function PasswordField(props: { id: string; label: string; help?: string; value: string; onChange: (v: string) => void; autoComplete: string; lang: Lang }) {
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={props.id} className="text-sm font-medium lh-20 text-ink">{props.label}</label>
-      <input id={props.id} type="password" value={props.value} onChange={(e) => props.onChange(e.target.value)} autoComplete={props.autoComplete}
-        aria-describedby={props.help ? `${props.id}-help` : undefined}
-        className="h-10 rounded-[var(--radius-md)] border border-line-input bg-card px-3 text-sm text-ink shadow-xs focus-visible:border-brand focus-visible:shadow-ring focus-visible:outline-none" />
+      <PasswordInput id={props.id} lang={props.lang} value={props.value} onChange={(e) => props.onChange(e.target.value)} autoComplete={props.autoComplete}
+        aria-describedby={props.help ? `${props.id}-help` : undefined} />
       {props.help && <p id={`${props.id}-help`} className="text-[13px] lh-20 text-ink-2">{props.help}</p>}
     </div>
   );
@@ -122,9 +122,9 @@ export function AccountView({ lang }: { lang: Lang }) {
           {err && <Alert ref={errRef} tabIndex={-1} tone="error" role="alert" title={A.err[err] ?? A.err.network} className="outline-none" />}
           <TextField id="acc-email" label={A.email} value={email} onChange={setEmail} currency={false} />
           {tab === "recover" && <TextField id="acc-code" label={A.code} help={A.codeHelp} value={code} onChange={setCode} currency={false} />}
-          <PasswordField id="acc-pw" label={tab === "recover" ? A.newPassword : A.password} help={needNew ? A.pwHelp : undefined} value={pw} onChange={setPw}
+          <PasswordField lang={lang} id="acc-pw" label={tab === "recover" ? A.newPassword : A.password} help={needNew ? A.pwHelp : undefined} value={pw} onChange={setPw}
             autoComplete={tab === "signin" ? "current-password" : "new-password"} />
-          {needNew && <PasswordField id="acc-pw2" label={A.confirm} value={pw2} onChange={setPw2} autoComplete="new-password" />}
+          {needNew && <PasswordField lang={lang} id="acc-pw2" label={A.confirm} value={pw2} onChange={setPw2} autoComplete="new-password" />}
           <div><Button type="submit" disabled={busy} icon={busy ? "sync" : "lock"}>{busy ? A.working : tab === "signin" ? A.signin : tab === "signup" ? A.signup : A.recover}</Button></div>
         </form>
       </section>
@@ -136,7 +136,7 @@ export function AccountView({ lang }: { lang: Lang }) {
         <p className="text-[15px] lh-24 text-ink-2">{A.unlockD(vault.email ?? "")}</p>
         <form onSubmit={(e) => { e.preventDefault(); run(() => vault.unlock(pw)); }} className="flex flex-col gap-5">
           {err && <Alert ref={errRef} tabIndex={-1} tone="error" role="alert" title={A.err[err] ?? A.err.network} className="outline-none" />}
-          <PasswordField id="unlock-pw" label={A.password} value={pw} onChange={setPw} autoComplete="current-password" />
+          <PasswordField lang={lang} id="unlock-pw" label={A.password} value={pw} onChange={setPw} autoComplete="current-password" />
           <div className="flex flex-wrap gap-3">
             <Button type="submit" disabled={busy} icon="lock_open">{busy ? A.working : A.unlock}</Button>
             <Button variant="ghost" icon="logout" onClick={() => vault.signOut()}>{A.signout}</Button>
@@ -169,7 +169,7 @@ export function AccountView({ lang }: { lang: Lang }) {
               setDelUntil(x instanceof ApiError ? fmtDate((x.data.retainUntil as string) ?? null, lang) : null);
             } finally { setBusy(false); }
           }}>
-            <PasswordField id="del-pw" label={A.password} value={delPw} onChange={setDelPw} autoComplete="current-password" />
+            <PasswordField lang={lang} id="del-pw" label={A.password} value={delPw} onChange={setDelPw} autoComplete="current-password" />
             <label className="flex items-start gap-2 text-sm lh-20">
               <input type="checkbox" checked={delAck} onChange={(e) => setDelAck(e.target.checked)} className="mt-0.5 size-4 accent-[var(--color-brand)]" />
               {A.delAck}

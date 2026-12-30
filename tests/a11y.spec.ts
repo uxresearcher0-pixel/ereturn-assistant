@@ -33,3 +33,25 @@ test("W01 error state is accessible", async ({ page }) => {
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(results.violations.map((v) => v.id)).toEqual([]);
 });
+
+test("password fields have a show/hide toggle that keyboard and screen readers can use", async ({ page }) => {
+  await page.goto("/en/account");
+  const pw = page.getByLabel("Password", { exact: true });
+  await pw.fill("synthetic secret");
+  await expect(pw).toHaveAttribute("type", "password");
+  const toggle = page.getByRole("button", { name: "Show password" }).first();
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(pw).toHaveAttribute("type", "text");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(pw).toHaveValue("synthetic secret");
+  await toggle.click();
+  await expect(pw).toHaveAttribute("type", "password");
+  // Every password-capable input on the page has its own toggle (sign-up adds "Confirm password").
+  await page.getByRole("tab", { name: /create account/i }).click();
+  const inputs = page.locator('input[type="password"], input[autocomplete$="-password"]');
+  await expect(page.getByRole("button", { name: "Show password" })).toHaveCount(await inputs.count());
+  await page.goto("/bn/account");
+  await expect(page.getByRole("button", { name: "পাসওয়ার্ড দেখান" }).first()).toBeVisible();
+});
