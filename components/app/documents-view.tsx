@@ -219,7 +219,7 @@ export function DocumentsView({ lang }: { lang: Lang }) {
   );
 }
 
-function DocRow({ lang, d, readOnly, onView, onDownload, onImport, onRead, onDelete }: {
+export function DocRow({ lang, d, readOnly, onView, onDownload, onImport, onRead, onDelete }: {
   lang: Lang; d: DocItem; readOnly: boolean; onView: () => void; onDownload: () => void; onImport?: () => void; onRead?: () => void; onDelete: (pw: string) => Promise<void>;
 }) {
   const T = DS[lang];

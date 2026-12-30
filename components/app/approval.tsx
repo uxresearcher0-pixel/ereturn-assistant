@@ -99,7 +99,7 @@ export function ApprovalCard({ lang }: { lang: Lang }) {
   );
 }
 
-function ShareStatus({ lang, s, edited }: { lang: Lang; s: ShareInfo; edited: boolean }) {
+export function ShareStatus({ lang, s, edited }: { lang: Lang; s: ShareInfo; edited: boolean }) {
   const T = RV[lang];
   if (s.decision === "approved")
     return (

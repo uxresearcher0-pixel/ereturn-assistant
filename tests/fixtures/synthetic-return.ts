@@ -22,7 +22,7 @@ export const SYN = {
   other: "35,500",
 };
 
-export function syntheticReturn(opts: { ay?: string; tin?: string } = {}) {
+export function syntheticReturnBytes(opts: { ay?: string; tin?: string } = {}): Uint8Array {
   const ay = opts.ay ?? "2025-2026";
   const tin = opts.tin ?? SYN.tin;
   const doc = new jsPDF({ unit: "pt", format: "a4" });
@@ -70,8 +70,9 @@ export function syntheticReturn(opts: { ay?: string; tin?: string } = {}) {
   row([200, "PARTICULARS OF INCOME FROM EMPLOYMENT"]);
   row([40, "Taxpayer Name:"], [120, SYN.name], [380, "Assessment Year:"], [460, ay]);
   row([40, "Employment Type:"], [140, "Private/Other than Government"], [300, "Designation:"], [380, SYN.designation]);
-  return Buffer.from(doc.output("arraybuffer"));
+  return new Uint8Array(doc.output("arraybuffer"));
 }
+export const syntheticReturn = (opts: { ay?: string; tin?: string } = {}) => Buffer.from(syntheticReturnBytes(opts));
 
 export function notAReturn() {
   const doc = new jsPDF();

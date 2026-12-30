@@ -243,7 +243,7 @@ function NewFile({ lang, onCancel, onCreate, initial, idPrefix = "nf" }: { lang:
   );
 }
 
-function FileCard({ lang, f, isOpen, onOpen, onImport, onDocs, onChanged, onEdited, undoDays }: { lang: Lang; f: TaxFile; isOpen: boolean; onOpen: () => void; onImport: () => void; onDocs: () => void; onChanged: (msg: string) => Promise<void>; onEdited: (p: Profile) => void; undoDays: number }) {
+export function FileCard({ lang, f, isOpen, onOpen, onImport, onDocs, onChanged, onEdited, undoDays }: { lang: Lang; f: TaxFile; isOpen: boolean; onOpen: () => void; onImport: () => void; onDocs: () => void; onChanged: (msg: string) => Promise<void>; onEdited: (p: Profile) => void; undoDays: number }) {
   const F = FS[lang];
   const vault = useVault();
   const uid = useId();

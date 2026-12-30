@@ -133,7 +133,7 @@ export function OcrPanel({ lang, name, category, type, getBlob, onClose }: { lan
             </div>
           </div>
           {res && (
-            <div className="flex max-h-[80vh] flex-col gap-3 overflow-auto rounded-[var(--radius-lg)] border border-line bg-subtle p-2">
+            <div role="region" aria-label={name} tabIndex={0} className="flex max-h-[80vh] flex-col gap-3 overflow-auto rounded-[var(--radius-lg)] border border-line bg-subtle p-2 focus-visible:shadow-ring focus-visible:outline-none">
               {res.pages.map((p, pi) => (
                 <div key={pi} className="relative w-full" style={{ aspectRatio: `${p.width} / ${p.height}` }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
