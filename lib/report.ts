@@ -434,3 +434,16 @@ export function buildChecklist(a: Answers, lang: Lang): Doc {
     blocks,
   };
 }
+
+/** Plain values for the Excel workbook: who the return is for, and each amount by screen and field. */
+export function profileOf(a: Answers) {
+  return {
+    name: detail(a, 0),
+    tin: detail(a, 2),
+    employer: val("I01", 0, a),
+    designation: val("I01", 1, a),
+    bank: val("I05", 0, a),
+    tdsRefs: val("T02", 1, a),
+  };
+}
+export const amountOf = (id: string, i: number, a: Answers) => amt(id, i, a);

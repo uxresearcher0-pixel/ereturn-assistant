@@ -66,7 +66,7 @@ export function ReportView({ lang }: { lang: Lang }) {
 
         <section aria-labelledby="rdl-h" className={card}>
           <h2 id="rdl-h" className="text-lg font-semibold lh-28">{R.dlTitle}</h2>
-          <DownloadButtons lang={lang} kinds={["full", "checklist"]} />
+          <DownloadButtons lang={lang} kinds={["full", "checklist", "workbook"]} />
         </section>
 
         <ApprovalCard lang={lang} />
