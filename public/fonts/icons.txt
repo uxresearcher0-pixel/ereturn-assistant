@@ -70,3 +70,5 @@ error
 ads_click
 document_scanner
 visibility_off
+home
+menu

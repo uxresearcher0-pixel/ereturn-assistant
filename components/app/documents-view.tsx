@@ -17,7 +17,7 @@ import type { Lang } from "@/lib/types";
 import { errorCode, useVault, type DocCategory, type DocItem } from "@/lib/vault";
 import { useSync } from "./cloud-sync";
 import { canRead, OcrPanel } from "./ocr-panel";
-import { TopBar } from "./top-bar";
+import { AppShell } from "./app-shell";
 
 const field = "h-10 w-full rounded-[var(--radius-md)] border border-line-input bg-card px-3 text-sm text-ink shadow-xs focus-visible:border-brand focus-visible:shadow-ring focus-visible:outline-none";
 const card = "flex flex-col gap-4 rounded-[var(--radius-xl)] border border-line bg-card p-5 shadow-xs sm:p-6";
@@ -203,7 +203,7 @@ export function DocumentsView({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <TopBar lang={lang} savedAt={draft.savedAt} hrefFor={(l) => `/${l}/documents`} />
+      <AppShell lang={lang} current="documents" savedAt={draft.savedAt} hrefFor={(l) => `/${l}/documents`}>
       <main className={cn("mx-auto flex w-full flex-col gap-6 p-4 sm:p-8", reading ? "max-w-6xl" : "max-w-3xl")}>
         <Link href={`/${lang}/files`} className="inline-flex items-center gap-2 self-start text-[13px] font-medium text-brand hover:underline">
           <Icon name="arrow_back" size={16} />{T.allFiles}
@@ -216,6 +216,7 @@ export function DocumentsView({ lang }: { lang: Lang }) {
         {body}
         <p role="status" aria-live="polite" className="sr-only">{status}</p>
       </main>
+      </AppShell>
     </>
   );
 }

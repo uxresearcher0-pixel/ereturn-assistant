@@ -24,6 +24,9 @@ export async function deleteAccount(browser: Browser, email: string, passwords: 
       const signIn = page.waitForResponse((r) => r.url().endsWith("/api/auth/login"), { timeout: 20_000 });
       await page.getByRole("button", { name: "Sign in" }).click();
       if (!(await signIn).ok()) continue;
+      // Signing in lands on the welcome page; deleting is on the account page.
+      await page.waitForURL(/\/en\/home$/, { timeout: 20_000 });
+      await page.goto("/en/account");
       const del = page.locator("#del-pw");
       await del.waitFor({ timeout: 20_000 });
       await del.fill(pw);

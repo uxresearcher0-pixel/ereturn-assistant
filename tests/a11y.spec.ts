@@ -55,3 +55,29 @@ test("password fields have a show/hide toggle that keyboard and screen readers c
   await page.goto("/bn/account");
   await expect(page.getByRole("button", { name: "পাসওয়ার্ড দেখান" }).first()).toBeVisible();
 });
+
+for (const lang of ["en", "bn"]) {
+  test(`welcome page (signed out) passes axe · ${lang}`, async ({ page }) => {
+    await page.goto(`/${lang}`);
+    await expect(page).toHaveURL(new RegExp(`/${lang}/home$`));
+    await expect(page.locator("h1")).toBeVisible();
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+  });
+}
+
+test("the menu opens the main navigation as a drawer from a question screen", async ({ page }) => {
+  await page.goto("/en/I03");
+  await page.getByRole("button", { name: "Menu" }).click();
+  const drawer = page.getByRole("dialog", { name: "Menu" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole("link", { name: "Return draft" })).toHaveAttribute("aria-current", "page");
+  const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await page.getByRole("button", { name: "Menu" }).click();
+  await drawer.getByRole("link", { name: "Home" }).click();
+  await expect(page).toHaveURL(/\/en\/home$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Welcome to e-Return Assistant");
+});

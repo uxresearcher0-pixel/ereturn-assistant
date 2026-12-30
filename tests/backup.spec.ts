@@ -69,7 +69,7 @@ test("sign in on a new device: open the file and get the return back; recover wi
 
   // Forgot password → recovery code. Signing out removes cached client drafts from this browser.
   await page.goto("/en/account");
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Sign out" }).click();
   await expect(page.getByRole("tab", { name: "Use recovery code" })).toBeVisible();
   await expect.poll(() => page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes(":file:")))).toEqual([]);
   await page.getByRole("tab", { name: "Use recovery code" }).click();

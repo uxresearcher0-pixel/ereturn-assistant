@@ -16,7 +16,7 @@ import { useDraft } from "@/lib/store";
 import type { Lang } from "@/lib/types";
 import { errorCode, STAGES, useVault, type Profile, type Stage, type TaxFile } from "@/lib/vault";
 import { answersFrom, seedFile } from "./cloud-sync";
-import { TopBar } from "./top-bar";
+import { AppShell } from "./app-shell";
 
 const RETAIN = [2, 3, 5, 6, 10];
 const field = "h-10 w-full rounded-[var(--radius-md)] border border-line-input bg-card px-3 text-sm text-ink shadow-xs focus-visible:border-brand focus-visible:shadow-ring focus-visible:outline-none";
@@ -71,6 +71,8 @@ export function FilesView({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (vault.status === "unlocked") reload();
   }, [vault.status, reload]);
+  // "/files#new" (from the welcome page) opens the new-file form straight away.
+  useEffect(() => { if (location.hash === "#new") setCreating(true); }, []);
 
   const announce = (m: string) => {
     setStatus("");
@@ -180,7 +182,7 @@ export function FilesView({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <TopBar lang={lang} savedAt={draft.savedAt} hrefFor={(l) => `/${l}/files`} />
+      <AppShell lang={lang} current="files" savedAt={draft.savedAt} hrefFor={(l) => `/${l}/files`}>
       <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 sm:p-8">
         <div className="flex flex-col gap-2">
           <h1 className="text-2xl font-semibold lh-32">{F.title}</h1>
@@ -189,6 +191,7 @@ export function FilesView({ lang }: { lang: Lang }) {
         {body}
         <p role="status" aria-live="polite" className="sr-only">{status}</p>
       </main>
+      </AppShell>
     </>
   );
 }

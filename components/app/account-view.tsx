@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +18,7 @@ import { useDraft, type Answers } from "@/lib/store";
 import type { Lang } from "@/lib/types";
 import { ApiError, errorCode, useVault } from "@/lib/vault";
 import { PreviewRow } from "./preview-row";
-import { TopBar } from "./top-bar";
+import { AppShell } from "./app-shell";
 
 type Tab = "signin" | "signup" | "recover";
 
@@ -42,6 +43,8 @@ export function AccountView({ lang }: { lang: Lang }) {
   const A = AS[lang];
   const S = t(lang);
   const vault = useVault();
+  const router = useRouter();
+  const welcome = () => router.push(`/${lang}/home`);
   const draft = useDraft();
   const [tab, setTab] = useState<Tab>("signin");
   const [email, setEmail] = useState("");
@@ -71,9 +74,9 @@ export function AccountView({ lang }: { lang: Lang }) {
     e.preventDefault();
     if (needNew && pw.length < 10) return setErr("short");
     if (needNew && pw !== pw2) return setErr("mismatch");
-    if (tab === "signin") run(() => vault.signIn(email, pw));
+    if (tab === "signin") run(async () => { await vault.signIn(email, pw); welcome(); });
     if (tab === "signup") run(async () => setNewCode(await vault.signUp(email, pw)));
-    if (tab === "recover") run(() => vault.recover(email, code, pw));
+    if (tab === "recover") run(async () => { await vault.recover(email, code, pw); welcome(); });
   };
 
   const download = (name: string, text: string, type = "text/plain") => {
@@ -103,7 +106,7 @@ export function AccountView({ lang }: { lang: Lang }) {
           <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} className="size-5 accent-[var(--color-brand)]" />
           {A.savedIt}
         </label>
-        <div><Button disabled={!ack} trailingIcon="arrow_forward" onClick={() => setNewCode(null)}>{A.done}</Button></div>
+        <div><Button disabled={!ack} trailingIcon="arrow_forward" onClick={() => { setNewCode(null); welcome(); }}>{A.done}</Button></div>
       </section>
     );
   } else if (vault.status === "signedOut") {
@@ -134,7 +137,7 @@ export function AccountView({ lang }: { lang: Lang }) {
       <section className={card} aria-labelledby="unlock-h">
         <h2 id="unlock-h" className="text-xl font-semibold lh-28">{A.unlockT}</h2>
         <p className="text-[15px] lh-24 text-ink-2">{A.unlockD(vault.email ?? "")}</p>
-        <form onSubmit={(e) => { e.preventDefault(); run(() => vault.unlock(pw)); }} className="flex flex-col gap-5">
+        <form onSubmit={(e) => { e.preventDefault(); run(async () => { await vault.unlock(pw); welcome(); }); }} className="flex flex-col gap-5">
           {err && <Alert ref={errRef} tabIndex={-1} tone="error" role="alert" title={A.err[err] ?? A.err.network} className="outline-none" />}
           <PasswordField lang={lang} id="unlock-pw" label={A.password} value={pw} onChange={setPw} autoComplete="current-password" />
           <div className="flex flex-wrap gap-3">
@@ -183,7 +186,7 @@ export function AccountView({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <TopBar lang={lang} savedAt={draft.savedAt} hrefFor={(l) => `/${l}/account`} />
+      <AppShell lang={lang} current="account" savedAt={draft.savedAt} hrefFor={(l) => `/${l}/account`}>
       <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 sm:p-8">
         <Link href={`/${lang}/S01`} className="inline-flex items-center gap-2 self-start text-[13px] font-medium text-brand hover:underline">
           <Icon name="arrow_back" size={16} />{A.openApp}
@@ -195,6 +198,7 @@ export function AccountView({ lang }: { lang: Lang }) {
         <Alert tone="info">{A.e2e}</Alert>
         {body}
       </main>
+      </AppShell>
     </>
   );
 }

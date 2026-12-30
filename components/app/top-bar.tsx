@@ -12,6 +12,8 @@ import { useActiveFile } from "@/lib/active-file";
 import { FS, fmtTin } from "@/lib/files-i18n";
 import { useSync } from "./cloud-sync";
 import { LanguageToggle } from "./language-toggle";
+import { NavDrawer } from "./side-nav";
+import type { NavKey } from "@/lib/nav-i18n";
 
 /** Which taxpayer's file is open in this tab — always visible, so an agent never edits the wrong client. */
 function FileChip({ lang }: { lang: Lang }) {
@@ -81,11 +83,12 @@ function AccountLink({ lang }: { lang: Lang }) {
   );
 }
 
-export function TopBar({ lang, savedAt, hrefFor }: { lang: Lang; savedAt: string | null; hrefFor: (l: Lang) => string }) {
+export function TopBar({ lang, savedAt, hrefFor, current = "return", panel = false }: { lang: Lang; savedAt: string | null; hrefFor: (l: Lang) => string; current?: NavKey; panel?: boolean }) {
   const S = t(lang);
   return (
     <>
     <header className="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-line bg-card px-4 sm:px-6">
+      <NavDrawer lang={lang} current={current} always={!panel} />
       <div className="flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-brand text-white">
         <Icon name="receipt_long" />
       </div>

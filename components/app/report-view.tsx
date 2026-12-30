@@ -14,7 +14,7 @@ import { DocView } from "./doc-view";
 import { DownloadButtons } from "./downloads";
 import { ImportReturn } from "./import-return";
 import { ApprovalCard } from "./approval";
-import { TopBar } from "./top-bar";
+import { AppShell } from "./app-shell";
 
 export function ReportView({ lang }: { lang: Lang }) {
   const R = RS[lang];
@@ -36,7 +36,7 @@ export function ReportView({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <TopBar lang={lang} savedAt={draft.savedAt} hrefFor={(l) => `/${l}/report`} />
+      <AppShell lang={lang} current="report" savedAt={draft.savedAt} hrefFor={(l) => `/${l}/report`}>
       <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-4 sm:p-8">
         <Link href={`/${lang}/V01`} className="inline-flex items-center gap-2 self-start text-[13px] font-medium text-brand hover:underline">
           <Icon name="arrow_back" size={16} />{R.back}
@@ -76,6 +76,7 @@ export function ReportView({ lang }: { lang: Lang }) {
           <DocView doc={doc} />
         </section>
       </main>
+      </AppShell>
       <div role="status" aria-live="polite" className="sr-only">{draft.announcement}</div>
     </>
   );

@@ -20,6 +20,7 @@ async function signIn(page: Page) {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
+  await page.waitForURL(/\/en\/home$/, { timeout: 20_000 });
   await expect(page.getByRole("heading", { name: "Your tax files" })).toBeVisible({ timeout: 20_000 });
 }
 
@@ -162,7 +163,7 @@ test("edit a file's details: duplicate TIN refused, the open file's chip updates
   await name.fill("Edited Name");
   await page.getByRole("button", { name: "Save details" }).click();
   await expect(page.getByRole("heading", { name: "Edited Name" })).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByText("TIN 7777 8888 0000").first()).toBeVisible();
+  await expect(page.getByRole("main").getByText("TIN 7777 8888 0000").first()).toBeVisible();
   await expect(page.getByRole("link", { name: /Edited Name · TIN 7777 8888 0000/ })).toBeVisible();
 });
 
@@ -218,10 +219,27 @@ test("the account can't be deleted while an archived file is locked", async ({ p
   // Archiving sets a 2-year retention lock, so the account can no longer be deleted; never do that on a live site.
   test.skip(live, "creates a retention-locked file that a live site must keep");
   await signIn(page);
+  await page.goto("/en/account");
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByLabel("I understand this deletes all my tax files").check();
   await page.getByRole("button", { name: "Delete my account" }).click();
   await expect(page.getByRole("alert").filter({ hasText: /locked until/ })).toBeVisible({ timeout: 15_000 });
+});
+
+test("signing in lands on the welcome page, and the side panel navigates", async ({ page }) => {
+  await signIn(page);
+  await expect(page.getByRole("heading", { level: 1, name: "Welcome back" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "At a glance" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Open · / }).first()).toBeVisible({ timeout: 15_000 });
+  const r = await new AxeBuilder({ page }).withTags(axeTags).analyze();
+  expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+  const nav = page.getByRole("navigation", { name: "Main menu" });
+  await expect(nav.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+  await nav.getByRole("link", { name: "Tax files" }).click();
+  await expect(page).toHaveURL(/\/en\/files$/);
+  await expect(page.getByRole("navigation", { name: "Main menu" }).getByRole("link", { name: "Tax files" })).toHaveAttribute("aria-current", "page");
+  await page.getByRole("navigation", { name: "Main menu" }).getByRole("link", { name: "Account & backups" }).click();
+  await expect(page).toHaveURL(/\/en\/account$/);
 });
 
 test("Bangla files page passes axe", async ({ page }) => {
