@@ -126,9 +126,9 @@ export function HomeDashboard({ lang, email, files, loadErr, active, onOpen }: {
                 </div>
                 {activeFile && <Badge tone={toneOf(activeFile.stage)}>{F.stages[activeFile.stage]}</Badge>}
               </div>
-              <div className="flex flex-wrap gap-2">
-                <ButtonLink href={`/${lang}/S01`} icon="edit" trailingIcon="arrow_forward">{N.continueBtn}</ButtonLink>
-                <ButtonLink href={`/${lang}/documents`} variant="outline" icon="description">{N.docsBtn}</ButtonLink>
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                <ButtonLink href={`/${lang}/S01`} icon="edit" trailingIcon="arrow_forward" className="w-full sm:w-auto">{N.continueBtn}</ButtonLink>
+                <ButtonLink href={`/${lang}/documents`} variant="outline" icon="description" className="w-full sm:w-auto">{N.docsBtn}</ButtonLink>
               </div>
             </>
           ) : (
@@ -148,10 +148,12 @@ export function HomeDashboard({ lang, email, files, loadErr, active, onOpen }: {
           <h2 id="h-stats" className="text-lg font-semibold lh-28">{N.statsT}</h2>
           <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {stats.map((s) => (
-              <li key={s.key} className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-line bg-card p-4 shadow-xs">
-                <Icon name={s.icon} className="text-brand" />
-                <p className="text-2xl font-semibold lh-32 text-ink">{files ? digits(String(s.n), lang) : "–"}</p>
-                <p className="text-[13px] lh-20 text-ink-2">{N.stats[s.key]}</p>
+              <li key={s.key} className="flex items-center gap-3 rounded-[var(--radius-lg)] border border-line bg-card p-3 shadow-xs md:flex-col md:items-start md:gap-2 md:p-4">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-brand-tint text-brand md:size-auto md:bg-transparent"><Icon name={s.icon} /></span>
+                <div className="flex min-w-0 flex-col md:gap-2">
+                  <p className="text-xl font-semibold leading-7 text-ink md:text-2xl md:leading-8">{files ? digits(String(s.n), lang) : "–"}</p>
+                  <p className="text-[13px] lh-20 text-ink-2">{N.stats[s.key]}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -175,13 +177,13 @@ export function HomeDashboard({ lang, email, files, loadErr, active, onOpen }: {
           {recent.length > 0 && (
             <ul className="flex flex-col divide-y divide-line">
               {recent.map((f) => (
-                <li key={f.id} className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0">
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <li key={f.id} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 py-3 first:pt-0 last:pb-0 sm:flex sm:flex-wrap sm:gap-3">
+                  <div className="col-span-2 flex min-w-0 flex-col gap-1 sm:flex-1">
                     <p className="truncate text-sm font-semibold lh-20">{f.profile.name}</p>
                     <p className="text-[13px] lh-20 text-ink-2">{digits(`${F.tinShort(fmtTin(f.profile.tin))} · ${N.updated(fmtDate(f.updatedAt, lang))}`, lang)}</p>
                   </div>
-                  <Badge tone={toneOf(f.stage)}>{F.stages[f.stage]}</Badge>
-                  <Button variant="outline" onClick={() => open(f)}>
+                  <Badge tone={toneOf(f.stage)} className="justify-self-start">{F.stages[f.stage]}</Badge>
+                  <Button variant="outline" onClick={() => open(f)} className="justify-self-end">
                     {N.open}<span className="sr-only"> · {f.profile.name}</span>
                   </Button>
                 </li>
