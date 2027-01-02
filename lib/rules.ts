@@ -42,8 +42,8 @@ export const RULES = {
   /** Adjustment for when the return is filed. */
   filing: {
     early: { rate: -0.05, max: 25000 }, // 1 Jul – 30 Sep: 5% off assessed tax, up to ৳25,000
-    regular: { rate: 0 }, // 1 Oct – 31 Dec
-    lateQ3: { rate: 0.02, min: 3000 }, // 1 Jan – 31 Mar: 2% of tax still unpaid, at least ৳3,000
+    regular: { rate: 0 }, // 1 Oct 2026 – 31 Jan 2027 (NBR order 31 Dec 2026, AY 2026–27)
+    lateQ3: { rate: 0.02, min: 3000 }, // 1 Feb – 31 Mar 2027: 2% of tax still unpaid, at least ৳3,000
     lateQ4: { rate: 0.05, min: 5000 }, // 1 Apr – 30 Jun: 5% of tax still unpaid, at least ৳5,000
   },
 } as const;
