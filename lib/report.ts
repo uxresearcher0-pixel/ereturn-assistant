@@ -79,6 +79,7 @@ export function buildReturn(a: Answers): Doc {
   const afterRebate = grossTax - rebate;
   const minTax = m.minTax;
   const payable = Math.max(afterRebate, minTax);
+  const pending = m.filingPeriodPending;
   const adjustment = m.adjustment; // early filing reduces, late filing adds
   const total = Math.max(payable + adjustment, 0);
   const tds = m.credits;
@@ -191,8 +192,8 @@ export function buildReturn(a: Answers): Doc {
         ["15.", "Minimum tax", R(minTax)],
         ["16.", "Tax payable (higher of 14 and 15)", R(payable)],
         ["17.", "(a) Net wealth surcharge · (b) tobacco surcharge · (c) environmental surcharge (if applicable)", R(0)],
-        ["18.", adjustment < 0 ? "Reduction for filing early (Finance Act 2026)" : "Delay interest, penalty or any other amount under Income Tax Act (if any)", R(adjustment < 0 ? `− ${f(-adjustment)}` : adjustment)],
-        ["19.", B("Total amount payable (16 + 17 + 18)"), RB(total)],
+        ["18.", adjustment < 0 ? "Reduction for filing early (Finance Act 2026)" : "Delay interest, penalty or any other amount under Income Tax Act (if any)", R(pending ? "Pending filing period" : adjustment < 0 ? `− ${f(-adjustment)}` : adjustment)],
+        ["19.", B("Total amount payable (16 + 17 + 18)"), RB(pending ? "Pending" : total)],
       ],
     },
     {
@@ -204,9 +205,9 @@ export function buildReturn(a: Answers): Doc {
         ["20.", "Tax deducted or collected at source (attach proof)", R(tds)],
         ["21.", "Advance tax paid (attach proof)", R(0)],
         ["22.", "Adjustment of tax refund (mention assessment year(s) of refund)", R(0)],
-        ["23.", "Tax paid with this return (attach proof)", R(paidWithReturn)],
-        ["24.", B("Total tax paid and adjusted (20 + 21 + 22 + 23)"), RB(totalPaid)],
-        ["25.", "Excess payment (24 − 19)", R(excess)],
+        ["23.", "Tax paid with this return (attach proof)", R(pending ? "Pending" : paidWithReturn)],
+        ["24.", B("Total tax paid and adjusted (20 + 21 + 22 + 23)"), RB(pending ? "Pending" : totalPaid)],
+        ["25.", "Excess payment (24 − 19)", R(pending ? "Pending" : excess)],
         ["26.", "Tax exempted / tax free income (attach proof)", R(m.exemption)],
       ],
     },
@@ -397,7 +398,7 @@ export function buildReturn(a: Answers): Doc {
     title: `Return of income · AY ${AY}`,
     file: `return-of-income-AY${AY}`,
     lang: "en",
-    note: "Draft prepared with e-Return Assistant from your own entries, in the layout of NBR's IT-11GA (2023) return. Not an NBR document: check every figure against your documents, then file on NBR e-Return.",
+    note: (pending ? "Filing period unconfirmed after the January deadline extension. Tax totals are pending; do not use to file. " : "") + "Draft prepared with e-Return Assistant from your own entries, in the layout of NBR's IT-11GA (2023) return. Not an NBR document: check every figure against your documents, then file on NBR e-Return.",
     blocks,
   };
 }
