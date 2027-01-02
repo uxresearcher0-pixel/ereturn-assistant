@@ -6,6 +6,7 @@ import { buildReturn } from "../lib/report";
 import type { Answers } from "../lib/store";
 import { readFileSync } from "node:fs";
 import JSZip from "jszip";
+import AxeBuilder from "@axe-core/playwright";
 
 const draftKey = "ereturn-assistant:draft:v1";
 const old: Answers = { T00: { opts: { 0: [2] } }, I01: { fields: { 0: "Fictional Works" } } };
@@ -45,12 +46,14 @@ test("legacy draft: no silent selection, keyboard reconfirmation, export and rel
     if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ answers, savedAt: "10:00" }));
   }, { key: draftKey, answers: old });
   await page.goto("/en/T00");
-  await expect(page.getByRole("alert")).toContainText("Your saved January–March choice");
+  await expect(page.locator("main").getByRole("alert")).toContainText("Your saved January–March choice");
   await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect(page.getByRole("alert")).toBeFocused();
+  await expect(page.locator("main").getByRole("alert")).toBeFocused();
   await page.goto("/bn/T00");
   await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
+  const audit = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(audit.violations.map(v => v.id)).toEqual([]);
   await page.goto("/en/report");
   await expect(page.getByRole("button", { name: /Excel \(\.xlsx\)/ })).toBeDisabled();
   await expect(page.getByRole("region", { name: "Tax computation" })).toContainText("Pending filing period");
@@ -61,7 +64,7 @@ test("legacy draft: no silent selection, keyboard reconfirmation, export and rel
   await expect(regular).toBeChecked();
   await page.reload();
   await expect(regular).toBeChecked();
-  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(page.locator("main").getByRole("alert")).toHaveCount(0);
   const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).answers, draftKey);
   expect(saved.I01.fields[0]).toBe("Fictional Works");
   expect(saved.T00.filingPeriodVersion).toBe(2);
@@ -74,6 +77,12 @@ test("legacy draft: no silent selection, keyboard reconfirmation, export and rel
   expect(all).toContain("Oct 1 2026 - Jan 31 2027 Regular (0%)");
   expect(all).toContain("Feb 1 - Mar 31 Late Q3");
   expect(all).toMatch(/<f>E58-E59-E60-E61<\/f><v>3725<\/v>/);
+  await page.goto("/en/T00");
+  await page.getByRole("radio", { name: /1 February/ }).check({ force: true });
+  await page.goto("/bn/T00");
+  await expect(page.getByRole("radio").nth(2)).toBeChecked();
+  await page.goto("/en/T01");
+  await expect(page.getByRole("complementary", { name: "Live preview" }).getByText("6,725")).toBeVisible();
 });
 
 test("generated workbook and report files reflect the updated window", async () => {
