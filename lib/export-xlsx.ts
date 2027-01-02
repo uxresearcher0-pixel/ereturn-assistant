@@ -1,5 +1,5 @@
 import ExcelJS from "exceljs";
-import { model, taxpayer, firstTimeFiler, filingWindow } from "./calc";
+import { model, taxpayer, firstTimeFiler, filingWindow, filingPeriodPending } from "./calc";
 import { amountOf, profileOf } from "./report";
 import { RULES } from "./rules";
 import type { Answers } from "./store";
@@ -71,10 +71,11 @@ function footer(ws: WS, row: number, cols: string) {
 const CATS = ["General Taxpayer", "Woman / Senior Citizen (65+)", "Person with Disability / Third Gender", "Gazetted War-Wounded Freedom Fighter"];
 const GUARD = ["No", "Yes (+50k Threshold)"];
 const FILER = ["Existing Taxpayer (5k Min Tax)", "First-Time Filer (1k Min Tax)"];
-const WIN = ["Jul 1 - Sep 30 Early Filing (-5% Max 25k)", "Oct 1 - Dec 31 Regular Window (0%)", "Jan 1 - Mar 31 Late Q3 (+2% Min 3k)", "Apr 1 - Jun 30 Late Q4 (+5% Min 5k)"];
+const WIN = ["Jul 1 - Sep 30 Early Filing (-5% Max 25k)", "Oct 1 2026 - Jan 31 2027 Regular (0%)", "Feb 1 - Mar 31 Late Q3 (+2% Min 3k)", "Apr 1 - Jun 30 Late Q4 (+5% Min 5k)"];
 const list = (items: string[]) => ({ type: "list" as const, allowBlank: false, formulae: [`"${items.join(",")}"`], showErrorMessage: true, errorTitle: "Choose from the list", error: "Pick one of the options in the dropdown." });
 
 export async function toXlsx(a: Answers): Promise<Blob> {
+  if (filingPeriodPending(a)) throw new Error("Confirm filing period before exporting the workbook");
   const m = model(a);
   const p = profileOf(a);
   const t = taxpayer(a);
@@ -338,7 +339,7 @@ export async function toXlsx(a: Answers): Promise<Blob> {
     { code: "S3", name: "Tax after rebate", src: "S1 − S2", basis: "BDT", f: "MAX(0,E52-E53)", v: Math.max(0, m.tax.gross - m.rebate), note: "Checked against minimum tax" },
     { code: "S4", name: "Minimum tax", src: "BDT 5,000, or BDT 1,000 for a first return, if income is above the limit", basis: "BDT", f: `IF(E28<=E11,0,IF(C9="${FILER[1]}",${RULES.minTax.firstTime},${RULES.minTax.existing}))`, v: m.minTax, note: "National minimum" },
     { code: "S5", name: "ASSESSED TAX", src: "Higher of S3 and S4 (if taxable)", basis: "BDT", f: "IF(E28<=E11,0,MAX(E54,E55))", v: m.net, note: "Core tax for the year", kind: "sub" },
-    { code: "S6", name: "Filing time: early reduction or late addition", src: "From the filing window in C10", basis: "BDT", f: `IF(C10="${WIN[0]}",-MIN(ROUND(E56*${-early.rate},0),${early.max}),IF(C10="${WIN[2]}",IF(${unpaid}>0,MAX(${q3.min},ROUND(${unpaid}*${q3.rate},0)),0),IF(C10="${WIN[3]}",IF(${unpaid}>0,MAX(${q4.min},ROUND(${unpaid}*${q4.rate},0)),0),0)))`, v: m.adjustment, note: "Finance Act 2026" },
+    { code: "S6", name: "Filing time: early reduction or late addition", src: "From the filing window in C10", basis: "BDT", f: `IF(C10="${WIN[0]}",-MIN(ROUND(E56*${-early.rate},0),${early.max}),IF(C10="${WIN[2]}",IF(${unpaid}>0,MAX(${q3.min},ROUND(${unpaid}*${q3.rate},0)),0),IF(C10="${WIN[3]}",IF(${unpaid}>0,MAX(${q4.min},ROUND(${unpaid}*${q4.rate},0)),0),0)))`, v: m.adjustment, note: "Finance Act 2026; NBR order 31 Dec 2026 (regular through 31 Jan 2027)" },
     { code: "S7", name: "FINAL TAX FOR THE ASSESSMENT YEAR", src: "S5 + S6", basis: "BDT", f: "MAX(0,E56+E57)", v: m.payable, note: "Compare with the portal's Final Payable", kind: "sub" },
     { code: "S8", name: "Less: salary TDS", src: "Employer's TDS certificate / challans", basis: "BDT", f: ref(S0, "C39"), v: m.salaryTds, note: "", kind: "link" },
     { code: "S9", name: "Less: bank TDS", src: "Bank tax certificate", basis: "BDT", f: ref(S0, "C41"), v: m.bankTds, note: "Sync from Income on the portal", kind: "link" },
@@ -488,7 +489,7 @@ export async function toXlsx(a: Answers): Promise<Blob> {
     ["DPS counted for rebate", "Up to BDT 1,20,000 a year", "Up to BDT 1,20,000 a year", "Step 4 · I1"],
     ["Minimum tax (income above limit)", "BDT 5,000, or BDT 1,000 for a first return", "BDT 3,000–5,000 by location", "Step 5 · S4"],
     ["Filing early (Jul–Sep)", "5% off assessed tax, up to BDT 25,000", "Not available", "Step 5 · S6"],
-    ["Filing late (Jan–Mar)", "+2% of unpaid tax, at least BDT 3,000", "Late-filing rules of that year", "Step 5 · S6"],
+    ["Filing late (Feb–Mar 2027)", "+2% of unpaid tax, at least BDT 3,000", "Late-filing rules of that year", "Step 5 · S6"],
     ["Filing late (Apr–Jun)", "+5% of unpaid tax, at least BDT 5,000", "Late-filing rules of that year", "Step 5 · S6"],
   ];
   rules.forEach((r, i) => {
