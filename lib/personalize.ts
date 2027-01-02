@@ -1,4 +1,4 @@
-import { computePreview, fieldValue, model, signed } from "./calc";
+import { computePreview, fieldValue, filingPeriodPending, model, signed } from "./calc";
 import { getScreen } from "./content";
 import { formatAmount, parseAmount } from "./format";
 import type { Answers } from "./store";
@@ -80,7 +80,7 @@ function filingRow(c: ScreenContent, a: Answers): ScreenContent {
   if (c.id !== "T01" || !touched(a, "T00")) return c;
   const b = c.b?.[0] as SummaryBlock | undefined;
   if (!b || b.k !== "summary") return c;
-  const value = signed(model(a).adjustment);
+  const value = filingPeriodPending(a) ? "—" : signed(model(a).adjustment);
   const cards = b.c.map((card) => ({
     ...card,
     r: card.r.map((r): [string, string, string?] => (/Early or late filing|আগাম বা বিলম্বে/.test(r[0]) ? [r[0], value, r[2]] : r)),
@@ -118,6 +118,7 @@ const blank = (id: string, i: number, a: Answers) => !fieldValue(getScreen(id)!,
 /** What still needs the user's attention before the draft is ready. Empty when nothing is left. */
 export function issues(a: Answers): Issue[] {
   const out: Issue[] = [];
+  if (filingPeriodPending(a)) out.push({ target: "T00", en: "Filing period changed: confirm January or February–March before using the estimate", bn: "দাখিলের সময় বদলেছে: হিসাব ব্যবহারের আগে জানুয়ারি বা ফেব্রুয়ারি–মার্চ নিশ্চিত করুন" });
   if (blank("X01", 5, a))
     out.push({ target: "X01", en: "Travel and festivals: no amount yet · enter 0 if you spent nothing", bn: "ভ্রমণ ও উৎসব: অঙ্ক দেওয়া হয়নি · খরচ না হলে 0 লিখুন" });
   if (!touched(a, "T02"))
@@ -203,6 +204,11 @@ function review(c: ScreenContent, a: Answers, lang: "en" | "bn"): ScreenContent 
 /** The screen with demo names and figures replaced by what the user entered. */
 export function personalize(screen: Screen, a: Answers): Screen {
   const rs = rules(a);
-  const fix = (c: ScreenContent, lang: "en" | "bn") => review(salaryLedger(filingRow(taxCard(walk(c, rs), a, lang), a), a), a, lang);
+  const fix = (c: ScreenContent, lang: "en" | "bn") => {
+    const pending = filingPeriodPending(a);
+    const rulesForScreen = pending ? rs.map((r) => r.from === "3,725" ? { ...r, to: lang === "en" ? "Pending filing period" : "দাখিলের সময় বাকি" } : r) : rs;
+    // The actual amount entered by the user in V02 remains intact.
+    return review(salaryLedger(filingRow(taxCard(walk(c, rulesForScreen), a, lang), a), a), a, lang);
+  };
   return { id: screen.id, en: fix(screen.en, "en"), bn: fix(screen.bn, "bn") };
 }
