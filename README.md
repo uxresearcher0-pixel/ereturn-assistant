@@ -154,3 +154,9 @@ acknowledgements have **Read values**. Everything runs in the browser:
   user ticks and applies.
 - Point-and-pick: press the pick button next to a field, then click a word or number on the page image, or
   (keyboard and screen readers) choose a line from a list. If nothing can be read, the user types the values.
+
+### AY 2026–27 filing window update (31 December 2026)
+
+NBR's order under Income Tax Act 2023 section 334 extends the no-incentive/no-additional-tax period for individuals and Hindu undivided families to **31 January 2027 inclusive**. The regular window starts 1 October 2026; the next additional-tax window starts 1 February 2027. Sources: [NBR public notices (31 December 2026 order)](https://nbr.gov.bd/information-library/publicnotice-details/income-tax/eng) and [Finance Act 2026, enacted gazette, section 97 / substituted section 170](https://taxeszonegazipur.gov.bd/wp-content/uploads/2026/12/Finance_Act_2026.pdf#page=93).
+
+Existing drafts that stored the former January–March option cannot distinguish January from February–March. They retain all entries, but the filing period must be selected again before relying on totals, downloading, or creating a new approval link. Other stored filing choices are unchanged. This patch adjusts the date ranges, not the wider tax engine or statutory eligibility. Previously downloaded documents/workbooks are not updated retroactively.
