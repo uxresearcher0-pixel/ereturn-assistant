@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/icon";
 import { useActiveFile } from "@/lib/active-file";
 import { FS } from "@/lib/files-i18n";
 import { digits } from "@/lib/format";
+import { filingPeriodPending } from "@/lib/calc";
 import { AY } from "@/lib/report";
 import type { ShareInfo } from "@/lib/review";
 import { RV } from "@/lib/review-i18n";
@@ -28,6 +29,7 @@ export function ApprovalCard({ lang }: { lang: Lang }) {
   const [err, setErr] = useState<string | null>(null);
   const [status, setStatus] = useState("");
   const ready = vault.status === "unlocked" && Boolean(file);
+  const pending = filingPeriodPending(draft.answers);
   const readOnly = file?.stage === "archived";
 
   const reload = useCallback(async () => {
@@ -45,7 +47,7 @@ export function ApprovalCard({ lang }: { lang: Lang }) {
   const live = latest && !latest.revokedAt && !latest.decision && new Date(latest.expiresAt) > new Date() ? latest : null;
 
   const create = async () => {
-    if (!file) return;
+    if (!file || pending) return;
     setBusy(true);
     setErr(null);
     try {
@@ -86,9 +88,10 @@ export function ApprovalCard({ lang }: { lang: Lang }) {
               </div>
             </div>
           )}
+          {pending && <Alert tone="warn">{lang === "en" ? "Confirm the updated filing period before creating a new approval link." : "নতুন অনুমোদনের লিংক তৈরির আগে দাখিলের সময় নিশ্চিত করুন।"}</Alert>}
           {!readOnly && (
             <div className="flex flex-col gap-2">
-              <Button icon="send" className="self-start" disabled={busy} onClick={create}>{busy ? T.creating : latest ? T.createNew : T.create}</Button>
+              <Button icon="send" className="self-start" disabled={busy || pending} onClick={create}>{busy ? T.creating : latest ? T.createNew : T.create}</Button>
               {live && <p className="text-[13px] text-ink-2">{T.replaces}</p>}
             </div>
           )}

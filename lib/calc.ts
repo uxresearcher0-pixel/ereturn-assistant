@@ -157,20 +157,22 @@ export function computePreview(
     }
     case "T00": {
       const row = groups[0]?.rows[1];
-      if (row) row.value = signed(model(answers).adjustment);
+      if (filingPeriodPending(answers)) {
+        for (const r of groups[0]?.rows ?? []) Object.assign(r, { state: "P", value: lang === "en" ? "Confirm filing period" : "দাখিলের সময় নিশ্চিত করুন" });
+      } else if (row) row.value = signed(model(answers).adjustment);
       break;
     }
     case "V02": {
       const s = getScreen("V02")!;
       const nbr = num(s, 0, answers);
-      if (groups[0]) groups[0].rows[2].value = nbr === null ? "—" : formatAmount(nbr - model(answers).balance);
+      if (groups[0]) groups[0].rows[2].value = filingPeriodPending(answers) || nbr === null ? "—" : formatAmount(nbr - model(answers).balance);
       break;
     }
   }
 
   // 3) Radio answers that differ from the default replace the first "updated" row.
   (c.b ?? []).forEach((b, bi) => {
-    if (b.k !== "radio") return;
+    if (b.k !== "radio" || (screen.id === "T00" && filingPeriodPending(answers))) return;
     const sel = answers[screen.id]?.opts?.[bi];
     if (!sel) return;
     const def = defaultOptions(b);
@@ -218,7 +220,13 @@ export function firstTimeFiler(a: Answers) {
 
 /** T00 options, by position. */
 const WINDOWS: FilingWindow[] = ["early", "regular", "lateQ3", "lateQ4"];
+/** Old option 2 covered both January and February–March. Only those drafts need reconfirmation. */
+export function filingPeriodPending(a: Answers): boolean {
+  return a.T00?.opts?.[0]?.includes(2) === true && a.T00.filingPeriodVersion !== 2;
+}
 export function filingWindow(a: Answers): FilingWindow {
+  // Base estimate only while the old period is unresolved. Consumers must mark it pending.
+  if (filingPeriodPending(a)) return "regular";
   return WINDOWS[pick(a, "T00")[0] ?? 1] ?? "regular";
 }
 
@@ -251,6 +259,6 @@ export function model(a: Answers) {
   const payable = Math.max(0, net + adjustment);
   const expenditure = living(a) + [0, 1, 2, 3].reduce((x, i) => x + amt("X02", i, a), 0);
   const wealth = [0, 1, 2, 3, 4, 5].reduce((x, i) => x + amt("W01", i, a), 0);
-  return { ...s, int, totalIncome, investment, allowable, limit, rebate, tax, minTax, net, salaryTds, bankTds, credits, window, adjustment, payable, balance: payable - credits, expenditure, wealth };
+  return { ...s, int, totalIncome, investment, allowable, limit, rebate, tax, minTax, net, salaryTds, bankTds, credits, window, filingPeriodPending: filingPeriodPending(a), adjustment, payable, balance: payable - credits, expenditure, wealth };
 }
 

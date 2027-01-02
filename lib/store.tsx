@@ -2,7 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { draftKey, useActiveFile } from "./active-file";
 
-export type ScreenAnswer = { opts?: Record<number, number[]>; fields?: Record<number, string> };
+export type ScreenAnswer = { opts?: Record<number, number[]>; fields?: Record<number, string>; filingPeriodVersion?: 2 };
 export type Answers = Record<string, ScreenAnswer>;
 type Draft = { answers: Answers; savedAt: string | null };
 
@@ -99,7 +99,7 @@ export function DraftProvider({ children }: { children: React.ReactNode }) {
       answers: draft.key === KEY || draft.key === null ? draft.answers : {},
       savedAt: draft.savedAt,
       setOption: (screen, block, values) =>
-        update((a) => ({ ...a, [screen]: { ...a[screen], opts: { ...a[screen]?.opts, [block]: values } } })),
+        update((a) => ({ ...a, [screen]: { ...a[screen], ...(screen === "T00" && block === 0 ? { filingPeriodVersion: 2 as const } : {}), opts: { ...a[screen]?.opts, [block]: values } } })),
       setField: (screen, field, v) =>
         update((a) => ({ ...a, [screen]: { ...a[screen], fields: { ...a[screen]?.fields, [field]: v } } })),
       save: () => {

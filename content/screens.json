@@ -2490,14 +2490,14 @@
     4
    ],
    "t": "When will you submit your return?",
-   "d": "When you file changes what you pay. Rates follow the Finance Act 2026 rules; check the current NBR notice for this year's deadline.",
+   "d": "For AY 2026–2027, NBR's 31 December 2026 order extends the no-adjustment period for individuals and Hindu undivided families through 31 January 2027. Check for any further NBR updates.",
    "b": [
     {
      "k": "radio",
      "o": [
       "-|1 July – 30 September 2026 (early)|5% off your assessed tax, up to ৳25,000",
-      "s|1 October – 31 December 2026|No adjustment",
-      "-|1 January – 31 March 2027 (late)|Extra 2% of the tax still unpaid, at least ৳3,000",
+      "s|1 October 2026 – 31 January 2027|No adjustment",
+      "-|1 February – 31 March 2027 (late)|Extra 2% of the tax still unpaid, at least ৳3,000",
       "-|1 April – 30 June 2027 (late)|Extra 5% of the tax still unpaid, at least ৳5,000"
      ]
     }
@@ -2506,7 +2506,7 @@
     {
      "g": "TAX & PAYMENT",
      "r": [
-      "U|Filing period|1 October – 31 December 2026",
+      "U|Filing period|1 October 2026 – 31 January 2027",
       "C|Early or late filing adjustment|0"
      ]
     }
@@ -2522,14 +2522,14 @@
     4
    ],
    "t": "কখন রিটার্ন দাখিল করবেন?",
-   "d": "কখন দাখিল করছেন তার ওপর পরিশোধযোগ্য কর নির্ভর করে। হার অর্থ আইন 2026 অনুযায়ী; এ বছরের সময়সীমা NBR-এর হালনাগাদ বিজ্ঞপ্তিতে দেখে নিন।",
+   "d": "2026–2027 করবর্ষে NBR-এর 31 ডিসেম্বর 2026-এর আদেশ অনুযায়ী স্বাভাবিক ব্যক্তি ও হিন্দু অবিভক্ত পরিবারের জন্য অতিরিক্ত কর বা প্রণোদনাবিহীন সময়সীমা 31 জানুয়ারি 2027 পর্যন্ত। পরবর্তী কোনো পরিবর্তন হলে NBR-এর বিজ্ঞপ্তি দেখুন।",
    "b": [
     {
      "k": "radio",
      "o": [
       "-|1 জুলাই – 30 সেপ্টেম্বর 2026 (আগাম)|নির্ধারিত করের 5% ছাড়, সর্বোচ্চ ৳25,000",
-      "s|1 অক্টোবর – 31 ডিসেম্বর 2026|কোনো সমন্বয় নেই",
-      "-|1 জানুয়ারি – 31 মার্চ 2027 (বিলম্বে)|অপরিশোধিত করের ওপর অতিরিক্ত 2%, কমপক্ষে ৳3,000",
+      "s|1 অক্টোবর 2026 – 31 জানুয়ারি 2027|কোনো সমন্বয় নেই",
+      "-|1 ফেব্রুয়ারি – 31 মার্চ 2027 (বিলম্বে)|অপরিশোধিত করের ওপর অতিরিক্ত 2%, কমপক্ষে ৳3,000",
       "-|1 এপ্রিল – 30 জুন 2027 (বিলম্বে)|অপরিশোধিত করের ওপর অতিরিক্ত 5%, কমপক্ষে ৳5,000"
      ]
     }
@@ -2538,7 +2538,7 @@
     {
      "g": "TAX & PAYMENT",
      "r": [
-      "U|Filing period|1 October – 31 December 2026",
+      "U|Filing period|1 October 2026 – 31 January 2027",
       "C|Early or late filing adjustment|0"
      ]
     }

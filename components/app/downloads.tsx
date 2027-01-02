@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { filingPeriodPending } from "@/lib/calc";
 import { digits } from "@/lib/format";
 import { RS } from "@/lib/report-i18n";
 import { AY, buildChecklist, buildReturn, type Doc } from "@/lib/report";
@@ -55,7 +56,9 @@ export function DownloadButtons({ lang, kinds = ["checklist", "full", "workbook"
   const R = RS[lang];
   const { answers, announce } = useDraft();
   const [busy, setBusy] = useState<string | null>(null);
+  const pending = filingPeriodPending(answers);
   const zipAll = async () => {
+    if (pending) return;
     setBusy("zip");
     try {
       announce(R.done(await downloadZip(answers, lang)));
@@ -66,6 +69,7 @@ export function DownloadButtons({ lang, kinds = ["checklist", "full", "workbook"
     }
   };
   const go = async (kind: Kind, fmt: Fmt) => {
+    if (pending) return;
     setBusy(`${kind}-${fmt}`);
     try {
       if (kind === "workbook") {
@@ -84,6 +88,7 @@ export function DownloadButtons({ lang, kinds = ["checklist", "full", "workbook"
   };
   return (
     <div className="flex flex-col gap-4">
+      {pending && <p role="status">{lang === "en" ? "Confirm your filing period before downloading." : "ডাউনলোডের আগে দাখিলের সময় নিশ্চিত করুন।"} <Link href={`/${lang}/T00`} className="underline">{lang === "en" ? "Update filing period" : "দাখিলের সময় হালনাগাদ করুন"}</Link></p>}
       {kinds.map((k) => {
         const title = k === "full" ? R.full : k === "workbook" ? R.workbook : R.checklist;
         const fmts: Fmt[] = k === "workbook" ? ["xlsx"] : ["docx", "pdf"];
@@ -100,7 +105,7 @@ export function DownloadButtons({ lang, kinds = ["checklist", "full", "workbook"
           </div>
           <div className="flex flex-wrap gap-2 sm:pl-12">
             {fmts.map((fmt) => (
-              <Button key={fmt} variant="outline" icon={busy === `${k}-${fmt}` ? "sync" : "download"} disabled={busy !== null} onClick={() => go(k, fmt)}>
+              <Button key={fmt} variant="outline" icon={busy === `${k}-${fmt}` ? "sync" : "download"} disabled={busy !== null || pending} onClick={() => go(k, fmt)}>
                 {busy === `${k}-${fmt}` ? R.working : fmt === "docx" ? R.word : fmt === "xlsx" ? R.xlsx : R.pdf}
                 <span className="sr-only"> · {title}</span>
               </Button>
@@ -114,7 +119,7 @@ export function DownloadButtons({ lang, kinds = ["checklist", "full", "workbook"
           <h3 className="text-sm font-semibold lh-20">{R.zip}</h3>
           <p className="text-[13px] lh-20 text-ink-2">{R.zipD}</p>
         </div>
-        <Button icon={busy === "zip" ? "sync" : "folder_zip"} disabled={busy !== null} onClick={zipAll}>
+        <Button icon={busy === "zip" ? "sync" : "folder_zip"} disabled={busy !== null || pending} onClick={zipAll}>
           {busy === "zip" ? R.working : R.zipBtn}
         </Button>
       </div>

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { fmtTin } from "@/lib/files-i18n";
 import { cn, digits } from "@/lib/format";
+import { filingPeriodPending } from "@/lib/calc";
 import { buildReturn } from "@/lib/report";
 import { fetchReview, parseFragment, sendDecision, type Decision, type Snapshot } from "@/lib/review";
 import { RV } from "@/lib/review-i18n";
@@ -39,6 +40,7 @@ export function ReviewView({ lang }: { lang: Lang }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const pending = st.k === "ready" && filingPeriodPending(st.snap.answers);
   const doc = useMemo(() => (st.k === "ready" ? buildReturn(st.snap.answers) : null), [st]);
 
   return (
@@ -60,16 +62,17 @@ export function ReviewView({ lang }: { lang: Lang }) {
               <p className="text-[15px] lh-24 text-ink-2">{T.intro(fmtDay(st.snap.sentAt, lang))}</p>
               <p className="text-[13px] text-ink-2">{T.expires(fmtDay(st.expiresAt, lang))}</p>
             </div>
+            {pending && <Alert role="alert" tone="warn">{lang === "en" ? "The filing window has changed. Ask the preparer to confirm the period and send a new draft before approval." : "দাখিলের সময়সীমা পরিবর্তিত হয়েছে। অনুমোদনের আগে প্রস্তুতকারীর কাছে নতুন খসড়া চেয়ে নিন।"}</Alert>}
             <div className="flex flex-wrap gap-2 print:hidden">
-              <Button variant="outline" icon="picture_as_pdf" onClick={() => download(doc, "pdf")}>{T.downloadPdf}</Button>
-              <Button variant="ghost" icon="print" onClick={() => window.print()}>{T.print}</Button>
+              <Button variant="outline" icon="picture_as_pdf" disabled={pending} onClick={() => download(doc, "pdf")}>{T.downloadPdf}</Button>
+              <Button variant="ghost" icon="print" disabled={pending} onClick={() => window.print()}>{T.print}</Button>
             </div>
             <DocView doc={doc} />
             {st.thanks ? (
               <Alert tone="success" role="status">{st.thanks === "approved" ? T.thanksApproved : T.thanksChanges}</Alert>
             ) : st.decision ? (
               <Alert tone="neutral">{T.answered(st.decision === "approved" ? T.approve : T.changes, fmtDay(st.decidedAt!, lang))}</Alert>
-            ) : (
+            ) : pending ? null : (
               <DecideForm lang={lang} onSend={async (d, note) => {
                 await sendDecision(st.token, st.key, d, note);
                 setSt({ ...st, decision: d, decidedAt: new Date().toISOString(), thanks: d });
