@@ -6,7 +6,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Progress } from "@/components/ui/progress";
-import { computePreview, defaultOptions, fieldValue } from "@/lib/calc";
+import { computePreview, defaultOptions, fieldValue, filingPeriodPending } from "@/lib/calc";
 import { SCREENS, getScreen } from "@/lib/content";
 import { NBR_GUIDANCE, NBR_PORTAL, REVIEW_EDIT_TARGETS, STEP_START, indexOf, nextId, prevId } from "@/lib/flow";
 import { digits, parseAmount } from "@/lib/format";
@@ -52,12 +52,20 @@ export function ScreenView({ id, lang }: { id: string; lang: Lang }) {
   }, [id]);
 
   // Validation: W01 bank balances is required (0 allowed).
+  const filingPending = filingPeriodPending(answers);
+  const needsFiling = filingPending && id === "T00";
   const bankMissing = id === "W01" && parseAmount(fieldValue(screen, "en", 0, answers)) === null;
   const errors: Record<number, string | undefined> = submitted && bankMissing ? { 0: c.validation!.fieldError } : {};
 
   const preview = useMemo(() => computePreview(screen, lang, answers, { showErrors: submitted }), [screen, lang, answers, submitted]);
 
   const onContinue = () => {
+    if (needsFiling) {
+      setSubmitted(true);
+      requestAnimationFrame(() => errorRef.current?.focus());
+      return;
+    }
+    if (filingPending && id === "V02") { router.push(href("T00")); return; }
     if (bankMissing) {
       setSubmitted(true);
       requestAnimationFrame(() => errorRef.current?.focus());
@@ -104,6 +112,12 @@ export function ScreenView({ id, lang }: { id: string; lang: Lang }) {
               <Progress value={c.q ? (c.q[0] / c.q[1]) * 100 : 100} label={S.prog} />
             </div>
 
+            {filingPending && (
+              <Alert ref={needsFiling ? errorRef : undefined} tone="warn" role="alert" tabIndex={-1} title={lang === "en" ? "Confirm your filing period" : "দাখিলের সময় নিশ্চিত করুন"}>
+                {lang === "en" ? "Your saved January–March choice overlaps the extended deadline. Tax totals are pending until you choose the updated period. Your other answers are unchanged." : "আগের জানুয়ারি–মার্চ নির্বাচন বর্ধিত সময়সীমার সঙ্গে মিলে গেছে। নতুন সময় নির্বাচন না করা পর্যন্ত করের হিসাব অসম্পূর্ণ। অন্য উত্তর অপরিবর্তিত।"}
+                {!needsFiling && <Link href={href("T00")} className="block underline">{lang === "en" ? "Update filing period" : "দাখিলের সময় হালনাগাদ করুন"}</Link>}
+              </Alert>
+            )}
             {submitted && bankMissing && (
               <Alert ref={errorRef} tone="error" title={c.validation!.summaryTitle} tabIndex={-1} role="alert" data-testid="error-summary" className="outline-none focus:shadow-ring-err">
                 <a href={`#${id}-f0`} onClick={(e) => { e.preventDefault(); inputs.current[0]?.focus(); }} className="font-medium text-err-ink underline underline-offset-2">
@@ -124,7 +138,7 @@ export function ScreenView({ id, lang }: { id: string; lang: Lang }) {
                 switch (b.k) {
                   case "radio":
                   case "checkbox": {
-                    const sel = answers[id]?.opts?.[bi] ?? defaultOptions(b as OptionBlock);
+                    const sel = needsFiling && bi === 0 ? [] : answers[id]?.opts?.[bi] ?? defaultOptions(b as OptionBlock);
                     return <OptionList key={bi} lang={lang} screenId={id} block={b as OptionBlock} index={bi} selected={sel} legendId={legendId} onChange={(v) => draft.setOption(id, bi, v)} />;
                   }
                   case "fields": {
